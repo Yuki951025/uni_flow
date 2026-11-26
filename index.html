@@ -161,7 +161,13 @@
           </div>
           <div>
             <div id="dashDateBanner" class="text-sm font-bold text-slate-900">載入日期中...</div>
-            <div id="dashDynamicHint" class="text-xs text-slate-500">偵測到今天還有自由時段，記得也保留 Me Time 充電喔！</div>
+            <div class="flex flex-wrap items-center gap-2 mt-0.5">
+              <span id="tainanWeatherBadge" class="inline-flex items-center gap-1 text-xs font-semibold text-[#4A6B8C] bg-[#EBF1F6] px-2 py-0.5 rounded-lg">臺南市｜載入即時氣象中...</span>
+              <button id="refreshWeatherBtn" type="button" title="重新整理臺南氣象" class="p-1 rounded-lg text-slate-400 hover:text-[#4A6B8C] hover:bg-slate-100 transition-colors">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              </button>
+              <span id="dashDynamicHint" class="text-xs text-slate-500">偵測到今天還有自由時段，記得也保留 Me Time 充電喔！</span>
+            </div>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -301,7 +307,7 @@
     <section id="tabTimetable" class="hidden space-y-4">
       <div class="bg-white rounded-2xl border border-slate-200/70 shadow-xs p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-base font-bold text-slate-900">雙層週課表（08:00 – 22:00）</h2>
+          <h2 class="text-base font-bold text-slate-900">雙層週課表（07:00 – 22:30）</h2>
           <p class="text-xs text-slate-400">實心色塊為【永久保存時段】，虛線邊框為【本週暫存時段】；點擊任一卡片可檢視或修改備註</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -651,7 +657,10 @@
             <button id="refreshBriefingBtn" type="button" class="text-[10px] font-semibold text-[#6B8CAE] hover:underline">🔄 重新整理</button>
           </div>
           <div id="briefingGreeting" class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm"></div>
-          <div id="briefingWeather" class="px-2.5 py-1.5 rounded-xl bg-[#ECF3EF]/70 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px]"></div>
+          <div class="px-2.5 py-1.5 rounded-xl bg-[#ECF3EF]/70 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] flex items-center justify-between gap-2">
+            <span id="briefingWeather"></span>
+            <button id="briefingWeatherRefreshBtn" type="button" title="重抓臺南氣象" class="shrink-0 text-[#4F7060] hover:opacity-75"><i data-lucide="refresh-cw" class="w-3 h-3"></i></button>
+          </div>
           <div id="briefingScheduleInfo" class="space-y-1 text-[11px] text-slate-600 dark:text-slate-300"></div>
           <div id="briefingIncompleteBox" class="space-y-1"></div>
           <div id="briefingDeadlineBox" class="px-2.5 py-1.5 rounded-xl bg-[#FBF3EB]/80 dark:bg-slate-800 text-[#845526] dark:text-amber-300 text-[11px] font-medium"></div>
@@ -664,6 +673,8 @@
 
       <!-- Quick Action Pills -->
       <div class="px-3 py-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5 bg-white dark:bg-slate-900">
+        <button type="button" data-ai-cmd="🔍 分析今日行程" class="ai-quick-btn px-2 py-1 rounded-full bg-[#ECF3EF] text-[#3B594B] text-[10px] font-semibold">🔍 分析今日行程</button>
+        <button type="button" data-ai-cmd="📊 分析本週行程" class="ai-quick-btn px-2 py-1 rounded-full bg-[#EBF1F6] text-[#36516E] text-[10px] font-semibold">📊 分析本週行程</button>
         <button type="button" data-ai-cmd="🔄 重新整理今日摘要" class="ai-quick-btn px-2 py-1 rounded-full bg-[#F8F9FA] border border-slate-200 text-slate-700 text-[10px] font-semibold">🔄 重新整理摘要</button>
         <button type="button" data-ai-cmd="12/6要考學輔1-5章" class="ai-quick-btn px-2 py-1 rounded-full bg-[#EEF2FF] text-[#4338CA] text-[10px] font-semibold">📅 拆解12/6學輔1-5章</button>
         <button type="button" data-ai-cmd="📊 診斷本週空堂" class="ai-quick-btn px-2 py-1 rounded-full bg-[#EBF1F6] text-[#36516E] text-[10px] font-semibold">📊 診斷本週空堂</button>
@@ -773,33 +784,28 @@
             </div>
           </label>
         </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold mb-1">星期</label>
-            <select id="slotDayInput" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs">
-              <option value="1">星期一</option><option value="2">星期二</option><option value="3">星期三</option>
-              <option value="4">星期四</option><option value="5">星期五</option><option value="6">星期六</option><option value="0">星期日</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1">生活類別</label>
-            <select id="slotCatInput" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs">
-              <option value="course">霧霾藍・固定課程</option>
-              <option value="study">靛紫色・自主讀書/證照</option>
-              <option value="health">鼠尾草綠・運動與健康</option>
-              <option value="admin">暖杏色・臨時事務/採買</option>
-              <option value="metime">薰衣草紫・Me Time 獨處</option>
-            </select>
-          </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1.5">星期（支援多星期複選）</label>
+          <div id="slotMultiDayPills" class="flex items-center justify-between gap-1.5"></div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">生活類別</label>
+          <select id="slotCatInput" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs">
+            <option value="course">霧霾藍・固定課程</option>
+            <option value="study">靛紫色・自主讀書/證照</option>
+            <option value="health">鼠尾草綠・運動與健康</option>
+            <option value="admin">暖杏色・臨時事務/採買</option>
+            <option value="metime">薰衣草紫・Me Time 獨處</option>
+          </select>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold mb-1">開始時間</label>
-            <input id="slotStartInput" type="time" value="14:00" required class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs" />
+            <label class="block text-xs font-semibold mb-1">開始時間（半小時刻度）</label>
+            <select id="slotStartInput" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs"></select>
           </div>
           <div>
-            <label class="block text-xs font-semibold mb-1">結束時間</label>
-            <input id="slotEndInput" type="time" value="16:00" required class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs" />
+            <label class="block text-xs font-semibold mb-1">結束時間（半小時刻度）</label>
+            <select id="slotEndInput" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs"></select>
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
@@ -1349,6 +1355,7 @@
         });
         if (window.lucide) window.lucide.createIcons();
       if (cloudConfig.url) pullFromCloud(false); else setCloudStatus('unconfigured', '未設定');
+      fetchTainanLiveWeather(false);
       renderActiveCountdownUI();
       setInterval(tickActiveTimers, 1000);
       }
@@ -1370,20 +1377,25 @@
 
         const body = document.getElementById('ttGridBody');
         body.innerHTML = '';
-        const startH = 8;
-        const endH = 22;
-        const rowH = 44;
+        const startMinBound = 7 * 60; // 07:00
+        const endMinBound = 22 * 60 + 30; // 22:30
+        const halfRowH = 24; // 24px per 30 mins = 48px per hour
 
         const rowsWrap = document.createElement('div');
-        for (let h = startH; h < endH; h++) {
+        for (let m = startMinBound; m < endMinBound; m += 30) {
+          const isHour = m % 60 === 0;
+          const hh = String(Math.floor(m / 60)).padStart(2, '0');
+          const mm = String(m % 60).padStart(2, '0');
+          const timeLabel = `${hh}:${mm}`;
+
           const row = document.createElement('div');
-          row.className = 'grid border-b border-slate-100 last:border-b-0';
+          row.className = `grid ${isHour ? 'border-b border-slate-100/80 border-dashed' : 'border-b border-slate-200/70'} last:border-b-0`;
           row.style.gridTemplateColumns = colTemplate;
-          row.style.height = `${rowH}px`;
+          row.style.height = `${halfRowH}px`;
 
           const tCell = document.createElement('div');
-          tCell.className = 'px-2 pt-1 text-right text-[11px] font-semibold text-slate-400 border-r border-slate-200/70';
-          tCell.textContent = `${String(h).padStart(2, '0')}:00`;
+          tCell.className = `px-2 pt-0.5 text-right text-[10px] border-r border-slate-200/70 ${isHour ? 'font-bold text-slate-400' : 'text-slate-300'}`;
+          tCell.textContent = isHour ? timeLabel : ':30';
           row.appendChild(tCell);
 
           days.forEach(d => {
@@ -1391,10 +1403,10 @@
             slotBtn.type = 'button';
             slotBtn.className = 'border-r last:border-r-0 border-slate-100 hover:bg-[#EBF1F6]/40 transition-colors';
             slotBtn.addEventListener('click', () => {
-              document.getElementById('slotDayInput').value = String(d);
-              document.getElementById('slotStartInput').value = `${String(h).padStart(2, '0')}:00`;
-              document.getElementById('slotEndInput').value = `${String(Math.min(22, h + 1)).padStart(2, '0')}:00`;
-              openAddSlotModal();
+              const endM = Math.min(endMinBound, m + 60);
+              const eH = String(Math.floor(endM / 60)).padStart(2, '0');
+              const eMin = String(endM % 60).padStart(2, '0');
+              openAddSlotModal([d], timeLabel, `${eH}:${eMin}`);
             });
             row.appendChild(slotBtn);
           });
@@ -1413,12 +1425,13 @@
           const daySlots = state.slots.filter(s => Number(s.day) === d);
 
           daySlots.forEach(s => {
-            const sMin = Math.max(startH * 60, timeToMin(s.start));
-            const eMin = Math.min(endH * 60, timeToMin(s.end));
+            const sMin = Math.max(startMinBound, timeToMin(s.start));
+            const eMin = Math.min(endMinBound, timeToMin(s.end));
             if (eMin <= sMin) return;
 
-            const topPx = ((sMin - startH * 60) / 60) * rowH + 2;
-            const heightPx = Math.max(24, ((eMin - sMin) / 60) * rowH - 4);
+            const pxPerMin = halfRowH / 30;
+            const topPx = (sMin - startMinBound) * pxPerMin + 1;
+            const heightPx = Math.max(20, (eMin - sMin) * pxPerMin - 2);
             const meta = CAT_META[s.cat] || CAT_META.course;
             const isTemp = s.layer === 'temp';
 
@@ -1449,7 +1462,63 @@
         renderMobileTimetable();
       }
 
-      function openAddSlotModal() {
+      let selectedSlotDays = [1];
+
+      function populateHalfHourSelects(defaultStart = '14:00', defaultEnd = '15:00') {
+        const startSel = document.getElementById('slotStartInput');
+        const endSel = document.getElementById('slotEndInput');
+        startSel.innerHTML = '';
+        endSel.innerHTML = '';
+        for (let m = 7 * 60; m <= 22 * 60 + 30; m += 30) {
+          const val = `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+          if (m < 22 * 60 + 30) {
+            const o1 = document.createElement('option');
+            o1.value = val;
+            o1.textContent = val;
+            if (val === defaultStart) o1.selected = true;
+            startSel.appendChild(o1);
+          }
+          if (m > 7 * 60) {
+            const o2 = document.createElement('option');
+            o2.value = val;
+            o2.textContent = val;
+            if (val === defaultEnd) o2.selected = true;
+            endSel.appendChild(o2);
+          }
+        }
+      }
+
+      function renderSlotMultiDayPills() {
+        const box = document.getElementById('slotMultiDayPills');
+        box.innerHTML = '';
+        const days = [
+          { d: 1, label: '一' }, { d: 2, label: '二' }, { d: 3, label: '三' },
+          { d: 4, label: '四' }, { d: 5, label: '五' }, { d: 6, label: '六' }, { d: 0, label: '日' }
+        ];
+        days.forEach(item => {
+          const active = selectedSlotDays.includes(item.d);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = active
+            ? 'w-9 h-9 rounded-full bg-[#6B8CAE] text-white text-xs font-bold shadow-2xs transition-all'
+            : 'w-9 h-9 rounded-full bg-[#F8F9FA] border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-semibold transition-all';
+          btn.textContent = item.label;
+          btn.addEventListener('click', () => {
+            if (active) {
+              if (selectedSlotDays.length > 1) selectedSlotDays = selectedSlotDays.filter(x => x !== item.d);
+            } else {
+              selectedSlotDays.push(item.d);
+            }
+            renderSlotMultiDayPills();
+          });
+          box.appendChild(btn);
+        });
+      }
+
+      function openAddSlotModal(daysArr = null, startStr = '14:00', endStr = '15:00') {
+        selectedSlotDays = Array.isArray(daysArr) && daysArr.length ? [...daysArr] : [new Date().getDay()];
+        renderSlotMultiDayPills();
+        populateHalfHourSelects(startStr, endStr);
         const m = document.getElementById('addSlotModal');
         m.classList.remove('hidden');
         m.classList.add('flex');
@@ -1904,6 +1973,41 @@
             }
             wrap.appendChild(actWrap);
           }
+          if (msg.action === 'schedule_sport_idle' && msg.idleDay !== undefined) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'mt-1.5 px-3 py-1.5 rounded-xl bg-[#7A9A8B] hover:bg-[#698879] text-white text-[11px] font-semibold shadow-2xs';
+            btn.textContent = `✨ 一鍵將 1 小時運動排入${DAY_LABELS[msg.idleDay]}空閒時段`;
+            btn.addEventListener('click', () => {
+              const d = Number(msg.idleDay);
+              let chosenStart = '16:00', chosenEnd = '17:00';
+              for (let h = 9; h <= 20; h++) {
+                const sMin = h * 60, eMin = (h + 1) * 60;
+                const conflict = state.slots.some(sl => Number(sl.day) === d && timeToMin(sl.start) < eMin && timeToMin(sl.end) > sMin);
+                if (!conflict) {
+                  chosenStart = `${String(h).padStart(2, '0')}:00`;
+                  chosenEnd = `${String(h + 1).padStart(2, '0')}:00`;
+                  break;
+                }
+              }
+              state.slots.push({
+                id: 's_' + Date.now(),
+                title: '1 小時充電運動（AI 排入）',
+                day: d,
+                start: chosenStart,
+                end: chosenEnd,
+                cat: 'health',
+                layer: 'temp',
+                location: '操場 / 健身房',
+                note: '由海豹 AI 深度分析排入最空閒時段'
+              });
+              saveState();
+              renderTimetable();
+              renderDashboard();
+              showToast(`已將 1 小時運動排入 ${DAY_LABELS[d]} ${chosenStart}–${chosenEnd}！`);
+            });
+            wrap.appendChild(btn);
+          }
           if (msg.action === 'jump_timetable') {
             const btn = document.createElement('button');
             btn.type = 'button';
@@ -1975,6 +2079,17 @@
         if (text.includes('重新整理')) {
           renderDailyBriefingCard();
           reply = '已為你重新掃描今日課表、死線與飲水狀態並更新上方簡報卡囉 🔄';
+        } else if (/分析今日|今日行程/.test(text)) {
+          reply = analyzeTodaySchedule();
+        } else if (/分析這週|分析本週|本週行程|空堂診斷/.test(text)) {
+          const res = analyzeWeekSchedule();
+          reply = res.msg;
+          if (res.action) {
+            state.chatMessages.push({ id: 'a_' + Date.now(), sender: 'ai', text: reply, action: res.action, idleDay: res.idleDay });
+            saveState();
+            renderAiChat();
+            return;
+          }
         } else if (text.includes('診斷本週空堂')) {
           const openDays = [1, 2, 3, 4, 5].map(d => {
             const cnt = state.slots.filter(sl => Number(sl.day) === d).length;
@@ -2410,8 +2525,8 @@
         document.getElementById('briefingPeriodBadge').textContent = periodBadge;
         document.getElementById('briefingGreeting').textContent = greeting;
 
-        // Weather
-        document.getElementById('briefingWeather').textContent = '🌤️ 台南多雲時晴 25°C・出門記得帶水壺與防曬／輕便雨具 💧';
+        // Live Tainan Weather
+        document.getElementById('briefingWeather').textContent = formatTainanBriefingWeather();
 
         // Today's classes & study/sport counts
         const todaySlots = state.slots.filter(sl => Number(sl.day) === todayD).sort((a, b) => timeToMin(a.start) - timeToMin(b.start));
@@ -2634,6 +2749,168 @@
         renderActiveCountdownUI();
       }
 
+
+      function findOpenIntervalsForDay(dayNum) {
+        const daySlots = state.slots
+          .filter(sl => Number(sl.day) === Number(dayNum))
+          .map(sl => ({ s: Math.max(7 * 60, timeToMin(sl.start)), e: Math.min(22 * 60 + 30, timeToMin(sl.end)) }))
+          .filter(x => x.e > x.s)
+          .sort((a, b) => a.s - b.s);
+
+        const free = [];
+        let cursor = 7 * 60;
+        daySlots.forEach(sl => {
+          if (sl.s > cursor) free.push({ s: cursor, e: sl.s });
+          if (sl.e > cursor) cursor = sl.e;
+        });
+        if (cursor < 22 * 60 + 30) free.push({ s: cursor, e: 22 * 60 + 30 });
+
+        const fmtM = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+        return free.filter(f => (f.e - f.s) >= 30).map(f => `${fmtM(f.s)}–${fmtM(f.e)}`);
+      }
+
+      function analyzeTodaySchedule() {
+        const todayD = new Date().getDay();
+        const todaySlots = state.slots.filter(sl => Number(sl.day) === todayD);
+        const minsCat = { course: 0, study: 0, health: 0, admin: 0, metime: 0 };
+        let totalSchedMins = 0;
+        todaySlots.forEach(sl => {
+          const d = Math.max(0, timeToMin(sl.end) - timeToMin(sl.start));
+          if (minsCat[sl.cat] !== undefined) minsCat[sl.cat] += d;
+          totalSchedMins += d;
+        });
+
+        const sleepHrs = Number(state.todaySleepHours) || 8.0;
+        const remainHrs = Math.max(0, +(24 - (totalSchedMins / 60) - sleepHrs).toFixed(1));
+        const openIntervals = findOpenIntervalsForDay(todayD);
+
+        const incTop3 = state.top3Tasks.filter(t => !t.done);
+        const incTemp = todaySlots.filter(sl => sl.layer === 'temp' && !sl.done);
+        const doneTop3 = state.top3Tasks.filter(t => t.done).length;
+
+        const fmtH = m => +(m / 60).toFixed(1);
+        let msg = `🔍 【${DAY_LABELS[todayD]}・今日行程深度分析】\n`;
+        msg += `• 固定課程：${fmtH(minsCat.course)}h｜自主讀書：${fmtH(minsCat.study)}h｜運動：${fmtH(minsCat.health)}h｜Me Time：${fmtH(minsCat.metime)}h\n`;
+        msg += `• 扣掉睡眠 ${sleepHrs}h 後，今日剩餘可用空檔約 ${remainHrs} 小時。\n`;
+        msg += `• 具體空堂時段：${openIntervals.length ? openIntervals.slice(0, 3).join('、') : '今日行程已滿檔'}\n\n`;
+        msg += `📋 任務進度：核心三件事已完成 ${doneTop3}/${state.top3Tasks.length} 項。`;
+        if (incTop3.length > 0 || incTemp.length > 0) {
+          const pendingNames = [...incTop3.map(t => t.title), ...incTemp.map(s => s.title)].slice(0, 3);
+          msg += `\n尚未完成：${pendingNames.join('、')}`;
+          if (openIntervals[0]) msg += `\n💡 建議利用「${openIntervals[0]}」空堂優先推進一項！`;
+        } else {
+          msg += `\n✅ 今日待辦已全部清空，晚間記得保留放鬆時間！`;
+        }
+        return msg;
+      }
+
+      function analyzeWeekSchedule() {
+        const days = [1, 2, 3, 4, 5, 6, 0];
+        let busiest = { d: 1, mins: -1 };
+        let idlest = { d: 1, mins: 99999 };
+        let studyMins = 0, healthMeMins = 0, sportCnt = 0;
+
+        days.forEach(d => {
+          const dSlots = state.slots.filter(sl => Number(sl.day) === d);
+          let dMins = 0;
+          dSlots.forEach(sl => {
+            const dur = Math.max(0, timeToMin(sl.end) - timeToMin(sl.start));
+            dMins += dur;
+            if (sl.cat === 'study') studyMins += dur;
+            if (sl.cat === 'health' || sl.cat === 'metime') healthMeMins += dur;
+            if (sl.cat === 'health') sportCnt += 1;
+          });
+          if (dMins > busiest.mins) busiest = { d, mins: dMins };
+          if (dMins < idlest.mins) idlest = { d, mins: dMins };
+        });
+
+        const toH = m => +(m / 60).toFixed(1);
+        let msg = `📊 【本週行程全局診斷】\n`;
+        msg += `• 最忙碌的一天：${DAY_LABELS[busiest.d]}（排程 ${toH(busiest.mins)} 小時）\n`;
+        msg += `• 最空閒的一天：${DAY_LABELS[idlest.d]}（排程 ${toH(idlest.mins)} 小時）\n`;
+        msg += `• 自主讀書總時數：${toH(studyMins)} 小時｜運動與 Me Time：${toH(healthMeMins)} 小時（運動 ${sportCnt} 次）`;
+
+        let action = null;
+        let idleDay = idlest.d;
+        if (sportCnt < 2 || busiest.mins >= 360) {
+          msg += `\n\n💡 偵測到本週運動次數偏少或單日負載較高，建議在最空閒的「${DAY_LABELS[idlest.d]}」補上一小時充電運動！`;
+          action = 'schedule_sport_idle';
+        } else {
+          msg += `\n\n✨ 本週學習與休息節奏相當均衡，繼續保持這份步調！`;
+        }
+        return { msg, action, idleDay };
+      }
+
+
+      let tainanWeather = { loaded: false, error: false, temp: null, rainProb: null, desc: '載入中...' };
+
+      function wmoToZh(code) {
+        if (code === 0) return '晴朗';
+        if (code >= 1 && code <= 2) return '晴時多雲';
+        if (code === 3) return '陰天';
+        if (code === 45 || code === 48) return '有霧';
+        if ((code >= 51 && code <= 65) || (code >= 80 && code <= 82)) return '短暫陣雨';
+        if (code >= 95) return '雷雨';
+        return '多雲';
+      }
+
+      function getWeatherOutfitAdvice() {
+        if (!tainanWeather.loaded) return '記得帶水壺補充水分 💧';
+        const tips = [];
+        if (tainanWeather.rainProb !== null && tainanWeather.rainProb >= 40) tips.push('☂️ 臺南可能下雨，記得帶折疊傘');
+        if (tainanWeather.temp !== null && tainanWeather.temp > 30) tips.push('☀️ 氣溫偏高，出門記得多補水');
+        if (tainanWeather.temp !== null && tainanWeather.temp < 18) tips.push('🧥 氣溫偏涼，記得加件薄外套');
+        if (tips.length === 0) tips.push('出門記得帶水壺 💧');
+        return tips.join('・');
+      }
+
+      function formatTainanBadgeText() {
+        if (tainanWeather.error) return '臺南市｜暫時無法取得即時氣象';
+        if (!tainanWeather.loaded) return '臺南市｜載入即時氣象中...';
+        const rp = tainanWeather.rainProb !== null ? `（降雨機率 ${tainanWeather.rainProb}%）` : '';
+        return `臺南市｜${tainanWeather.desc} ${tainanWeather.temp}°C ${rp}`;
+      }
+
+      function formatTainanBriefingWeather() {
+        if (tainanWeather.error) return '臺南市即時氣象暫時無法連線・出門記得帶水壺 💧';
+        if (!tainanWeather.loaded) return '正在抓取臺南市即時氣象...';
+        return `${formatTainanBadgeText()}・${getWeatherOutfitAdvice()}`;
+      }
+
+      function renderWeatherUI() {
+        const badge = document.getElementById('tainanWeatherBadge');
+        if (badge) badge.textContent = formatTainanBadgeText();
+        const bw = document.getElementById('briefingWeather');
+        if (bw) bw.textContent = formatTainanBriefingWeather();
+        if (tainanWeather.loaded && tainanWeather.rainProb >= 40) {
+          const hint = document.getElementById('dashDynamicHint');
+          if (hint) hint.textContent = '☂️ 臺南可能下雨，記得帶折疊傘！';
+        }
+      }
+
+      async function fetchTainanLiveWeather(showFeedback = false) {
+        try {
+          const url = 'https://api.open-meteo.com/v1/forecast?latitude=22.9997&longitude=120.2270&current=temperature_2m,weather_code&daily=precipitation_probability_max&timezone=Asia%2FTaipei';
+          const res = await fetch(url);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const cur = data && data.current ? data.current : {};
+          const daily = data && data.daily ? data.daily : {};
+          tainanWeather = {
+            loaded: true,
+            error: false,
+            temp: cur.temperature_2m !== undefined ? Math.round(cur.temperature_2m) : null,
+            rainProb: Array.isArray(daily.precipitation_probability_max) && daily.precipitation_probability_max.length ? daily.precipitation_probability_max[0] : null,
+            desc: wmoToZh(cur.weather_code)
+          };
+          if (showFeedback) showToast('已更新臺南市即時氣象 🌤️');
+        } catch (e) {
+          tainanWeather = { loaded: false, error: true, temp: null, rainProb: null, desc: '連線失敗' };
+          if (showFeedback) showToast('無法取得即時氣象，請稍後再試');
+        }
+        renderWeatherUI();
+      }
+
       function initListeners() {
         document.querySelectorAll('.nav-tab-btn').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -2694,7 +2971,7 @@
         });
 
         // Timetable actions
-        document.getElementById('openAddSlotBtn').addEventListener('click', openAddSlotModal);
+        document.getElementById('openAddSlotBtn').addEventListener('click', () => openAddSlotModal());
         document.getElementById('closeAddSlotBtn').addEventListener('click', closeAddSlotModal);
         document.getElementById('cancelAddSlotBtn').addEventListener('click', closeAddSlotModal);
         document.getElementById('clearTempSlotsBtn').addEventListener('click', () => {
@@ -2709,23 +2986,57 @@
           e.preventDefault();
           const title = document.getElementById('slotTitleInput').value.trim();
           const layer = document.querySelector('input[name="slotLayer"]:checked').value;
-          const day = parseInt(document.getElementById('slotDayInput').value, 10);
           const cat = document.getElementById('slotCatInput').value;
           const start = document.getElementById('slotStartInput').value;
           const end = document.getElementById('slotEndInput').value;
           const location = document.getElementById('slotLocationInput').value.trim();
           const note = document.getElementById('slotNoteInput').value.trim();
-          if (!title || timeToMin(end) <= timeToMin(start)) {
-            showToast('請確認名稱與結束時間');
+          const sMin = timeToMin(start);
+          const eMin = timeToMin(end);
+
+          if (!title || eMin <= sMin) {
+            showToast('請確認名稱與結束時間必須晚於開始時間');
             return;
           }
-          state.slots.push({ id: 's_' + Date.now(), title, day, start, end, cat, layer, location, note });
+
+          const addedDays = [];
+          const conflictDays = [];
+
+          selectedSlotDays.forEach((d, idx) => {
+            const hasConflict = state.slots.some(sl => Number(sl.day) === Number(d) && timeToMin(sl.start) < eMin && timeToMin(sl.end) > sMin);
+            if (hasConflict) {
+              conflictDays.push(DAY_LABELS[d]);
+            } else {
+              state.slots.push({
+                id: 's_' + Date.now() + '_' + idx,
+                title,
+                day: d,
+                start,
+                end,
+                cat,
+                layer,
+                location,
+                note
+              });
+              addedDays.push(DAY_LABELS[d]);
+            }
+          });
+
+          if (addedDays.length === 0) {
+            showToast(`⚠️ 所選星期（${conflictDays.join('、')}）該時段皆已有衝突行程！`);
+            return;
+          }
+
           document.getElementById('slotTitleInput').value = '';
           saveState();
           closeAddSlotModal();
           renderTimetable();
           renderDashboard();
-          showToast('已新增時段並同步更新圓餅圖');
+          if (conflictDays.length > 0) {
+            showToast(`已排入 ${addedDays.join('、')}；⚠️ ${conflictDays.join('、')} 已有衝突已略過`);
+          } else {
+            showToast(`已成功排入 ${addedDays.join('、')}並更新圓餅圖！`);
+          }
         });
 
         document.getElementById('closeSlotDetailBtn').addEventListener('click', closeSlotDetailModal);
@@ -3108,6 +3419,10 @@
             btn.textContent = '📅 顯示完整週課表圖';
           }
         });
+
+
+        document.getElementById('refreshWeatherBtn').addEventListener('click', () => fetchTainanLiveWeather(true));
+        document.getElementById('briefingWeatherRefreshBtn').addEventListener('click', () => fetchTainanLiveWeather(true));
 
         document.querySelectorAll('.ai-quick-btn').forEach(btn => {
           btn.addEventListener('click', () => handleAiPrompt(btn.getAttribute('data-ai-cmd')));
