@@ -35,10 +35,6 @@
       0%, 100% { transform: scaleY(1) translateY(0); }
       50% { transform: scaleY(1.03) translateY(-1.5px); }
     }
-    @keyframes flipperWiggle {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-6deg); }
-    }
     @keyframes sealBounceClap {
       0% { transform: translateY(0) scale(1); }
       25% { transform: translateY(-10px) scale(1.06, 0.96); }
@@ -46,16 +42,8 @@
       75% { transform: translateY(-6px) scale(1.03); }
       100% { transform: translateY(0) scale(1); }
     }
-    @keyframes floatZzz {
-      0% { opacity: 0; transform: translate(0, 4px) scale(0.8); }
-      40% { opacity: 1; }
-      100% { opacity: 0; transform: translate(8px, -14px) scale(1.1); }
-    }
     .seal-breathe { animation: sealBreathe 3.2s ease-in-out infinite; transform-origin: bottom center; }
-    .seal-flipper { animation: flipperWiggle 2.8s ease-in-out infinite; transform-origin: center; }
     .seal-bounce { animation: sealBounceClap 0.55s ease-in-out; }
-    .seal-zzz { animation: floatZzz 2.2s ease-in-out infinite; }
-
   </style>
 </head>
 <body class="min-h-screen text-slate-800 dark:text-slate-100 dark:bg-[#0B1120] transition-colors duration-300 antialiased">
@@ -73,7 +61,7 @@
         </div>
       </div>
 
-      <!-- 4 Main Navigation Tabs -->
+      <!-- 5 Main Navigation Tabs -->
       <nav id="mainNavTabs" class="flex items-center gap-1 overflow-x-auto soft-scroll py-0.5 order-3 lg:order-2 w-full lg:w-auto">
         <button type="button" data-nav="dashboard" class="nav-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all">📊 今日儀表板 & 圓餅圖</button>
         <button type="button" data-nav="timetable" class="nav-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all">📅 雙層週課表</button>
@@ -82,11 +70,11 @@
         <button type="button" data-nav="budget" class="nav-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all">💰 記帳與預算</button>
       </nav>
 
-      <!-- Right Controls: Cloud Sync + JSON Backup + Low-Battery Mode -->
+      <!-- Right Controls: Cloud & AI Sync + JSON Backup + Low-Battery Mode -->
       <div class="order-2 lg:order-3 flex items-center gap-2 flex-wrap">
         <button id="cloudSyncBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 shadow-2xs transition-all text-xs font-semibold">
           <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-slate-300"></span>
-          <span>☁️ 雲端同步</span>
+          <span>☁️ 雲端與 AI 設定</span>
           <span id="cloudStatusLabel" class="hidden sm:inline text-[11px] text-slate-400">未設定</span>
         </button>
         <button id="jsonBackupBtn" type="button" title="下載 JSON 備份" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 shadow-2xs text-xs font-semibold text-slate-600 dark:text-slate-300">
@@ -104,7 +92,7 @@
     </div>
   </header>
 
-  <!-- Smart Reminder Slide-Down Banner (Exercise / Study + Pomodoro Launcher) -->
+  <!-- Smart Reminder Slide-Down Banner -->
   <div id="smartReminderBanner" class="hidden max-w-7xl mx-auto px-3 sm:px-6 pt-3">
     <div class="bg-white dark:bg-slate-900 border-l-4 border-[#7A9A8B] rounded-2xl shadow-md border border-slate-200/80 dark:border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div class="flex items-start gap-3">
@@ -208,7 +196,7 @@
                   <span>今日核心三件事</span>
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EBF1F6] text-[#4A6B8C]">Top 3</span>
                 </h2>
-                <p class="text-[11px] text-slate-400 mt-0.5">打勾完成後進度條會即時更新</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">點擊左側圓圈或整張卡片即可完成，進度條即時連動</p>
               </div>
               <span id="top3ProgressLabel" class="text-xs font-bold text-[#5B7D6D]">0 / 3 完成</span>
             </div>
@@ -630,12 +618,15 @@
         <div class="flex items-center gap-2">
           <span class="w-2.5 h-2.5 rounded-full bg-[#7A9A8B]"></span>
           <div>
-            <div class="text-xs font-bold text-slate-900 dark:text-white">小白海豹 AI 助手</div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-bold text-slate-900 dark:text-white">小白海豹 AI 助手</span>
+              <span id="sealAiModeBadge" class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-slate-100 text-slate-500">本地規則模式</span>
+            </div>
             <div class="text-[10px] text-slate-400">三時段動態簡報・喝水久坐提醒</div>
           </div>
         </div>
         <div class="flex items-center gap-1.5">
-          <button id="enableNotifBtn" type="button" class="px-2 py-1 rounded-lg bg-[#FBF3EB] hover:bg-[#f5e5d5] text-[#845526] text-[10px] font-semibold" title="開啟平板系統推播權限">
+          <button id="enableNotifBtn" type="button" class="px-2 py-1 rounded-lg bg-[#FBF3EB] hover:bg-[#f5e5d5] text-[#845526] text-[10px] font-semibold" title="開啟系統推播權限">
             🔔 開啟推播
           </button>
           <button id="testSedentaryBtn" type="button" class="px-2 py-1 rounded-lg bg-[#EBF1F6] hover:bg-[#dce7f0] text-[#36516E] text-[10px] font-semibold" title="預覽久坐與喝水提醒">
@@ -683,7 +674,7 @@
 
       <!-- Input -->
       <form id="aiChatForm" class="p-2.5 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-2">
-        <input id="aiChatInput" type="text" required placeholder="輸入指令（如：12/6要考學輔1-5章、好累）" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8F9FA] dark:bg-slate-800 text-xs focus:outline-none" />
+        <input id="aiChatInput" type="text" required placeholder="問問小豆眉小白海豹（可診斷課表、死線與作息）" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8F9FA] dark:bg-slate-800 text-xs focus:outline-none" />
         <button type="submit" class="p-2 rounded-xl bg-[#6B8CAE] text-white hover:bg-[#5A7B9D] shrink-0" aria-label="送出">
           <i data-lucide="send" class="w-4 h-4"></i>
         </button>
@@ -706,46 +697,34 @@
       🦭 喚醒海豹
     </button>
 
-    <!-- Pure Minimalist White Seal SVG Container -->
+    <!-- Pure Minimalist White Seal SVG Container (with Little Bean Eyebrows 小豆眉) -->
     <div id="sealContainer" class="relative group">
       <button id="sealCollapseBtn" type="button" title="收合小海豹" class="absolute -top-1 -right-1 z-10 w-5 h-5 rounded-full bg-white/90 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-400 hover:text-slate-700 flex items-center justify-center text-[10px] shadow-2xs opacity-80 hover:opacity-100">
         ✕
       </button>
 
-      <!-- Bouncing Water Drop Badge (when sedentary reminder active) -->
+      <!-- Bouncing Water Drop Badge -->
       <span id="sealWaterBadge" class="hidden absolute -top-1 left-0 z-10 text-base animate-bounce pointer-events-none">💧</span>
 
       <button id="sealPokeBtn" type="button" aria-label="點擊小白海豹開啟今日簡報與 AI 助手" class="block focus:outline-none">
         <svg id="sealSvg" viewBox="0 0 150 110" class="w-24 h-20 sm:w-28 sm:h-22 cursor-pointer">
           <g id="sealAnimGroup" class="seal-breathe">
-            <!-- Pure Cream White Chubby Silhouette (no blush, no eyebrows, no mouth, no complex shadows) -->
             <path d="M 114 82 Q 138 77 142 87 Q 136 96 118 93 Z" fill="#FFFDF8" stroke="#5D534A" stroke-width="2.4" stroke-linejoin="round" />
             <path d="M 26 78 C 22 48, 48 32, 76 34 C 106 36, 126 56, 124 82 C 122 96, 102 98, 76 98 C 46 98, 28 92, 26 78 Z" fill="#FFFDF8" stroke="#5D534A" stroke-width="2.5" stroke-linejoin="round" />
-
-            <!-- Minimalist Flippers -->
             <path d="M 34 80 Q 16 80 18 89 Q 22 96 40 91" fill="#FFFDF8" stroke="#5D534A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
             <path d="M 96 82 Q 114 87 109 95 Q 100 98 89 91" fill="#FFFDF8" stroke="#5D534A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
-
             <!-- Two Cute Round Gray-Brown Dot Eyebrows (小豆眉) -->
             <circle cx="50" cy="49" r="2.1" fill="#6D6258" />
             <circle cx="74" cy="49" r="2.1" fill="#6D6258" />
-
-            <!-- Pure Black Round Eyes -->
             <g id="sealEyesAwake">
               <circle cx="49" cy="59" r="4.3" fill="#1E293B" />
               <circle cx="75" cy="59" r="4.3" fill="#1E293B" />
             </g>
-
-            <!-- Low-Battery Mode: Closed Sleeping Eyes (˘ ˘) -->
             <g id="sealEyesSleepy" class="hidden">
               <path d="M 44 60 Q 49 64 54 60" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" />
               <path d="M 70 60 Q 75 64 80 60" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" />
             </g>
-
-            <!-- Dark Oval Nose -->
             <ellipse cx="62" cy="65" rx="4" ry="2.8" fill="#334155" />
-
-            <!-- Low-Saturation Sage Green Leaf on Head -->
             <g id="sealLeaf">
               <path d="M 62 34 Q 62 25 68 21" fill="none" stroke="#5D534A" stroke-width="2" stroke-linecap="round" />
               <path d="M 67 23 Q 79 14 83 23 Q 74 30 67 23 Z" fill="#7A9A8B" stroke="#4F7060" stroke-width="1.5" stroke-linejoin="round" />
@@ -826,7 +805,7 @@
     </div>
   </div>
 
-  <!-- Slot Detail Modal (Click to inspect & edit note or delete) -->
+  <!-- Slot Detail Modal -->
   <div id="slotDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-[2px]">
     <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 w-full max-w-md overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-start justify-between">
@@ -863,7 +842,6 @@
     </div>
   </div>
 
-
   <!-- Batch Import Fixed Timetable Modal -->
   <div id="batchImportModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-[2px]">
     <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 w-full max-w-lg overflow-hidden">
@@ -882,39 +860,64 @@
     </div>
   </div>
 
-
-  <!-- Cloud Sync Settings Modal -->
+  <!-- Cloud Sync & Gemini AI Settings Modal -->
   <div id="cloudSyncModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-[2px]">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 w-full max-w-md overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 w-full max-w-md overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
         <div class="flex items-center gap-2">
-          <span class="text-base">☁️</span>
-          <h3 class="text-base font-bold text-slate-900 dark:text-white">Google 試算表雲端同步設定</h3>
+          <span class="text-base">⚙️</span>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">雲端同步與 Gemini AI 金鑰設定</h3>
         </div>
         <button id="closeCloudModalBtn" type="button" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
-      <form id="cloudSyncForm" class="p-5 space-y-3.5">
-        <div>
-          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Google Apps Script 網頁應用程式網址</label>
-          <input id="cloudUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8F9FA] dark:bg-slate-800 text-xs" />
+      <div class="p-5 space-y-5 overflow-y-auto soft-scroll">
+        <!-- Section 1: Google Gemini API Key (Stored separately in localStorage, excluded from JSON backup) -->
+        <div class="p-3.5 rounded-2xl bg-[#EEF2FF]/60 dark:bg-slate-800/80 border border-[#6366F1]/25 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label for="geminiApiKeyInput" class="block text-xs font-bold text-[#3730A3] dark:text-indigo-300">🔑 Google Gemini API Key</label>
+            <span id="geminiKeyStatusTag" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 text-slate-500">尚未儲存</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+            僅儲存於此瀏覽器的獨立本機空間（匯出 JSON 備份或雲端同步時將自動排除）。設定後小白海豹將使用 <code class="px-1 py-0.5 rounded bg-white/80 dark:bg-slate-900 text-[10px]">gemini-2.5-flash</code> 結合你的課表、死線與睡眠預算提供專屬建議。
+          </p>
+          <div class="flex gap-2">
+            <input id="geminiApiKeyInput" type="password" autocomplete="off" placeholder="貼上 AIzaSy... 金鑰" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs" />
+            <button id="saveGeminiKeyBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#6366F1] hover:bg-indigo-600 text-white text-xs font-semibold shrink-0 transition-colors">
+              儲存金鑰
+            </button>
+          </div>
+          <div class="flex justify-end">
+            <button id="clearGeminiKeyBtn" type="button" class="text-[11px] font-semibold text-rose-500 hover:underline">清除 Gemini 金鑰</button>
+          </div>
         </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">個人同步驗證碼（選填，僅存於本機）</label>
-          <input id="cloudTokenInput" type="password" placeholder="可選填自訂驗證密碼" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8F9FA] dark:bg-slate-800 text-xs" />
-        </div>
-        <div class="grid grid-cols-2 gap-2 pt-1">
-          <button id="forceUploadCloudBtn" type="button" class="px-3 py-2 rounded-xl border border-[#6B8CAE]/50 bg-[#EBF1F6] hover:bg-[#dce7f0] text-[#36516E] text-xs font-bold transition-colors">
-            ⬆️ 立即上傳覆蓋雲端
-          </button>
-          <button id="forceDownloadCloudBtn" type="button" class="px-3 py-2 rounded-xl border border-[#7A9A8B]/50 bg-[#ECF3EF] hover:bg-[#dcebe2] text-[#3B594B] text-xs font-bold transition-colors">
-            ⬇️ 立即從雲端下載覆蓋
-          </button>
-        </div>
-        <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
-          <button id="clearCloudConfigBtn" type="button" class="text-xs font-semibold text-rose-500 hover:underline">清除雲端設定</button>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-[#6B8CAE] hover:bg-[#5A7B9D] text-white text-xs font-semibold">儲存並啟用同步</button>
-        </div>
-      </form>
+
+        <!-- Section 2: Google Sheets Cloud Sync -->
+        <form id="cloudSyncForm" class="space-y-3.5">
+          <div class="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+            <span>☁️ Google 試算表雲端同步設定</span>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Google Apps Script 網頁應用程式網址</label>
+            <input id="cloudUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8F9FA] dark:bg-slate-800 text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">個人同步驗證碼（選填，僅存於本機）</label>
+            <input id="cloudTokenInput" type="password" placeholder="可選填自訂驗證密碼" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8F9FA] dark:bg-slate-800 text-xs" />
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button id="forceUploadCloudBtn" type="button" class="px-3 py-2 rounded-xl border border-[#6B8CAE]/50 bg-[#EBF1F6] hover:bg-[#dce7f0] text-[#36516E] text-xs font-bold transition-colors">
+              ⬆️ 立即上傳覆蓋雲端
+            </button>
+            <button id="forceDownloadCloudBtn" type="button" class="px-3 py-2 rounded-xl border border-[#7A9A8B]/50 bg-[#ECF3EF] hover:bg-[#dcebe2] text-[#3B594B] text-xs font-bold transition-colors">
+              ⬇️ 立即從雲端下載覆蓋
+            </button>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
+            <button id="clearCloudConfigBtn" type="button" class="text-xs font-semibold text-rose-500 hover:underline">清除雲端設定</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-[#6B8CAE] hover:bg-[#5A7B9D] text-white text-xs font-semibold">儲存並啟用同步</button>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
 
@@ -924,6 +927,7 @@
   <script>
     (function () {
       const STORAGE_KEY = 'campusflow_v2_state';
+      const GEMINI_KEY_STORAGE = 'campusflow_gemini_api_key_v1';
 
       const CAT_META = {
         course: { label: '固定課程', color: '#6B8CAE', bg: 'bg-[#EBF1F6]', border: 'border-[#6B8CAE]', text: 'text-[#36516E]' },
@@ -994,7 +998,7 @@
         settledMonths: {},
         activeTimers: [],
         chatMessages: [
-          { id: 'c0', sender: 'ai', text: '嗨！我是你的智慧生活秘書。\n試著輸入「明天下午4點排暫存時段去運動」或「好累」，也可以直接點下方快捷提問喔！' }
+          { id: 'c0', sender: 'ai', text: '嗨！我是小豆眉小白海豹 🦭\n試著輸入「明天下午4點排暫存時段去運動」或「好累」，若已在設定填入 Gemini API Key，也能直接問我任何課表、死線與作息規劃問題喔！' }
         ]
       };
 
@@ -1009,7 +1013,7 @@
       let mobileSelectedDay = new Date().getDay();
       let mobileForceFullGrid = false;
 
-      // Pomodoro state
+      // Pomodoro & Micro-task state
       let pomoSeconds = 1500;
       let pomoRunning = false;
       let pomoTimerId = null;
@@ -1017,6 +1021,44 @@
       let microSeconds = 900;
       let microRunning = false;
       let microTimerId = null;
+
+      // Gemini API Key management (stored separately in localStorage, never in state or JSON backup)
+      function getStoredGeminiApiKey() {
+        try {
+          return (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function setStoredGeminiApiKey(keyStr) {
+        try {
+          const clean = (keyStr || '').trim();
+          if (clean) localStorage.setItem(GEMINI_KEY_STORAGE, clean);
+          else localStorage.removeItem(GEMINI_KEY_STORAGE);
+        } catch (e) {
+          // ignore
+        }
+        updateGeminiKeyStatusUI();
+      }
+
+      function updateGeminiKeyStatusUI() {
+        const hasKey = Boolean(getStoredGeminiApiKey());
+        const tag = document.getElementById('geminiKeyStatusTag');
+        const modeBadge = document.getElementById('sealAiModeBadge');
+        if (tag) {
+          tag.textContent = hasKey ? '已儲存金鑰 ✓' : '尚未儲存';
+          tag.className = hasKey
+            ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#ECF3EF] text-[#3B594B]'
+            : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 text-slate-500';
+        }
+        if (modeBadge) {
+          modeBadge.textContent = hasKey ? '✨ Gemini 2.5 Flash 已連線' : '本地規則模式';
+          modeBadge.className = hasKey
+            ? 'px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-[#EEF2FF] text-[#4338CA]'
+            : 'px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-slate-100 text-slate-500';
+        }
+      }
 
       function loadState() {
         try {
@@ -1309,6 +1351,7 @@
         renderWeeklyRhythm();
       }
 
+      // Top 3 Core Tasks interactive toggle + delete + progress sync
       function renderTop3Tasks() {
         const list = document.getElementById('top3TaskList');
         list.innerHTML = '';
@@ -1318,49 +1361,72 @@
         document.getElementById('top3ProgressLabel').textContent = `${doneCount} / ${top3.length} 完成`;
         document.getElementById('top3ProgressBar').style.width = `${pct}%`;
 
+        if (top3.length === 0) {
+          list.innerHTML = '<div class="text-xs text-slate-400 text-center py-4 bg-[#F8F9FA] rounded-xl">目前還沒有設定核心任務，在下方新增一項吧！</div>';
+          return;
+        }
+
         top3.forEach(t => {
           const row = document.createElement('div');
-          row.className = `flex items-center justify-between gap-2 p-3 rounded-xl border transition-all ${t.done ? 'bg-slate-50 border-slate-100 opacity-60' : 'bg-white border-slate-200/80'}`;
-          const label = document.createElement('label');
-          label.className = 'flex items-center gap-2.5 cursor-pointer flex-1';
-          const cb = document.createElement('input');
-          cb.type = 'checkbox';
-          cb.checked = t.done;
-          cb.className = 'w-4 h-4 accent-[#7A9A8B] rounded';
-          cb.addEventListener('change', () => {
-            t.done = cb.checked;
+          row.className = `flex items-center justify-between gap-2 p-3 rounded-xl border transition-all cursor-pointer select-none ${
+            t.done ? 'bg-[#ECF3EF]/40 border-[#7A9A8B]/40' : 'bg-white border-slate-200/80 hover:border-[#6B8CAE]/60'
+          }`;
+
+          const toggleBtn = document.createElement('button');
+          toggleBtn.type = 'button';
+          toggleBtn.className = 'flex items-center gap-2.5 flex-1 text-left focus:outline-none';
+          toggleBtn.innerHTML = `
+            <span class="w-5 h-5 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+              t.done ? 'bg-[#7A9A8B] text-white' : 'border-2 border-slate-300 bg-white'
+            }">
+              ${t.done ? '✓' : ''}
+            </span>
+            <span class="text-xs sm:text-sm font-semibold transition-all ${t.done ? 'line-through text-slate-400' : 'text-slate-800'}">${escapeHtml(t.title)}</span>
+          `;
+
+          const handleToggle = (e) => {
+            e.stopPropagation();
+            t.done = !t.done;
             saveState();
             renderTop3Tasks();
-            if (t.done) triggerSealCelebrate('完成核心任務！海豹拍拍手 🎉');
-          });
-          const span = document.createElement('span');
-          span.className = `text-xs sm:text-sm font-semibold ${t.done ? 'line-through text-slate-400' : 'text-slate-800'}`;
-          span.textContent = t.title;
-          label.appendChild(cb);
-          label.appendChild(span);
+            if (!document.getElementById('aiChatPanel').classList.contains('hidden')) {
+              renderDailyBriefingCard();
+            }
+            if (t.done) {
+              triggerSealCelebrate('完成核心任務！海豹拍拍手 🎉');
+              showToast('已完成一項核心任務 ✅');
+            } else {
+              showToast('已恢復為待完成狀態');
+            }
+          };
+
+          row.addEventListener('click', handleToggle);
+          toggleBtn.addEventListener('click', handleToggle);
 
           const del = document.createElement('button');
           del.type = 'button';
-          del.className = 'p-1 text-slate-300 hover:text-rose-500';
+          del.title = '移除任務';
+          del.className = 'p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 transition-colors shrink-0';
           del.innerHTML = '<i data-lucide="x" class="w-3.5 h-3.5"></i>';
-          del.addEventListener('click', () => {
+          del.addEventListener('click', (e) => {
+            e.stopPropagation();
             state.top3Tasks = state.top3Tasks.filter(x => x.id !== t.id);
             saveState();
             renderTop3Tasks();
+            if (!document.getElementById('aiChatPanel').classList.contains('hidden')) {
+              renderDailyBriefingCard();
+            }
+            showToast('已移除該任務');
           });
 
-          row.appendChild(label);
+          row.appendChild(toggleBtn);
           row.appendChild(del);
           list.appendChild(row);
         });
         if (window.lucide) window.lucide.createIcons();
-      if (cloudConfig.url) pullFromCloud(false); else setCloudStatus('unconfigured', '未設定');
-      fetchTainanLiveWeather(false);
-      renderActiveCountdownUI();
-      setInterval(tickActiveTimers, 1000);
       }
 
-      // PAGE 1: Dual-Layer Weekly Timetable (08:00 - 22:00, Mon-Sun)
+      // PAGE 1: Dual-Layer Weekly Timetable (07:00 - 22:30, Mon-Sun)
       function renderTimetable() {
         const days = [1, 2, 3, 4, 5, 6, 0];
         const colTemplate = `60px repeat(7, minmax(0, 1fr))`;
@@ -1377,9 +1443,9 @@
 
         const body = document.getElementById('ttGridBody');
         body.innerHTML = '';
-        const startMinBound = 7 * 60; // 07:00
-        const endMinBound = 22 * 60 + 30; // 22:30
-        const halfRowH = 24; // 24px per 30 mins = 48px per hour
+        const startMinBound = 7 * 60;
+        const endMinBound = 22 * 60 + 30;
+        const halfRowH = 24;
 
         const rowsWrap = document.createElement('div');
         for (let m = startMinBound; m < endMinBound; m += 30) {
@@ -1437,13 +1503,13 @@
 
             const card = document.createElement('button');
             card.type = 'button';
-            card.className = `pointer-events-auto absolute left-1 right-1 rounded-xl border ${meta.bg} ${meta.border} ${isTemp ? 'border-dashed border-2' : ''} px-2 py-1 text-left shadow-2xs hover:shadow-md transition-all overflow-hidden`;
+            card.className = `pointer-events-auto absolute left-1 right-1 rounded-xl border ${meta.bg} ${meta.border} ${isTemp ? 'border-dashed border-2' : ''} px-2 py-1 text-left shadow-2xs hover:shadow-md transition-all overflow-hidden ${s.done ? 'opacity-65' : ''}`;
             card.style.top = `${topPx}px`;
             card.style.height = `${heightPx}px`;
 
             card.innerHTML = `
               <div class="flex items-center justify-between gap-1">
-                <span class="text-[11px] font-bold ${meta.text} truncate">${escapeHtml(s.title)}</span>
+                <span class="text-[11px] font-bold ${meta.text} truncate ${s.done ? 'line-through' : ''}">${escapeHtml(s.title)}</span>
                 ${isTemp ? '<span class="shrink-0 text-[9px] font-bold px-1 rounded bg-white/80 text-slate-600">暫存</span>' : ''}
               </div>
               <div class="text-[10px] ${meta.text} opacity-80 truncate">${s.start}–${s.end}${s.location ? ' ・ ' + escapeHtml(s.location) : ''}</div>
@@ -1925,13 +1991,133 @@
             pomoRunning = false;
             clearInterval(pomoTimerId);
             playChime();
-            showToast('25 分鐘專注完成！起來伸展一下吧'); updateSealAppearance(); triggerSealCelebrate('番茄鐘 25 分鐘完成囉！🎉');
+            showToast('25 分鐘專注完成！起來伸展一下吧');
+            updateSealAppearance();
+            triggerSealCelebrate('番茄鐘 25 分鐘完成囉！🎉');
             pomoSeconds = 1500;
             updatePomoUI();
           }
         }, 1000);
         updatePomoUI();
         updateSealAppearance();
+      }
+
+      // Build comprehensive personal context snapshot for Gemini 2.5 Flash
+      function buildSealSystemPrompt() {
+        const now = new Date();
+        const todayStr = fmtDateKey(now);
+        const todayDayNum = now.getDay();
+        const dayOrder = [1, 2, 3, 4, 5, 6, 0];
+
+        const timetableLines = dayOrder.map(d => {
+          const daySlots = (state.slots || [])
+            .filter(s => Number(s.day) === d)
+            .sort((a, b) => timeToMin(a.start) - timeToMin(b.start));
+          if (daySlots.length === 0) return `- ${DAY_LABELS[d]}：無排程`;
+          const items = daySlots.map(s => {
+            const catName = (CAT_META[s.cat] && CAT_META[s.cat].label) || s.cat;
+            const layerName = s.layer === 'temp' ? '暫存' : '永久';
+            return `${s.start}-${s.end} ${s.title}[${catName}/${layerName}${s.done ? '/已完成' : ''}]`;
+          }).join('、');
+          return `- ${DAY_LABELS[d]}：${items}`;
+        }).join('\n');
+
+        const upcomingDeadlines = (state.calendarEvents || [])
+          .filter(ev => !ev.done && ev.date >= todayStr)
+          .sort((a, b) => a.date.localeCompare(b.date))
+          .slice(0, 8)
+          .map(ev => `- ${ev.date}：${ev.title}${ev.note ? '（' + ev.note + '）' : ''}`)
+          .join('\n') || '- 近期無未完成死線';
+
+        const top3Lines = (state.top3Tasks || []).slice(0, 3)
+          .map(t => `- [${t.done ? '已完成' : '未完成'}] ${t.title}`)
+          .join('\n') || '- 尚未設定核心三件事';
+
+        const mKey = getMonthKey(new Date());
+        const monthEntries = (state.ledgerEntries || []).filter(x => (x.date || '').startsWith(mKey));
+        let monthExp = 0;
+        monthEntries.forEach(x => { if (x.type !== 'income') monthExp += Number(x.amount) || 0; });
+        const budgetTotal = Math.max(100, Number(state.weeklyBudgetTotal) || 1500);
+        const budgetRem = Math.max(0, budgetTotal - monthExp);
+
+        return `你是「小豆眉小白海豹」，大學生智慧生活管家 CampusFlow 的貼身 AI 夥伴。
+請用溫柔、務實、不說教、精簡好讀的繁體中文（台灣大學生習慣用語，適度點綴 1～2 個海豹或生活感 emoji）回答與診斷行程。
+回覆時請直接根據下方即時打包的使用者生活資料給出具體建議（例如指出具體星期幾的空堂時段、提醒 22:30 睡前保護與 Me Time、留意近期死線壓力或預算剩餘），避免空泛敷衍。
+
+【目前時間與地點】
+- 今天日期：${todayStr}（${DAY_LABELS[todayDayNum]}），現在時間 ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}
+- 所在地與即時天氣：${formatTainanBriefingWeather()}
+
+【1. 雙層週課表（07:00–22:30）】
+${timetableLines}
+
+【2. 月曆近期死線與考試】
+${upcomingDeadlines}
+
+【3. 今日核心三件事（Top 3）】
+${top3Lines}
+
+【4. 睡眠與健康紀錄】
+- 就寢與起床：${state.sleepBed || '22:30'} 就寢 ～ ${state.sleepWake || '07:30'} 起床（今日睡眠 ${Number(state.todaySleepHours) || 8.0} 小時，睡眠品質 ${state.sleepStars || 4}/5 顆星）
+- 本週睡眠時數趨勢（週一至週日）：${(state.weeklySleepData || []).join('h, ')}h
+- 今日飲水量：${state.waterCups || 0} / 8 杯
+
+【5. 本週生活預算餘額】
+- 設定預算總額：NT$ ${budgetTotal.toLocaleString()}
+- 本月累計支出：NT$ ${monthExp.toLocaleString()}
+- 剩餘可用預算餘額：NT$ ${budgetRem.toLocaleString()}`;
+      }
+
+      async function callGeminiApi(userPrompt) {
+        const apiKey = getStoredGeminiApiKey();
+        if (!apiKey) return null;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) return null;
+
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const systemPrompt = buildSealSystemPrompt();
+
+        const recentHistory = (state.chatMessages || [])
+          .filter(m => !m.isLoading && m.id !== 'c0')
+          .slice(-6)
+          .map(m => ({
+            role: m.sender === 'user' ? 'user' : 'model',
+            parts: [{ text: m.text }]
+          }));
+
+        const contents = [
+          ...recentHistory,
+          { role: 'user', parts: [{ text: userPrompt }] }
+        ];
+
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: {
+              parts: [{ text: systemPrompt }]
+            },
+            contents,
+            generationConfig: {
+              temperature: 0.7,
+              maxOutputTokens: 700
+            }
+          })
+        });
+
+        if (!res.ok) {
+          throw new Error(`Gemini HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        const replyText = data &&
+          data.candidates &&
+          data.candidates[0] &&
+          data.candidates[0].content &&
+          Array.isArray(data.candidates[0].content.parts)
+          ? data.candidates[0].content.parts.map(p => p.text || '').join('').trim()
+          : '';
+
+        if (!replyText) throw new Error('Empty Gemini response');
+        return replyText;
       }
 
       // Floating AI Assistant
@@ -1945,7 +2131,7 @@
           const bubble = document.createElement('div');
           bubble.className = isUser
             ? 'max-w-[85%] px-3 py-2 rounded-2xl rounded-tr-sm bg-[#6B8CAE] text-white text-xs whitespace-pre-line'
-            : 'max-w-[90%] px-3 py-2 rounded-2xl rounded-tl-sm bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs whitespace-pre-line';
+            : `max-w-[90%] px-3 py-2 rounded-2xl rounded-tl-sm bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs whitespace-pre-line ${msg.isLoading ? 'animate-pulse text-slate-400' : ''}`;
           bubble.textContent = msg.text;
           wrap.appendChild(bubble);
 
@@ -1967,7 +2153,7 @@
               const notifBtn = document.createElement('button');
               notifBtn.type = 'button';
               notifBtn.className = 'px-2.5 py-1 rounded-xl bg-[#FBF3EB] text-[#845526] text-[11px] font-semibold';
-              notifBtn.textContent = '🔔 開啟平板系統推播權限';
+              notifBtn.textContent = '🔔 開啟系統推播權限';
               notifBtn.addEventListener('click', requestTabletNotificationPermission);
               actWrap.appendChild(notifBtn);
             }
@@ -2028,7 +2214,7 @@
               state.lowBatteryMode = true;
               saveState();
               applyLowBatteryMode();
-      updateSealAppearance();
+              updateSealAppearance();
             });
             wrap.appendChild(btn);
           }
@@ -2037,11 +2223,8 @@
         box.scrollTop = box.scrollHeight;
       }
 
-      function handleAiPrompt(raw) {
-        const text = raw.trim();
-        if (!text) return;
-        state.chatMessages.push({ id: 'u_' + Date.now(), sender: 'user', text });
-
+      // Local rule-based fallback handler (used when API Key is unset, offline, or for instant local actions)
+      function runLocalRuleResponse(text) {
         let reply = '';
         let action = null;
 
@@ -2126,7 +2309,6 @@
               const d = (curDay + searchDayOffset) % 7;
               const startHr = searchDayOffset === 0 ? Math.max(8, new Date().getHours() + 1) : 9;
               for (let h = startHr; h <= 21; h++) {
-                // Avoid >= 22:30 sleep & avoid existing slots (including Me Time)
                 const sMin = h * 60;
                 const eMin = (h + 1) * 60;
                 if (eMin > 22 * 60 + 30) continue;
@@ -2165,7 +2347,7 @@
         } else if (text.includes('推薦今日減脂餐')) {
           switchMainTab('nutrition');
           generateHealthMeal();
-          reply = '已幫你切換到「營養與備餐」分頁並生成了一份 15 分鐘高蛋白減脂餐食譜！';
+          reply = '已幫你切換到「健康與睡眠管理中心」分頁並生成了一份 15 分鐘高蛋白減脂餐食譜！';
         } else if (text.includes('運動與讀書時數是否平衡')) {
           let studyMins = 0, healthMins = 0;
           state.slots.forEach(s => {
@@ -2221,7 +2403,7 @@
             reply = '收到！若要記帳可輸入「午餐 雞胸肉便當 95」。';
           }
         } else {
-          reply = '收到！你可以試著對我說「明天下午4點排暫存時段去運動」、「午餐 雞胸肉便當 95」或「好累」，也可以直接點上方快捷膠囊喔！';
+          reply = '收到！你可以試著對我說「明天下午4點排暫存時段去運動」、「午餐 雞胸肉便當 95」或「好累」，也可以在右上角「☁️ 雲端與 AI 設定」填入 Gemini API Key 啟用真實 AI 對話喔！';
         }
 
         state.chatMessages.push({ id: 'a_' + Date.now(), sender: 'ai', text: reply, action });
@@ -2229,6 +2411,53 @@
         renderAiChat();
       }
 
+      async function handleAiPrompt(raw) {
+        const text = raw.trim();
+        if (!text) return;
+        state.chatMessages.push({ id: 'u_' + Date.now(), sender: 'user', text });
+
+        // Local direct state-mutating commands that always execute cleanly
+        const hasTimerCmd = /(?:提醒我|幫我記|設|定)?\s*(半|[一二兩三四五六七八九十]+|\d+(?:\.\d+)?)\s*(小時|鐘頭|hr|hrs|分鐘|分|min|mins)\s*(?:後|以後|之後)?\s*(.+)/i.test(text);
+        const hasExamCmd = /(\d{1,2})\/(\d{1,2})[^\d]*(?:要考|考|期中|期末)?\s*([\u4e00-\u9fa5A-Za-z0-9]+?)\s*(\d+)\s*[-~～到]\s*(\d+)\s*章/.test(text);
+        const hasSlotCmd = /排|運動|讀書|暫存/.test(text) && /\d+點|\d{1,2}:\d{2}/.test(text);
+        const isLocalActionCmd = hasTimerCmd || hasExamCmd || hasSlotCmd || text.includes('重新整理') || text.includes('順延今日未完成');
+
+        const apiKey = getStoredGeminiApiKey();
+        const isOnline = typeof navigator === 'undefined' || navigator.onLine !== false;
+
+        if (!apiKey || !isOnline || isLocalActionCmd) {
+          runLocalRuleResponse(text);
+          return;
+        }
+
+        // Show gentle loading indicator while querying Gemini 2.5 Flash
+        const loadingId = 'loading_' + Date.now();
+        state.chatMessages.push({ id: loadingId, sender: 'ai', text: '🦭 小白海豹正在翻閱你的課表與死線思考中...', isLoading: true });
+        renderAiChat();
+
+        try {
+          const geminiReply = await callGeminiApi(text);
+          state.chatMessages = state.chatMessages.filter(m => m.id !== loadingId);
+          if (geminiReply) {
+            const action = /好累|沒電|累了|疲憊/.test(text) ? 'low_battery' : null;
+            state.chatMessages.push({
+              id: 'a_' + Date.now(),
+              sender: 'ai',
+              text: geminiReply,
+              action
+            });
+            saveState();
+            renderAiChat();
+            return;
+          }
+        } catch (err) {
+          state.chatMessages = state.chatMessages.filter(m => m.id !== loadingId);
+          showToast('Gemini 暫時無法連線，已自動切換為本地智慧回覆');
+        }
+
+        // Graceful fallback to local rules on API error or offline
+        runLocalRuleResponse(text);
+      }
 
       function getMonthKey(d) {
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
@@ -2308,7 +2537,6 @@
         if (window.lucide) window.lucide.createIcons();
       }
 
-
       function checkHighPressureWeeks() {
         const important = state.calendarEvents.filter(x => !x.done && (x.type === 'exam' || x.type === 'deadline'));
         const dates = [...new Set(important.map(x => x.date))].sort();
@@ -2385,13 +2613,14 @@
             microRunning = false;
             clearInterval(microTimerId);
             playChime();
-            showToast('15 分鐘微任務完成！'); triggerSealCelebrate('15 分鐘專注達標！海豹為你歡呼 ✨');
+            showToast('15 分鐘微任務完成！');
+            updateSealAppearance();
+            triggerSealCelebrate('15 分鐘專注達標！海豹為你歡呼 ✨');
           }
         }, 1000);
         updateMicroTimerUI();
         updateSealAppearance();
       }
-
 
       function renderWeeklyRhythm() {
         let studyMins = 0, sportCnt = 0, meMins = 0;
@@ -2444,7 +2673,6 @@
           list.appendChild(lbl);
         });
       }
-
 
       let lastStretchTs = Date.now();
       let sealBubbleTimer = null;
@@ -2524,11 +2752,8 @@
 
         document.getElementById('briefingPeriodBadge').textContent = periodBadge;
         document.getElementById('briefingGreeting').textContent = greeting;
-
-        // Live Tainan Weather
         document.getElementById('briefingWeather').textContent = formatTainanBriefingWeather();
 
-        // Today's classes & study/sport counts
         const todaySlots = state.slots.filter(sl => Number(sl.day) === todayD).sort((a, b) => timeToMin(a.start) - timeToMin(b.start));
         const courseSlots = todaySlots.filter(sl => sl.cat === 'course');
         const studySportSlots = todaySlots.filter(sl => sl.cat === 'study' || sl.cat === 'health');
@@ -2546,7 +2771,6 @@
           schedBox.innerHTML = `<div>🌙 晚間提醒：備餐、整理明天書包，22:30 準備放下手機收心</div><div>📆 明日預告：<b>${escapeHtml(tmrFirst)}</b></div>`;
         }
 
-        // 22:30 - 05:30 Gentle Bedtime Guardrail
         const incBox = document.getElementById('briefingIncompleteBox');
         const dlBox = document.getElementById('briefingDeadlineBox');
         if (isBedtimeHours()) {
@@ -2558,7 +2782,6 @@
         }
         dlBox.classList.remove('hidden');
 
-        // Incomplete tasks + one-click postpone button
         const incompleteTop3 = state.top3Tasks.filter(t => !t.done);
         const incompleteTemp = todaySlots.filter(sl => sl.layer === 'temp' && !sl.done);
         incBox.innerHTML = '';
@@ -2579,7 +2802,6 @@
           incBox.appendChild(ppBtn);
         }
 
-        // Nearest Calendar Deadline
         const todayStr = fmtDateKey(now);
         const upcoming = state.calendarEvents
           .filter(ev => !ev.done && ev.date >= todayStr)
@@ -2592,12 +2814,10 @@
           dlBox.textContent = '⏳ 近期月曆無急迫死線，維持穩定節奏即可';
         }
 
-        // Hydration & Sedentary status
         const minsSinceWalk = Math.floor((Date.now() - lastStretchTs) / 60000);
         const waterMsg = state.waterCups < 8 ? `飲水 ${state.waterCups}/8 杯（記得多喝水💧）` : `飲水 ${state.waterCups}/8 杯已達標！`;
         document.getElementById('briefingHealthBox').innerHTML = `<span>💧 ${waterMsg}</span><span>距離上次走動 ${minsSinceWalk} 分鐘</span>`;
       }
-
 
       function isBedtimeHours() {
         const now = new Date();
@@ -2660,7 +2880,6 @@
         if (window.lucide) window.lucide.createIcons();
       }
 
-
       function requestTabletNotificationPermission() {
         if (!('Notification' in window)) {
           showToast('目前瀏覽器環境不支援系統推播，將以網頁內音效與橫幅提醒');
@@ -2690,7 +2909,7 @@
             new Notification('CampusFlow 小白海豹提醒', { body: `時間到囉！該去${title}了 🧺` });
           }
         } catch (e) {
-          // ignore notification error in sandbox
+          // ignore
         }
       }
 
@@ -2748,7 +2967,6 @@
         }
         renderActiveCountdownUI();
       }
-
 
       function findOpenIntervalsForDay(dayNum) {
         const daySlots = state.slots
@@ -2840,7 +3058,6 @@
         }
         return { msg, action, idleDay };
       }
-
 
       let tainanWeather = { loaded: false, error: false, temp: null, rainProb: null, desc: '載入中...' };
 
@@ -2939,6 +3156,7 @@
           document.getElementById('top3AddInput').value = '';
           saveState();
           renderTop3Tasks();
+          showToast('已新增至今日核心任務');
         });
 
         document.getElementById('testSportReminderBtn').addEventListener('click', () => triggerSmartReminder('sport'));
@@ -3084,8 +3302,6 @@
         // Nutrition actions
         document.getElementById('generateHealthMealBtn').addEventListener('click', generateHealthMeal);
 
-
-
         // Budget & Ledger listeners
         document.getElementById('weeklyBudgetInput').addEventListener('change', (e) => {
           const v = parseInt(e.target.value, 10);
@@ -3132,7 +3348,6 @@
           showToast(`已完成 ${mKey} 月底結算！結餘 NT$ ${(inc - exp).toLocaleString()}`);
         });
 
-
         document.getElementById('postponeTempSlotBtn').addEventListener('click', () => {
           if (currentDetailSlotId) postponeSlotToNextOpen(currentDetailSlotId);
         });
@@ -3155,7 +3370,9 @@
           microRunning = false;
           clearInterval(microTimerId);
           document.getElementById('microTaskActiveBox').classList.add('hidden');
-          showToast('完成 15 分鐘微任務，太棒了！'); updateSealAppearance(); triggerSealCelebrate('15 分鐘微任務完成！✨');
+          showToast('完成 15 分鐘微任務，太棒了！');
+          updateSealAppearance();
+          triggerSealCelebrate('15 分鐘微任務完成！✨');
         });
         document.getElementById('addMicroTaskForm').addEventListener('submit', (e) => {
           e.preventDefault();
@@ -3167,7 +3384,6 @@
           saveState();
           showToast('已加入微任務抽卡池');
         });
-
 
         document.getElementById('detailTempDoneInput').addEventListener('change', (e) => {
           const sl = state.slots.find(x => x.id === currentDetailSlotId);
@@ -3239,7 +3455,6 @@
           }
         });
 
-
         // Minimalist White Seal AI Assistant interactions
         document.getElementById('sealPokeBtn').addEventListener('click', () => {
           const grp = document.getElementById('sealAnimGroup');
@@ -3296,24 +3511,41 @@
           handleAiPrompt(val);
         });
 
-
-        // Cloud Sync & JSON Backup
+        // Cloud Sync, Gemini API Key & JSON Backup (strictly excluding Gemini API Key from JSON export)
         document.getElementById('jsonBackupBtn').addEventListener('click', () => {
-          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const cleanExportObj = JSON.parse(JSON.stringify(state));
+          delete cleanExportObj.geminiApiKey;
+          const blob = new Blob([JSON.stringify(cleanExportObj, null, 2)], { type: 'application/json' });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
           a.download = `campusflow-backup-${fmtDateKey(new Date())}.json`;
           a.click();
           URL.revokeObjectURL(url);
-          showToast('已下載 JSON 備份檔案');
+          showToast('已下載 JSON 備份檔案（已自動排除 API 金鑰）');
         });
         document.getElementById('cloudSyncBtn').addEventListener('click', () => {
+          document.getElementById('geminiApiKeyInput').value = getStoredGeminiApiKey();
+          updateGeminiKeyStatusUI();
           document.getElementById('cloudUrlInput').value = cloudConfig.url || '';
           document.getElementById('cloudTokenInput').value = cloudConfig.token || '';
           const m = document.getElementById('cloudSyncModal');
           m.classList.remove('hidden');
           m.classList.add('flex');
+        });
+        document.getElementById('saveGeminiKeyBtn').addEventListener('click', () => {
+          const val = document.getElementById('geminiApiKeyInput').value.trim();
+          setStoredGeminiApiKey(val);
+          if (val) {
+            showToast('已儲存 Google Gemini API Key 🔑（僅存於本機）');
+          } else {
+            showToast('已清除金鑰，將使用本地規則模式');
+          }
+        });
+        document.getElementById('clearGeminiKeyBtn').addEventListener('click', () => {
+          document.getElementById('geminiApiKeyInput').value = '';
+          setStoredGeminiApiKey('');
+          showToast('已清除 Google Gemini API Key');
         });
         document.getElementById('closeCloudModalBtn').addEventListener('click', () => {
           const m = document.getElementById('cloudSyncModal');
@@ -3370,7 +3602,6 @@
           pullFromCloud(true);
         });
 
-
         document.getElementById('saveSleepBtn').addEventListener('click', () => {
           const bed = document.getElementById('sleepBedInput').value || '22:30';
           const wake = document.getElementById('sleepWakeInput').value || '07:30';
@@ -3402,7 +3633,6 @@
           showToast(`已新增食材「${name}」並自動勾選`);
         });
 
-
         document.getElementById('toggleTimetableLayoutBtn').addEventListener('click', () => {
           mobileForceFullGrid = !mobileForceFullGrid;
           const mob = document.getElementById('mobileTimetableView');
@@ -3420,7 +3650,6 @@
           }
         });
 
-
         document.getElementById('refreshWeatherBtn').addEventListener('click', () => fetchTainanLiveWeather(true));
         document.getElementById('briefingWeatherRefreshBtn').addEventListener('click', () => fetchTainanLiveWeather(true));
 
@@ -3429,15 +3658,28 @@
         });
       }
 
+      // Clean single boot sequence
       loadState();
       loadCloudConfig();
+      updateGeminiKeyStatusUI();
       initListeners();
       applyLowBatteryMode();
       switchMainTab(state.activeTab || 'dashboard');
       updatePomoUI();
       renderAiChat();
       if (window.lucide) window.lucide.createIcons();
-      setInterval(() => { updateSealAppearance(); checkReminderClock(); if (Date.now() - lastStretchTs >= 45 * 60000) triggerSedentaryWaterReminder(); }, 30000);
+
+      if (cloudConfig.url) pullFromCloud(false);
+      else setCloudStatus('unconfigured', '未設定');
+
+      fetchTainanLiveWeather(false);
+      renderActiveCountdownUI();
+      setInterval(tickActiveTimers, 1000);
+      setInterval(() => {
+        updateSealAppearance();
+        checkReminderClock();
+        if (Date.now() - lastStretchTs >= 45 * 60000) triggerSedentaryWaterReminder();
+      }, 30000);
     })();
   </script>
 </body>
