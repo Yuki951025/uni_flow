@@ -305,6 +305,9 @@
           <p class="text-xs text-slate-400">實心色塊為【永久保存時段】，虛線邊框為【本週暫存時段】；點擊任一卡片可檢視或修改備註</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <button id="toggleTimetableLayoutBtn" type="button" class="md:hidden px-3 py-2 rounded-xl border border-[#6B8CAE]/50 bg-[#EBF1F6] text-[#36516E] text-xs font-semibold transition-colors">
+            📅 顯示完整週課表圖
+          </button>
           <button id="weeklyResetBtn" type="button" class="px-3 py-2 rounded-xl border border-[#7A9A8B]/60 bg-[#ECF3EF] hover:bg-[#dcebe2] text-[#3B594B] text-xs font-semibold transition-colors">
             🔄 開啟新的一週
           </button>
@@ -331,13 +334,13 @@
       </div>
 
       <!-- Mobile Single-Day Focused View (< 768px) -->
-      <div class="md:hidden space-y-3">
+      <div id="mobileTimetableView" class="md:hidden space-y-3">
         <div id="mobileDayCircleBar" class="flex items-center justify-between gap-1.5 bg-white rounded-2xl border border-slate-200/70 p-2.5 shadow-2xs"></div>
         <div id="mobileDaySlotList" class="space-y-2.5"></div>
       </div>
 
       <!-- Desktop Timetable Grid (>= 768px) -->
-      <div class="hidden md:block bg-white rounded-2xl border border-slate-200/70 shadow-xs overflow-hidden">
+      <div id="desktopTimetableGrid" class="hidden md:block bg-white rounded-2xl border border-slate-200/70 shadow-xs overflow-hidden">
         <div class="overflow-x-auto soft-scroll">
           <div class="min-w-[820px]">
             <div id="ttGridHeader" class="grid border-b border-slate-200/80 bg-[#F8F9FA]"></div>
@@ -998,6 +1001,7 @@
       calMonthDate.setDate(1);
       let calSelectedDateStr = fmtDateKey(new Date());
       let mobileSelectedDay = new Date().getDay();
+      let mobileForceFullGrid = false;
 
       // Pomodoro state
       let pomoSeconds = 1500;
@@ -3085,6 +3089,24 @@
           saveState();
           renderNutrition();
           showToast(`已新增食材「${name}」並自動勾選`);
+        });
+
+
+        document.getElementById('toggleTimetableLayoutBtn').addEventListener('click', () => {
+          mobileForceFullGrid = !mobileForceFullGrid;
+          const mob = document.getElementById('mobileTimetableView');
+          const desk = document.getElementById('desktopTimetableGrid');
+          const btn = document.getElementById('toggleTimetableLayoutBtn');
+          if (mobileForceFullGrid) {
+            mob.classList.add('hidden');
+            desk.classList.remove('hidden');
+            btn.textContent = '📱 切回單日聚焦';
+          } else {
+            mob.classList.remove('hidden');
+            desk.classList.add('hidden');
+            desk.classList.add('md:block');
+            btn.textContent = '📅 顯示完整週課表圖';
+          }
         });
 
         document.querySelectorAll('.ai-quick-btn').forEach(btn => {
