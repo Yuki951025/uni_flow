@@ -1,0 +1,3108 @@
+```html
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusFlow — 大學生智慧生活管家</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    }
+    body {
+      font-family: var(--font-sans);
+      background-color: #F8F9FA;
+    }
+    .soft-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .soft-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .dark .soft-scroll::-webkit-scrollbar-thumb {
+      background: #334155;
+    }
+
+    @keyframes sealBreathe {
+      0%, 100% { transform: scaleY(1) translateY(0); }
+      50% { transform: scaleY(1.03) translateY(-1.5px); }
+    }
+    @keyframes flipperWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-6deg); }
+    }
+    @keyframes sealBounceClap {
+      0% { transform: translateY(0) scale(1); }
+      25% { transform: translateY(-10px) scale(1.06, 0.96); }
+      50% { transform: translateY(0) scale(0.97, 1.04); }
+      75% { transform: translateY(-6px) scale(1.03); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    @keyframes floatZzz {
+      0% { opacity: 0; transform: translate(0, 4px) scale(0.8); }
+      40% { opacity: 1; }
+      100% { opacity: 0; transform: translate(8px, -14px) scale(1.1); }
+    }
+    .seal-breathe { animation: sealBreathe 3.2s ease-in-out infinite; transform-origin: bottom center; }
+    .seal-flipper { animation: flipperWiggle 2.8s ease-in-out infinite; transform-origin: center; }
+    .seal-bounce { animation: sealBounceClap 0.55s ease-in-out; }
+    .seal-zzz { animation: floatZzz 2.2s ease-in-out infinite; }
+
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 dark:text-slate-100 dark:bg-[#0B1120] transition-colors duration-300 antialiased">
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800 transition-colors">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-[#6B8CAE] text-white flex items-center justify-center shadow-xs shrink-0">
+          <i data-lucide="compass" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="text-base font-bold tracking-tight text-slate-900 dark:text-white leading-tight">CampusFlow</div>
+          <div class="text-[10px] text-slate-400">大學生智慧生活管家</div>
+        </div>
+      </div>
+
+      <!-- 4 Main Navigation Tabs -->
+      <nav id="mainNavTabs" class="flex items-center gap-1 overflow-x-auto soft-scroll py-0.5 order-3 lg:order-2 w-full lg:w-auto">
+        <button type="button" data-nav="dashboard" class="nav-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all">📊 今日儀表板 & 圓餅圖</button>
+        <button type="button" data-nav="timetable" class="nav-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all">📅 雙層週課表</button>
+        <button type="button" data-nav="calendar" class="nav-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all">🗓️ 月曆總覽</button>
+        <button type="button" data-nav="nutrition" class="nav-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all">🌿 健康與睡眠管理中心</button>
+        <button type="button" data-nav="budget" class="nav-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all">💰 記帳與預算</button>
+      </nav>
+
+      <!-- Right Controls: Cloud Sync + JSON Backup + Low-Battery Mode -->
+      <div class="order-2 lg:order-3 flex items-center gap-2 flex-wrap">
+        <button id="cloudSyncBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 shadow-2xs transition-all text-xs font-semibold">
+          <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-slate-300"></span>
+          <span>☁️ 雲端同步</span>
+          <span id="cloudStatusLabel" class="hidden sm:inline text-[11px] text-slate-400">未設定</span>
+        </button>
+        <button id="jsonBackupBtn" type="button" title="下載 JSON 備份" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 shadow-2xs text-xs font-semibold text-slate-600 dark:text-slate-300">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">JSON 備份</span>
+        </button>
+        <button id="lowBatteryToggleBtn" type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 shadow-2xs transition-all text-xs font-semibold">
+          <i data-lucide="battery-charging" class="w-4 h-4 text-[#7A9A8B]"></i>
+          <span>低精力模式</span>
+          <span id="lowBatteryPill" class="w-8 h-4 rounded-full bg-slate-200 relative inline-flex items-center transition-colors">
+            <span id="lowBatteryKnob" class="w-3 h-3 rounded-full bg-white shadow-xs transform translate-x-0.5 transition-transform"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Smart Reminder Slide-Down Banner (Exercise / Study + Pomodoro Launcher) -->
+  <div id="smartReminderBanner" class="hidden max-w-7xl mx-auto px-3 sm:px-6 pt-3">
+    <div class="bg-white dark:bg-slate-900 border-l-4 border-[#7A9A8B] rounded-2xl shadow-md border border-slate-200/80 dark:border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-xl bg-[#ECF3EF] text-[#5B7D6D] flex items-center justify-center shrink-0">
+          <i data-lucide="bell-ring" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div id="smartReminderTitle" class="text-sm font-bold text-slate-900 dark:text-white">智慧提醒通知</div>
+          <p id="smartReminderMsg" class="text-xs text-slate-600 dark:text-slate-300 mt-0.5"></p>
+          <div id="smartReminderChecklist" class="mt-2 flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="bannerStartPomodoroBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#6366F1] hover:bg-indigo-600 text-white text-xs font-semibold transition-colors">
+          啟動 25 分鐘番茄鐘
+        </button>
+        <button id="dismissSmartBannerBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium">
+          關閉
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOW-BATTERY MODE VIEW -->
+  <main id="lowBatteryView" class="hidden max-w-xl mx-auto px-4 py-12 sm:py-20">
+    <div class="bg-slate-900/95 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl text-center space-y-6">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-[#9B89B3]/20 text-[#C4B5DC] flex items-center justify-center">
+        <i data-lucide="moon-star" class="w-7 h-7"></i>
+      </div>
+      <div class="space-y-2">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-[#9B89B3]/20 text-[#D7CBE9]">低精力模式已開啟・深色護眼降噪</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-white">今天不需要做到滿分，先喘口氣</h2>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          所有圖表與次要清單已暫時收起。如果還有餘力，今天只需要完成下面這件最重要的事就好：
+        </p>
+      </div>
+      <div id="lowBatteryFocusCard" class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5 text-left"></div>
+      <button id="exitLowBatteryBtn" type="button" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition-colors">
+        恢復完整生活管家
+      </button>
+    </div>
+  </main>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main id="mainAppView" class="max-w-7xl mx-auto px-3 sm:px-6 py-5 space-y-5 pb-24">
+
+    <!-- PAGE 4 (DEFAULT): DASHBOARD & TIME PIE CHART -->
+    <section id="tabDashboard" class="space-y-5">
+      <!-- Dynamic Reminder Strip & Smart Clock Controls -->
+      <div class="bg-white rounded-2xl border border-slate-200/70 shadow-xs p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-[#EBF1F6] text-[#4A6B8C] flex items-center justify-center shrink-0">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div id="dashDateBanner" class="text-sm font-bold text-slate-900">載入日期中...</div>
+            <div id="dashDynamicHint" class="text-xs text-slate-500">偵測到今天還有自由時段，記得也保留 Me Time 充電喔！</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="testSportReminderBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#ECF3EF] hover:bg-[#dcebe2] text-[#4F7060] text-xs font-semibold transition-colors">
+            🏃 測試運動提醒
+          </button>
+          <button id="testStudyReminderBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#EEF2FF] hover:bg-[#e0e7ff] text-[#4338CA] text-xs font-semibold transition-colors">
+            📖 測試讀書提醒
+          </button>
+          <button id="openPomodoroBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#9B89B3] hover:bg-[#8673A0] text-white text-xs font-semibold transition-colors">
+            ⏱️ 番茄鐘計時器
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Today's Time Allocation Pie Chart -->
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200/70 shadow-xs p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">今日時間分配圓餅圖</h2>
+              <p class="text-xs text-slate-400">與「雙層週課表」即時連動計算（24 小時制）</p>
+            </div>
+            <span id="todayScheduledTotalBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#EBF1F6] text-[#4A6B8C]">今日已排 0h</span>
+          </div>
+          <div class="relative h-72">
+            <canvas id="dashPieCanvas"></canvas>
+          </div>
+          <div id="dashPieLegend" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs"></div>
+        </div>
+
+        <!-- Top 3 Core Tasks + Pomodoro Widget -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200/70 shadow-xs p-5 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                  <span>今日核心三件事</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EBF1F6] text-[#4A6B8C]">Top 3</span>
+                </h2>
+                <p class="text-[11px] text-slate-400 mt-0.5">打勾完成後進度條會即時更新</p>
+              </div>
+              <span id="top3ProgressLabel" class="text-xs font-bold text-[#5B7D6D]">0 / 3 完成</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+              <div id="top3ProgressBar" class="h-full bg-[#7A9A8B] rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div id="top3TaskList" class="space-y-2"></div>
+            <form id="top3AddForm" class="pt-2 border-t border-slate-100 flex gap-2">
+              <input id="top3AddInput" type="text" required placeholder="新增今日任務（例如：完成教育心理學讀書摘要）" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs" />
+              <button type="submit" class="px-3.5 py-2 rounded-xl bg-[#6B8CAE] hover:bg-[#5A7B9D] text-white text-xs font-semibold">新增</button>
+            </form>
+          </div>
+
+          <!-- Minimalist Pomodoro & Reminder Schedule Card -->
+          <div id="pomodoroCard" class="bg-white rounded-2xl border border-slate-200/70 shadow-xs p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-900">極簡番茄鐘 & 智慧提醒排程</h3>
+              <span id="pomoStatusBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#EEF2FF] text-[#4338CA]">待機中</span>
+            </div>
+            <div class="flex items-center justify-between bg-[#F8F9FA] rounded-xl p-3.5 border border-slate-200/60">
+              <div id="pomoDisplay" class="text-3xl font-extrabold tabular-nums text-slate-900">25:00</div>
+              <div class="flex items-center gap-2">
+                <button id="pomoStartPauseBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-[#6366F1] hover:bg-indigo-600 text-white text-xs font-semibold">開始專注</button>
+                <button id="pomoResetBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 text-xs font-medium">重設</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-[#ECF3EF]/60">
+                <span class="font-medium text-slate-700">運動提醒</span>
+                <input id="sportRemindTime" type="time" value="17:00" class="bg-transparent font-bold text-[#4F7060] focus:outline-none" />
+              </div>
+              <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-[#EEF2FF]/70">
+                <span class="font-medium text-slate-700">讀書提醒</span>
+                <input id="studyRemindTime" type="time" value="20:00" class="bg-transparent font-bold text-[#4338CA] focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 15-Minute Micro-Task Draw Card -->
+          <div class="bg-white rounded-2xl border border-slate-200/70 shadow-xs p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">碎片時間微任務抽卡</h3>
+                <p class="text-[11px] text-slate-400">抽出 1 張卡並自動啟動 15 分鐘倒數</p>
+              </div>
+              <button id="drawMicroTaskBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#7A9A8B] hover:bg-[#698879] text-white text-xs font-semibold transition-colors shrink-0">
+                🎲 我有 15 分鐘空檔
+              </button>
+            </div>
+
+            <div id="microTaskActiveBox" class="hidden p-3.5 rounded-xl bg-[#ECF3EF]/80 border border-[#7A9A8B]/40 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span id="microTaskTitle" class="text-xs font-bold text-[#3B594B]"></span>
+                <span id="microTimerDisplay" class="text-sm font-extrabold tabular-nums text-[#3B594B]">15:00</span>
+              </div>
+              <div class="flex items-center justify-end gap-2">
+                <button id="microPauseBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-semibold text-slate-700">暫停</button>
+                <button id="microDoneBtn" type="button" class="px-2.5 py-1 rounded-lg bg-[#7A9A8B] text-white text-[11px] font-semibold">完成收工</button>
+              </div>
+            </div>
+
+            <form id="addMicroTaskForm" class="flex gap-2">
+              <input id="newMicroTaskInput" type="text" required placeholder="自行新增微任務（如：整理書桌、背 5 個片語）" class="flex-1 px-3 py-1.5 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs" />
+              <button type="submit" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">加入池子</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weekly Rhythm Summary Card -->
+      <div class="bg-white rounded-2xl border border-slate-200/70 shadow-xs p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <div class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+            <span>✨ 本週節奏小結</span>
+          </div>
+          <p id="weeklyRhythmComment" class="text-xs text-slate-600 leading-relaxed"></p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <div class="px-3.5 py-2 rounded-xl bg-[#EEF2FF] text-center">
+            <div class="text-[10px] font-semibold text-[#4338CA]">自主讀書</div>
+            <div id="rhythmStudyHrs" class="text-sm font-extrabold text-[#3730A3]">0h</div>
+          </div>
+          <div class="px-3.5 py-2 rounded-xl bg-[#ECF3EF] text-center">
+            <div class="text-[10px] font-semibold text-[#4F7060]">運動次數</div>
+            <div id="rhythmSportCnt" class="text-sm font-extrabold text-[#3B594B]">0 次</div>
+          </div>
+          <div class="px-3.5 py-2 rounded-xl bg-[#F3EFF8] text-center">
+            <div class="text-[10px] font-semibold text-[#6E5B88]">Me Time</div>
+            <div id="rhythmMeTimeHrs" class="text-sm font-extrabold text-[#5A4875]">0h</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 1: DUAL-LAYER WEEKLY TIMETABLE -->
+    <section id="tabTimetable" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200/70 shadow-xs p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">雙層週課表（08:00 – 22:00）</h2>
+          <p class="text-xs text-slate-400">實心色塊為【永久保存時段】，虛線邊框為【本週暫存時段】；點擊任一卡片可檢視或修改備註</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="weeklyResetBtn" type="button" class="px-3 py-2 rounded-xl border border-[#7A9A8B]/60 bg-[#ECF3EF] hover:bg-[#dcebe2] text-[#3B594B] text-xs font-semibold transition-colors">
+            🔄 開啟新的一週
+          </button>
+          <button id="openBatchImportBtn" type="button" class="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors">
+            📋 批次匯入固定課表
+          </button>
+          <button id="clearTempSlotsBtn" type="button" class="px-3 py-2 rounded-xl border border-[#D4A373]/60 bg-[#FBF3EB] hover:bg-[#f5e5d5] text-[#9A6836] text-xs font-semibold transition-colors">
+            清空本週暫存
+          </button>
+          <button id="openAddSlotBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#6B8CAE] hover:bg-[#5A7B9D] text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>新增時段</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Legend -->
+      <div class="flex flex-wrap items-center gap-3 px-1 text-xs text-slate-600">
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#6B8CAE]"></span>固定課程</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#6366F1]"></span>自主讀書／證照</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#7A9A8B]"></span>運動與健康</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#D4A373]"></span>臨時事務／採買</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#9B89B3]"></span>Me Time 獨處充電</span>
+      </div>
+
+      <!-- Mobile Single-Day Focused View (< 768px) -->
+      <div class="md:hidden space-y-3">
+        <div id="mobileDayCircleBar" class="flex items-center justify-between gap-1.5 bg-white rounded-2xl border border-slate-200/70 p-2.5 shadow-2xs"></div>
+        <div id="mobileDaySlotList" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Desktop Timetable Grid (>= 768px) -->
+      <div class="hidden md:block bg-white rounded-2xl border border-slate-200/70 shadow-xs overflow-hidden">
+        <div class="overflow-x-auto soft-scroll">
+          <div class="min-w-[820px]">
+            <div id="ttGridHeader" class="grid border-b border-slate-200/80 bg-[#F8F9FA]"></div>
+            <div id="ttGridBody" class="relative"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: MONTHLY CALENDAR OVERVIEW -->
+    <section id="tabCalendar" class="hidden space-y-4">
+      <div id="highPressureBanner" class="hidden p-4 rounded-2xl bg-[#FBF3EB] border border-[#D4A373]/60 flex items-start gap-3">
+        <i data-lucide="alert-triangle" class="w-5 h-5 text-[#B57C45] shrink-0 mt-0.5"></i>
+        <div>
+          <div class="text-xs sm:text-sm font-bold text-[#845526]">高壓週衝突預警</div>
+          <p id="highPressureText" class="text-xs text-[#9A6836] mt-0.5 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/70 shadow-xs p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold text-slate-900">月曆總覽</h2>
+            <div class="inline-flex items-center rounded-xl border border-slate-200 bg-[#F8F9FA] p-0.5">
+              <button id="calPrevBtn" type="button" class="p-1.5 rounded-lg hover:bg-white"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+              <span id="calMonthLabel" class="px-3 text-xs font-bold"></span>
+              <button id="calNextBtn" type="button" class="p-1.5 rounded-lg hover:bg-white"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+          <div class="grid grid-cols-7 text-center text-[11px] font-bold text-slate-400">
+            <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+          </div>
+          <div id="calGrid" class="grid grid-cols-7 gap-1.5"></div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/70 shadow-xs p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 id="calSelectedTitle" class="text-sm font-bold text-slate-900"></h3>
+              <span id="calSelectedBadge" class="text-xs text-slate-400"></span>
+            </div>
+            <div id="calDayList" class="space-y-2 max-h-64 overflow-y-auto pr-1 soft-scroll"></div>
+          </div>
+
+          <form id="calAddForm" class="pt-3 border-t border-slate-100 space-y-2.5">
+            <div class="text-xs font-bold text-slate-700">新增該日死線／重要日程</div>
+            <input id="calEventTitle" type="text" required placeholder="例如：JLPT N4 日檢、教育概論期中考" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs" />
+            <div class="flex gap-2">
+              <select id="calEventType" class="px-2.5 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs">
+                <option value="exam">考試／檢定</option>
+                <option value="deadline">報告死線</option>
+                <option value="trip">旅行／活動</option>
+              </select>
+              <input id="calEventNote" type="text" placeholder="備註（選填）" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs" />
+              <button type="submit" class="px-3.5 py-2 rounded-xl bg-[#6B8CAE] hover:bg-[#5A7B9D] text-white text-xs font-semibold">加入</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: HEALTH & SLEEP MANAGEMENT CENTER -->
+    <section id="tabNutrition" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Module 1: Sleep & Circadian Rhythm + Hydration -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200/70 shadow-xs p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-bold text-slate-900">🌙 睡眠與作息節律打卡</h2>
+              <span id="sleepHoursBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#F3EFF8] text-[#5A4875]">9.0 小時</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="sleepBedInput" class="block text-xs font-semibold text-slate-600 mb-1">昨晚就寢時間</label>
+                <input id="sleepBedInput" type="time" value="22:30" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs font-bold" />
+              </div>
+              <div>
+                <label for="sleepWakeInput" class="block text-xs font-semibold text-slate-600 mb-1">今早起床時間</label>
+                <input id="sleepWakeInput" type="time" value="07:30" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs font-bold" />
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-semibold text-slate-600 mb-1.5">睡眠品質評分（1–5 顆星）</div>
+              <div id="sleepStarsRow" class="flex items-center gap-1.5"></div>
+            </div>
+
+            <button id="saveSleepBtn" type="button" class="w-full py-2 rounded-xl bg-[#9B89B3] hover:bg-[#8673A0] text-white text-xs font-semibold transition-colors">
+              儲存睡眠打卡（同步至圓餅圖）
+            </button>
+
+            <div id="sleepAdviceBox" class="p-3 rounded-xl bg-[#F3EFF8]/70 border border-[#9B89B3]/30 text-xs text-[#5A4875] leading-relaxed">
+              達成 7–9 小時黃金睡眠！維持 22:30 前就寢能讓隔天早八精神更穩定。
+            </div>
+
+            <!-- Weekly Sleep Trend Bar Chart -->
+            <div class="pt-2 border-t border-slate-100 space-y-2">
+              <div class="text-xs font-bold text-slate-700">每週睡眠時數趨勢（小時）</div>
+              <div class="relative h-48">
+                <canvas id="weeklySleepCanvas"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hydration Tracker -->
+          <div class="bg-white rounded-2xl border border-slate-200/70 shadow-xs p-5 space-y-3">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-slate-800">💧 今日飲水量（目標 8 杯 / 2000ml）</span>
+              <span id="waterCountLabel" class="text-[#4A6B8C]">0 / 8 杯</span>
+            </div>
+            <div id="waterCupsGrid" class="grid grid-cols-8 gap-1.5"></div>
+            <div id="nutritionCheckList" class="hidden"></div>
+          </div>
+        </div>
+
+        <!-- Module 2: Dorm Meal Planner + Custom Ingredients + Nutrition Progress & Seal Dietitian Card -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200/70 shadow-xs p-5 space-y-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">🍱 宿舍備餐與營養達標評估系統</h2>
+              <p class="text-xs text-slate-400">可自由新增手邊食材，系統將自動計算三大營養素達標率</p>
+            </div>
+
+            <!-- Add Custom Ingredient Form -->
+            <form id="addCustomIngForm" class="p-3 rounded-xl bg-[#F8F9FA] border border-slate-200/70 flex flex-wrap gap-2">
+              <input id="customIngNameInput" type="text" required placeholder="➕ 手動輸入手邊食材（如：無糖豆漿、芭樂）" class="flex-1 min-w-[160px] px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs" />
+              <select id="customIngCatSelect" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs">
+                <option value="protein">蛋白質</option>
+                <option value="carb">碳水</option>
+                <option value="fiber">蔬果纖維</option>
+                <option value="fat">健康油脂</option>
+              </select>
+              <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-[#7A9A8B] hover:bg-[#698879] text-white text-xs font-semibold">新增食材</button>
+            </form>
+
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-slate-700">現有宿舍設備</div>
+              <div id="nutriEquipList" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-slate-700">勾選今日食材（含自訂食材）</div>
+              <div id="nutriIngList" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <button id="generateHealthMealBtn" type="button" class="w-full py-2.5 rounded-xl bg-[#7A9A8B] hover:bg-[#698879] text-white text-sm font-semibold transition-colors">
+              ✨ 生成 15 分鐘宿舍食譜
+            </button>
+
+            <div id="nutriRecipeBox" class="hidden p-4 rounded-2xl bg-[#ECF3EF]/70 border border-[#7A9A8B]/40 space-y-2 text-xs text-slate-700"></div>
+          </div>
+
+          <!-- Nutrition Target Bars & Seal Dietitian Evaluation Card -->
+          <div class="bg-white rounded-2xl border border-slate-200/70 shadow-xs p-5 space-y-4">
+            <h3 class="text-sm font-bold text-slate-900">📊 三大營養素達標評估</h3>
+            <div class="space-y-3 text-xs">
+              <div>
+                <div class="flex justify-between mb-1"><span class="font-semibold text-slate-700">優質蛋白質</span><span id="nutriProteinPct" class="font-bold text-[#4A6B8C]">0%</span></div>
+                <div class="w-full h-2.5 rounded-full bg-[#EBF1F6] overflow-hidden"><div id="nutriProteinBar" class="h-full bg-[#6B8CAE] rounded-full transition-all duration-300" style="width:0%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span class="font-semibold text-slate-700">優質碳水化合物</span><span id="nutriCarbPct" class="font-bold text-[#9A6836]">0%</span></div>
+                <div class="w-full h-2.5 rounded-full bg-[#FBF3EB] overflow-hidden"><div id="nutriCarbBar" class="h-full bg-[#D4A373] rounded-full transition-all duration-300" style="width:0%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span class="font-semibold text-slate-700">膳食纖維／蔬果</span><span id="nutriFiberPct" class="font-bold text-[#4F7060]">0%</span></div>
+                <div class="w-full h-2.5 rounded-full bg-[#ECF3EF] overflow-hidden"><div id="nutriFiberBar" class="h-full bg-[#7A9A8B] rounded-full transition-all duration-300" style="width:0%"></div></div>
+              </div>
+            </div>
+
+            <!-- Little White Seal Dietitian Card -->
+            <div class="p-4 rounded-2xl bg-[#F8F9FA] border border-slate-200/80 flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-[#ECF3EF] text-[#4F7060] flex items-center justify-center shrink-0 text-base">🦭</div>
+              <div>
+                <div class="text-xs font-bold text-slate-900 mb-0.5">小白海豹營養師評價卡</div>
+                <p id="sealDietitianText" class="text-xs text-slate-600 leading-relaxed"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: BUDGET & DAILY LEDGER -->
+    <section id="tabBudget" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left: Weekly Budget Bar + Monthly Settlement Summary -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200/70 shadow-xs p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-bold text-slate-900">本週餐費／生活預算</h2>
+              <div class="flex items-center gap-1.5 text-xs">
+                <span class="text-slate-400">預算 NT$</span>
+                <input id="weeklyBudgetInput" type="number" min="100" step="100" class="w-20 px-2 py-1 rounded-lg border border-slate-200 bg-[#F8F9FA] font-bold text-slate-800 text-right" />
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="font-semibold text-slate-600">剩餘可用金額</span>
+                <span id="budgetRemainingLabel" class="font-bold text-[#9A6836]">NT$ 1,500</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-[#FBF3EB] overflow-hidden">
+                <div id="budgetBarFill" class="h-full bg-[#D4A373] rounded-full transition-all duration-300" style="width: 100%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200/70 shadow-xs p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-900">每月收支與月底結算</h3>
+              <div class="inline-flex items-center rounded-xl border border-slate-200 bg-[#F8F9FA] p-0.5">
+                <button id="ledgerPrevMonthBtn" type="button" class="p-1 rounded-lg hover:bg-white"><i data-lucide="chevron-left" class="w-3.5 h-3.5"></i></button>
+                <span id="ledgerMonthLabel" class="px-2 text-xs font-bold"></span>
+                <button id="ledgerNextMonthBtn" type="button" class="p-1 rounded-lg hover:bg-white"><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i></button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="p-2.5 rounded-xl bg-[#ECF3EF]/70">
+                <div class="text-[10px] text-[#4F7060] font-semibold">總收入</div>
+                <div id="ledgerTotalIncome" class="text-sm font-extrabold text-[#3B594B] mt-0.5">NT$ 0</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-rose-50/70">
+                <div class="text-[10px] text-rose-600 font-semibold">總支出</div>
+                <div id="ledgerTotalExpense" class="text-sm font-extrabold text-rose-700 mt-0.5">NT$ 0</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#FBF3EB]/80">
+                <div class="text-[10px] text-[#9A6836] font-semibold">本月結餘</div>
+                <div id="ledgerNetBalance" class="text-sm font-extrabold text-slate-900 mt-0.5">NT$ 0</div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+              <span id="ledgerSettleStatus" class="text-[11px] text-slate-500">尚未月底結算</span>
+              <button id="settleMonthBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-[#D4A373] hover:bg-[#C3905F] text-white text-xs font-semibold transition-colors">
+                月底結算
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Daily Entry Form & Transaction List -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/70 shadow-xs p-5 space-y-4">
+          <h2 class="text-base font-bold text-slate-900">每日記帳明細</h2>
+          <form id="ledgerAddForm" class="p-3.5 rounded-xl bg-[#F8F9FA] border border-slate-200/70 space-y-2.5">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <input id="ledgerDateInput" type="date" required class="px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-xs" />
+              <select id="ledgerTypeInput" class="px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+                <option value="expense">支出</option>
+                <option value="income">收入</option>
+              </select>
+              <select id="ledgerCatInput" class="px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+                <option value="餐飲">餐飲</option>
+                <option value="交通">交通</option>
+                <option value="學習/書本">學習/書本</option>
+                <option value="日用品">日用品</option>
+                <option value="娛樂">娛樂</option>
+                <option value="零用錢/薪資">零用錢/薪資</option>
+                <option value="其他">其他</option>
+              </select>
+              <input id="ledgerAmountInput" type="number" min="1" step="1" required placeholder="金額 (NT$)" class="px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-xs" />
+            </div>
+            <div class="flex gap-2">
+              <input id="ledgerNoteInput" type="text" placeholder="備註（例如：雞胸肉便當、影印講義、家教收入）" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs" />
+              <button type="submit" class="px-4 py-2 rounded-xl bg-[#D4A373] hover:bg-[#C3905F] text-white text-xs font-semibold shrink-0">記一筆</button>
+            </div>
+          </form>
+
+          <div id="ledgerListContainer" class="space-y-2 max-h-80 overflow-y-auto pr-1 soft-scroll"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MINIMALIST WHITE SEAL AI ASSISTANT (Bottom-Right) -->
+  <div id="sealMascotWidget" class="fixed bottom-4 right-4 z-40 flex flex-col items-end select-none">
+    <!-- Expandable AI Window -->
+    <div id="aiChatPanel" class="hidden mb-2.5 w-[345px] sm:w-[400px] max-h-[80vh] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/80 dark:border-slate-700 flex flex-col overflow-hidden">
+      <!-- Header -->
+      <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800 bg-[#F8F9FA] dark:bg-slate-800/80 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#7A9A8B]"></span>
+          <div>
+            <div class="text-xs font-bold text-slate-900 dark:text-white">小白海豹 AI 助手</div>
+            <div class="text-[10px] text-slate-400">三時段動態簡報・喝水久坐提醒</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="enableNotifBtn" type="button" class="px-2 py-1 rounded-lg bg-[#FBF3EB] hover:bg-[#f5e5d5] text-[#845526] text-[10px] font-semibold" title="開啟平板系統推播權限">
+            🔔 開啟推播
+          </button>
+          <button id="testSedentaryBtn" type="button" class="px-2 py-1 rounded-lg bg-[#EBF1F6] hover:bg-[#dce7f0] text-[#36516E] text-[10px] font-semibold" title="預覽久坐與喝水提醒">
+            💧 測試久坐/喝水
+          </button>
+          <button id="closeAiPanelBtn" type="button" class="p-1 rounded-lg text-slate-400 hover:text-slate-600">
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Body: Briefing Card + Chat Messages -->
+      <div id="aiScrollBody" class="flex-1 overflow-y-auto p-3.5 space-y-3 soft-scroll bg-[#F8F9FA]/50 dark:bg-slate-950/40">
+        <div id="aiPanelTimerBar" class="hidden space-y-1.5"></div>
+        <!-- Auto-Generated Daily Briefing Card -->
+        <div id="sealBriefingCard" class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-[#6B8CAE]/30 shadow-2xs space-y-2.5 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span id="briefingPeriodBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EBF1F6] text-[#36516E]">早安開機簡報</span>
+            <button id="refreshBriefingBtn" type="button" class="text-[10px] font-semibold text-[#6B8CAE] hover:underline">🔄 重新整理</button>
+          </div>
+          <div id="briefingGreeting" class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm"></div>
+          <div id="briefingWeather" class="px-2.5 py-1.5 rounded-xl bg-[#ECF3EF]/70 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px]"></div>
+          <div id="briefingScheduleInfo" class="space-y-1 text-[11px] text-slate-600 dark:text-slate-300"></div>
+          <div id="briefingIncompleteBox" class="space-y-1"></div>
+          <div id="briefingDeadlineBox" class="px-2.5 py-1.5 rounded-xl bg-[#FBF3EB]/80 dark:bg-slate-800 text-[#845526] dark:text-amber-300 text-[11px] font-medium"></div>
+          <div id="briefingHealthBox" class="flex items-center justify-between gap-2 pt-1 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400"></div>
+        </div>
+
+        <!-- Chat History -->
+        <div id="aiChatMessages" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Quick Action Pills -->
+      <div class="px-3 py-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5 bg-white dark:bg-slate-900">
+        <button type="button" data-ai-cmd="🔄 重新整理今日摘要" class="ai-quick-btn px-2 py-1 rounded-full bg-[#F8F9FA] border border-slate-200 text-slate-700 text-[10px] font-semibold">🔄 重新整理摘要</button>
+        <button type="button" data-ai-cmd="12/6要考學輔1-5章" class="ai-quick-btn px-2 py-1 rounded-full bg-[#EEF2FF] text-[#4338CA] text-[10px] font-semibold">📅 拆解12/6學輔1-5章</button>
+        <button type="button" data-ai-cmd="📊 診斷本週空堂" class="ai-quick-btn px-2 py-1 rounded-full bg-[#EBF1F6] text-[#36516E] text-[10px] font-semibold">📊 診斷本週空堂</button>
+        <button type="button" data-ai-cmd="⏭️ 順延今日未完成任務" class="ai-quick-btn px-2 py-1 rounded-full bg-[#FBF3EB] text-[#845526] text-[10px] font-semibold">⏭️ 順延今日未完成</button>
+      </div>
+
+      <!-- Input -->
+      <form id="aiChatForm" class="p-2.5 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-2">
+        <input id="aiChatInput" type="text" required placeholder="輸入指令（如：12/6要考學輔1-5章、好累）" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8F9FA] dark:bg-slate-800 text-xs focus:outline-none" />
+        <button type="submit" class="p-2 rounded-xl bg-[#6B8CAE] text-white hover:bg-[#5A7B9D] shrink-0" aria-label="送出">
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+
+    <!-- Live Relative Countdown Capsule above Seal -->
+    <div id="sealCountdownCapsule" class="hidden mb-1.5 px-2.5 py-1 rounded-full bg-white/95 dark:bg-slate-800/95 border border-[#6B8CAE]/50 shadow-md text-[11px] font-bold text-[#36516E] dark:text-slate-100 tabular-nums"></div>
+
+    <!-- Speech Bubble (Sedentary / Water / Celebration) -->
+    <div id="sealBubble" class="hidden mb-1.5 max-w-[230px] px-3 py-2.5 rounded-2xl rounded-br-sm bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 shadow-lg text-[11px] font-medium text-slate-700 dark:text-slate-200 leading-relaxed space-y-2">
+      <div id="sealBubbleText">已經坐好一陣子囉！起來伸展走走、喝口水吧 💧</div>
+      <button id="sealDrinkWaterBtn" type="button" class="hidden w-full py-1.5 px-2.5 rounded-xl bg-[#EBF1F6] hover:bg-[#dce7f0] text-[#36516E] text-[11px] font-bold transition-colors">
+        ✅ 我喝水了（飲水 +1）
+      </button>
+    </div>
+
+    <!-- Collapsed Mini Wake Button -->
+    <button id="sealWakeBtn" type="button" class="hidden px-3 py-1.5 rounded-full bg-white/95 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-md text-xs font-semibold text-slate-600 dark:text-slate-300">
+      🦭 喚醒海豹
+    </button>
+
+    <!-- Pure Minimalist White Seal SVG Container -->
+    <div id="sealContainer" class="relative group">
+      <button id="sealCollapseBtn" type="button" title="收合小海豹" class="absolute -top-1 -right-1 z-10 w-5 h-5 rounded-full bg-white/90 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-400 hover:text-slate-700 flex items-center justify-center text-[10px] shadow-2xs opacity-80 hover:opacity-100">
+        ✕
+      </button>
+
+      <!-- Bouncing Water Drop Badge (when sedentary reminder active) -->
+      <span id="sealWaterBadge" class="hidden absolute -top-1 left-0 z-10 text-base animate-bounce pointer-events-none">💧</span>
+
+      <button id="sealPokeBtn" type="button" aria-label="點擊小白海豹開啟今日簡報與 AI 助手" class="block focus:outline-none">
+        <svg id="sealSvg" viewBox="0 0 150 110" class="w-24 h-20 sm:w-28 sm:h-22 cursor-pointer">
+          <g id="sealAnimGroup" class="seal-breathe">
+            <!-- Pure Cream White Chubby Silhouette (no blush, no eyebrows, no mouth, no complex shadows) -->
+            <path d="M 114 82 Q 138 77 142 87 Q 136 96 118 93 Z" fill="#FFFDF8" stroke="#5D534A" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="M 26 78 C 22 48, 48 32, 76 34 C 106 36, 126 56, 124 82 C 122 96, 102 98, 76 98 C 46 98, 28 92, 26 78 Z" fill="#FFFDF8" stroke="#5D534A" stroke-width="2.5" stroke-linejoin="round" />
+
+            <!-- Minimalist Flippers -->
+            <path d="M 34 80 Q 16 80 18 89 Q 22 96 40 91" fill="#FFFDF8" stroke="#5D534A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M 96 82 Q 114 87 109 95 Q 100 98 89 91" fill="#FFFDF8" stroke="#5D534A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Two Cute Round Gray-Brown Dot Eyebrows (小豆眉) -->
+            <circle cx="50" cy="49" r="2.1" fill="#6D6258" />
+            <circle cx="74" cy="49" r="2.1" fill="#6D6258" />
+
+            <!-- Pure Black Round Eyes -->
+            <g id="sealEyesAwake">
+              <circle cx="49" cy="59" r="4.3" fill="#1E293B" />
+              <circle cx="75" cy="59" r="4.3" fill="#1E293B" />
+            </g>
+
+            <!-- Low-Battery Mode: Closed Sleeping Eyes (˘ ˘) -->
+            <g id="sealEyesSleepy" class="hidden">
+              <path d="M 44 60 Q 49 64 54 60" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M 70 60 Q 75 64 80 60" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" />
+            </g>
+
+            <!-- Dark Oval Nose -->
+            <ellipse cx="62" cy="65" rx="4" ry="2.8" fill="#334155" />
+
+            <!-- Low-Saturation Sage Green Leaf on Head -->
+            <g id="sealLeaf">
+              <path d="M 62 34 Q 62 25 68 21" fill="none" stroke="#5D534A" stroke-width="2" stroke-linecap="round" />
+              <path d="M 67 23 Q 79 14 83 23 Q 74 30 67 23 Z" fill="#7A9A8B" stroke="#4F7060" stroke-width="1.5" stroke-linejoin="round" />
+            </g>
+          </g>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Add Timetable Slot Modal -->
+  <div id="addSlotModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-[2px]">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 w-full max-w-md overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">新增週課表時段</h3>
+        <button id="closeAddSlotBtn" type="button" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="addSlotForm" class="p-5 space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">時段名稱 *</label>
+          <input id="slotTitleInput" type="text" required placeholder="例如：教育統計、健身房慢跑" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 cursor-pointer has-[:checked]:border-[#6B8CAE] has-[:checked]:bg-[#EBF1F6]/60">
+            <input type="radio" name="slotLayer" value="permanent" checked class="accent-[#6B8CAE]" />
+            <div>
+              <div class="text-xs font-bold">永久保存時段</div>
+              <div class="text-[10px] text-slate-500">實心色塊・每週固定</div>
+            </div>
+          </label>
+          <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 cursor-pointer has-[:checked]:border-[#D4A373] has-[:checked]:bg-[#FBF3EB]/60">
+            <input type="radio" name="slotLayer" value="temp" class="accent-[#D4A373]" />
+            <div>
+              <div class="text-xs font-bold">本週暫存時段</div>
+              <div class="text-[10px] text-slate-500">虛線色塊・可一鍵清空</div>
+            </div>
+          </label>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1">星期</label>
+            <select id="slotDayInput" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs">
+              <option value="1">星期一</option><option value="2">星期二</option><option value="3">星期三</option>
+              <option value="4">星期四</option><option value="5">星期五</option><option value="6">星期六</option><option value="0">星期日</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">生活類別</label>
+            <select id="slotCatInput" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs">
+              <option value="course">霧霾藍・固定課程</option>
+              <option value="study">靛紫色・自主讀書/證照</option>
+              <option value="health">鼠尾草綠・運動與健康</option>
+              <option value="admin">暖杏色・臨時事務/採買</option>
+              <option value="metime">薰衣草紫・Me Time 獨處</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1">開始時間</label>
+            <input id="slotStartInput" type="time" value="14:00" required class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">結束時間</label>
+            <input id="slotEndInput" type="time" value="16:00" required class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1">地點</label>
+            <input id="slotLocationInput" type="text" placeholder="如：J202、操場" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">備註細節</label>
+            <input id="slotNoteInput" type="text" placeholder="如：記得帶水壺" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="cancelAddSlotBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-medium">取消</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#6B8CAE] text-white text-xs font-semibold">儲存時段</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Slot Detail Modal (Click to inspect & edit note or delete) -->
+  <div id="slotDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-[2px]">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 w-full max-w-md overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-start justify-between">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h3 id="detailSlotTitle" class="text-base font-bold text-slate-900 dark:text-white"></h3>
+            <span id="detailSlotLayerBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold"></span>
+          </div>
+          <p id="detailSlotMeta" class="text-xs text-slate-500 mt-1"></p>
+        </div>
+        <button id="closeSlotDetailBtn" type="button" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="p-5 space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">備註細節（需帶物品、報告章節進度）</label>
+          <textarea id="detailSlotNoteInput" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs"></textarea>
+        </div>
+        <div id="detailGearChecklistBox" class="hidden p-3 rounded-xl bg-[#F8F9FA] border border-slate-200/70 space-y-1.5">
+          <div class="text-[11px] font-bold text-slate-700">防呆攜帶物品檢查</div>
+          <div id="detailGearChecklist" class="flex flex-wrap gap-2"></div>
+        </div>
+        <label id="detailTempDoneWrap" class="hidden flex items-center gap-2 text-xs font-semibold text-[#3B594B] cursor-pointer">
+          <input id="detailTempDoneInput" type="checkbox" class="w-4 h-4 accent-[#7A9A8B] rounded" />
+          <span>標記此暫存時段為「已完成」（開啟新的一週時將自動清空）</span>
+        </label>
+        <button id="postponeTempSlotBtn" type="button" class="hidden w-full py-2.5 rounded-xl bg-[#FBF3EB] hover:bg-[#f5e5d5] border border-[#D4A373]/60 text-[#845526] text-xs font-bold transition-colors">
+          ⏭️ 今天沒空，自動順延到下一個空堂
+        </button>
+        <div class="flex items-center justify-between pt-2">
+          <button id="deleteSlotBtn" type="button" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-semibold">刪除此時段</button>
+          <button id="saveSlotNoteBtn" type="button" class="px-4 py-2 rounded-xl bg-[#6B8CAE] hover:bg-[#5A7B9D] text-white text-xs font-semibold">儲存筆記</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Batch Import Fixed Timetable Modal -->
+  <div id="batchImportModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-[2px]">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 w-full max-w-lg overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">📋 批次匯入固定課表</h3>
+        <button id="closeBatchImportBtn" type="button" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="batchImportForm" class="p-5 space-y-3">
+        <p class="text-xs text-slate-500">每行一堂課，格式：<code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">週一 10:00-12:00 教育心理學 紅樓A201</code>（地點可選填）</p>
+        <textarea id="batchImportTextarea" rows="5" required placeholder="週一 10:00-12:00 教育心理學 紅樓A201&#10;週三 14:00-16:00 輔導原理與實務 J204" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs leading-relaxed"></textarea>
+        <div class="flex justify-end gap-2">
+          <button id="cancelBatchImportBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-medium">取消</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#6B8CAE] hover:bg-[#5A7B9D] text-white text-xs font-semibold">一鍵匯入永久課表</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- Cloud Sync Settings Modal -->
+  <div id="cloudSyncModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-[2px]">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 w-full max-w-md overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-base">☁️</span>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Google 試算表雲端同步設定</h3>
+        </div>
+        <button id="closeCloudModalBtn" type="button" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="cloudSyncForm" class="p-5 space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Google Apps Script 網頁應用程式網址</label>
+          <input id="cloudUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8F9FA] dark:bg-slate-800 text-xs" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">個人同步驗證碼（選填，僅存於本機）</label>
+          <input id="cloudTokenInput" type="password" placeholder="可選填自訂驗證密碼" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8F9FA] dark:bg-slate-800 text-xs" />
+        </div>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button id="forceUploadCloudBtn" type="button" class="px-3 py-2 rounded-xl border border-[#6B8CAE]/50 bg-[#EBF1F6] hover:bg-[#dce7f0] text-[#36516E] text-xs font-bold transition-colors">
+            ⬆️ 立即上傳覆蓋雲端
+          </button>
+          <button id="forceDownloadCloudBtn" type="button" class="px-3 py-2 rounded-xl border border-[#7A9A8B]/50 bg-[#ECF3EF] hover:bg-[#dcebe2] text-[#3B594B] text-xs font-bold transition-colors">
+            ⬇️ 立即從雲端下載覆蓋
+          </button>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
+          <button id="clearCloudConfigBtn" type="button" class="text-xs font-semibold text-rose-500 hover:underline">清除雲端設定</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#6B8CAE] hover:bg-[#5A7B9D] text-white text-xs font-semibold">儲存並啟用同步</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-lg"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'campusflow_v2_state';
+
+      const CAT_META = {
+        course: { label: '固定課程', color: '#6B8CAE', bg: 'bg-[#EBF1F6]', border: 'border-[#6B8CAE]', text: 'text-[#36516E]' },
+        study: { label: '自主讀書／證照', color: '#6366F1', bg: 'bg-[#EEF2FF]', border: 'border-[#6366F1]', text: 'text-[#3730A3]' },
+        health: { label: '運動與健康', color: '#7A9A8B', bg: 'bg-[#ECF3EF]', border: 'border-[#7A9A8B]', text: 'text-[#3B594B]' },
+        admin: { label: '臨時事務／採買', color: '#D4A373', bg: 'bg-[#FBF3EB]', border: 'border-[#D4A373]', text: 'text-[#845526]' },
+        metime: { label: 'Me Time 獨處', color: '#9B89B3', bg: 'bg-[#F3EFF8]', border: 'border-[#9B89B3]', text: 'text-[#5A4875]' }
+      };
+
+      const DAY_LABELS = { 1: '週一', 2: '週二', 3: '週三', 4: '週四', 5: '週五', 6: '週六', 0: '週日' };
+      const EQUIP_LIST = ['電鍋', '快煮鍋', '微波爐'];
+      const ING_LIST = ['雞胸肉', '水煮蛋', '地瓜', '燕麥', '毛豆', '青菜', '豆腐'];
+
+      function fmtDateKey(d) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+      function offsetDateKey(days) {
+        const d = new Date();
+        d.setDate(d.getDate() + days);
+        return fmtDateKey(d);
+      }
+
+      const todayDay = new Date().getDay();
+
+      const DEFAULT_STATE = {
+        activeTab: 'dashboard',
+        lowBatteryMode: false,
+        slots: [
+          { id: 's1', title: '國音及說話', day: 1, start: '14:00', end: '15:50', cat: 'course', layer: 'permanent', location: 'J202', note: '楊素姿老師・帶課本' },
+          { id: 's2', title: '日文(一)', day: 2, start: '12:00', end: '13:50', cat: 'course', layer: 'permanent', location: 'J103', note: '蘇純玉老師' },
+          { id: 's3', title: '課程發展與設計', day: 2, start: '14:00', end: '15:50', cat: 'course', layer: 'permanent', location: 'J109', note: '黃彥文老師' },
+          { id: 's4', title: '量表的編製與應用', day: 3, start: '10:00', end: '11:50', cat: 'course', layer: 'permanent', location: 'JB106', note: '涂柏原老師' },
+          { id: 's5', title: '教育心理與輔導專題', day: todayDay, start: '10:00', end: '12:00', cat: 'course', layer: 'permanent', location: 'J104', note: '固定課程・記得帶講義' },
+          { id: 's6', title: 'JLPT N4 單字與聽力衝刺', day: todayDay, start: '14:00', end: '15:30', cat: 'study', layer: 'temp', location: '圖書館 3F', note: '本週暫存讀書時段：完成第 5 回聽力' },
+          { id: 's7', title: '操場慢跑與核心伸展', day: todayDay, start: '17:00', end: '18:00', cat: 'health', layer: 'temp', location: '田徑場', note: '本週暫存運動：記得帶水壺與毛巾' },
+          { id: 's8', title: '睡前閱讀／Me Time 放空', day: todayDay, start: '20:30', end: '21:30', cat: 'metime', layer: 'permanent', location: '宿舍', note: '不可侵犯的獨處充電時間' },
+          { id: 's9', title: '輔導原理與實務', day: 5, start: '16:00', end: '17:50', cat: 'course', layer: 'permanent', location: 'A308', note: '張茵倩老師' }
+        ],
+        top3Tasks: [
+          { id: 't1', title: '完成《學習輔導》一週觀察報告初稿', done: false },
+          { id: 't2', title: '複習日檢 JLPT N4 文法筆記第 3 單元', done: false },
+          { id: 't3', title: '補充宿舍燕麥與無糖豆漿採買', done: true }
+        ],
+        calendarEvents: [
+          { id: 'ce1', date: fmtDateKey(new Date()), title: '繳交學習輔導報告大綱', type: 'deadline', note: '23:59 前上傳', done: false },
+          { id: 'ce2', date: offsetDateKey(3), title: '日檢 N4 模擬測驗', type: 'exam', note: '圖書館自習室', done: false },
+          { id: 'ce3', date: offsetDateKey(7), title: '教育概論期中分組發表', type: 'deadline', note: '準備簡報第 1–5 頁', done: false }
+        ],
+        waterCups: 4,
+        nutritionChecks: { protein: true, veggies: true, wholegrain: false, nosugar: true },
+        selectedEquip: ['電鍋'],
+        selectedIngs: ['雞胸肉', '水煮蛋', '青菜'],
+        sleepBed: '22:30',
+        sleepWake: '07:30',
+        sleepStars: 4,
+        todaySleepHours: 9.0,
+        weeklySleepData: [7.5, 8.0, 6.8, 9.0, 7.5, 8.5, 8.0],
+        customIngredients: [
+          { name: '無糖豆漿', cat: 'protein' },
+          { name: '芭樂', cat: 'fiber' }
+        ],
+        microTasks: ['複習 10 個外語單字', '聽 5 分鐘日文聽力', '肩頸伸展放鬆 5 分鐘', '整理桌面與筆電資料夾', '喝一杯溫開水並深呼吸'],
+        weeklyBudgetTotal: 1500,
+        ledgerEntries: [
+          { id: 'lg1', date: fmtDateKey(new Date()), type: 'expense', category: '餐飲', amount: 65, note: '早餐：全麥鮪魚蛋餅 + 無糖豆漿' },
+          { id: 'lg2', date: fmtDateKey(new Date()), type: 'expense', category: '學習/書本', amount: 30, note: '影印課程講義' }
+        ],
+        settledMonths: {},
+        activeTimers: [],
+        chatMessages: [
+          { id: 'c0', sender: 'ai', text: '嗨！我是你的智慧生活秘書。\n試著輸入「明天下午4點排暫存時段去運動」或「好累」，也可以直接點下方快捷提問喔！' }
+        ]
+      };
+
+      let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      let dashPieChart = null;
+      let currentDetailSlotId = null;
+      let calMonthDate = new Date();
+      let ledgerMonthDate = new Date();
+      ledgerMonthDate.setDate(1);
+      calMonthDate.setDate(1);
+      let calSelectedDateStr = fmtDateKey(new Date());
+      let mobileSelectedDay = new Date().getDay();
+
+      // Pomodoro state
+      let pomoSeconds = 1500;
+      let pomoRunning = false;
+      let pomoTimerId = null;
+      let triggeredReminders = {};
+      let microSeconds = 900;
+      let microRunning = false;
+      let microTimerId = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.slots)) {
+              state = { ...state, ...parsed };
+            }
+          }
+        } catch (e) {
+          // ignore
+        }
+      }
+
+      const CLOUD_CONFIG_KEY = 'campusflow_cloud_config_v1';
+      let cloudConfig = { url: '', token: '' };
+      let cloudSyncTimer = null;
+
+      function loadCloudConfig() {
+        try {
+          const raw = localStorage.getItem(CLOUD_CONFIG_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed) cloudConfig = { url: parsed.url || '', token: parsed.token || '' };
+          }
+        } catch (e) {
+          // ignore
+        }
+      }
+
+      function saveCloudConfig() {
+        try {
+          localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(cloudConfig));
+        } catch (e) {
+          // ignore
+        }
+      }
+
+      function setCloudStatus(statusKey, labelText) {
+        const dot = document.getElementById('cloudStatusDot');
+        const lbl = document.getElementById('cloudStatusLabel');
+        if (!dot || !lbl) return;
+        lbl.textContent = labelText;
+        if (statusKey === 'syncing') dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+        else if (statusKey === 'synced') dot.className = 'w-2 h-2 rounded-full bg-[#7A9A8B]';
+        else if (statusKey === 'error') dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+        else dot.className = 'w-2 h-2 rounded-full bg-slate-300';
+      }
+
+      function renderAllActiveViews() {
+        applyLowBatteryMode();
+        switchMainTab(state.activeTab || 'dashboard');
+        if (!document.getElementById('aiChatPanel').classList.contains('hidden')) {
+          renderDailyBriefingCard();
+          renderAiChat();
+        }
+      }
+
+      async function pullFromCloud(forceOverride = false) {
+        if (!cloudConfig.url || !cloudConfig.url.startsWith('https://')) {
+          setCloudStatus('unconfigured', '未設定');
+          return;
+        }
+        setCloudStatus('syncing', '同步中...');
+        try {
+          const sep = cloudConfig.url.includes('?') ? '&' : '?';
+          const reqUrl = cloudConfig.token ? `${cloudConfig.url}${sep}token=${encodeURIComponent(cloudConfig.token)}` : cloudConfig.url;
+          const res = await fetch(reqUrl);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const payload = await res.json();
+          const cloudData = payload && payload.data ? payload.data : payload;
+          if (cloudData && Array.isArray(cloudData.slots)) {
+            const cloudTs = Number(cloudData.updatedAt) || 0;
+            const localTs = Number(state.updatedAt) || 0;
+            if (forceOverride || cloudTs > localTs) {
+              state = { ...state, ...cloudData };
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+              renderAllActiveViews();
+              showToast('已從雲端同步最新課表 ☁️');
+            }
+            setCloudStatus('synced', '已同步');
+          } else {
+            setCloudStatus('synced', '已連線');
+          }
+        } catch (e) {
+          setCloudStatus('error', '離線/失敗');
+          if (forceOverride) showToast('雲端拉取失敗，請確認網址或網路狀態');
+        }
+      }
+
+      async function pushToCloud(isManual = false) {
+        if (!cloudConfig.url || !cloudConfig.url.startsWith('https://')) return;
+        setCloudStatus('syncing', '同步中...');
+        try {
+          const res = await fetch(cloudConfig.url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ token: cloudConfig.token || '', data: state })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          setCloudStatus('synced', '已同步');
+          if (isManual) showToast('已成功上傳覆蓋雲端資料 ☁️');
+        } catch (e) {
+          setCloudStatus('error', '同步失敗');
+          if (isManual) showToast('雲端上傳失敗，資料仍安全保存在本機');
+        }
+      }
+
+      function saveState(skipCloud = false) {
+        state.updatedAt = Date.now();
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // ignore
+        }
+        if (!skipCloud && cloudConfig.url && cloudConfig.url.startsWith('https://')) {
+          setCloudStatus('syncing', '同步中...');
+          clearTimeout(cloudSyncTimer);
+          cloudSyncTimer = setTimeout(() => pushToCloud(false), 1500);
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.add('hidden'), 2400);
+      }
+
+      function timeToMin(t) {
+        const [h, m] = (t || '00:00').split(':').map(Number);
+        return h * 60 + (m || 0);
+      }
+
+      // Navigation Tabs
+      function switchMainTab(tab) {
+        state.activeTab = tab;
+        document.getElementById('tabDashboard').classList.toggle('hidden', tab !== 'dashboard');
+        document.getElementById('tabTimetable').classList.toggle('hidden', tab !== 'timetable');
+        document.getElementById('tabCalendar').classList.toggle('hidden', tab !== 'calendar');
+        document.getElementById('tabNutrition').classList.toggle('hidden', tab !== 'nutrition');
+        document.getElementById('tabBudget').classList.toggle('hidden', tab !== 'budget');
+
+        document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+          const active = btn.getAttribute('data-nav') === tab;
+          btn.className = active
+            ? 'nav-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#EBF1F6] text-[#36516E] shadow-2xs transition-all'
+            : 'nav-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-all';
+        });
+
+        if (tab === 'dashboard') renderDashboard();
+        if (tab === 'timetable') renderTimetable();
+        if (tab === 'calendar') renderCalendar();
+        if (tab === 'nutrition') renderNutrition();
+        if (tab === 'budget') renderBudgetTab();
+      }
+
+      // Low-Battery Mode
+      function applyLowBatteryMode() {
+        const on = Boolean(state.lowBatteryMode);
+        document.documentElement.classList.toggle('dark', on);
+        document.getElementById('mainAppView').classList.toggle('hidden', on);
+        document.getElementById('mainNavTabs').classList.toggle('hidden', on);
+        if (on) document.getElementById('aiChatPanel').classList.add('hidden');
+        document.getElementById('lowBatteryView').classList.toggle('hidden', !on);
+
+        const knob = document.getElementById('lowBatteryKnob');
+        const pill = document.getElementById('lowBatteryPill');
+        if (on) {
+          knob.classList.add('translate-x-4');
+          knob.classList.remove('translate-x-0.5');
+          pill.classList.add('bg-[#9B89B3]');
+          renderLowBatteryFocus();
+        } else {
+          knob.classList.remove('translate-x-4');
+          knob.classList.add('translate-x-0.5');
+          pill.classList.remove('bg-[#9B89B3]');
+        }
+        updateSealAppearance();
+      }
+
+      function renderLowBatteryFocus() {
+        const card = document.getElementById('lowBatteryFocusCard');
+        const nextTask = state.top3Tasks.find(t => !t.done);
+        if (!nextTask) {
+          card.innerHTML = '<div class="text-center py-2 text-sm font-bold text-[#A5C4B5]">今天的事都完成了，安心休息吧！</div>';
+          return;
+        }
+        card.innerHTML = '';
+        const row = document.createElement('label');
+        row.className = 'flex items-start gap-3 cursor-pointer';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.className = 'mt-1 w-5 h-5 accent-[#9B89B3] rounded';
+        cb.addEventListener('change', () => {
+          nextTask.done = cb.checked;
+          saveState();
+          renderLowBatteryFocus();
+          renderTop3Tasks();
+        });
+        const div = document.createElement('div');
+        div.innerHTML = `<div class="text-xs text-[#C4B5DC] font-semibold mb-1">今日唯一最重要的 1 件事</div><div class="text-base font-bold text-white">${escapeHtml(nextTask.title)}</div>`;
+        row.appendChild(cb);
+        row.appendChild(div);
+        card.appendChild(row);
+      }
+
+      // PAGE 4: Dashboard & Real-Time Linked Pie Chart
+      function renderDashboard() {
+        const now = new Date();
+        const daysZh = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+        document.getElementById('dashDateBanner').textContent = `${now.getMonth() + 1} 月 ${now.getDate()} 日 ${daysZh[now.getDay()]}`;
+
+        const todaySlots = state.slots.filter(s => Number(s.day) === now.getDay());
+        const minsByCat = { course: 0, study: 0, health: 0, admin: 0, metime: 0 };
+        let totalScheduledMins = 0;
+
+        todaySlots.forEach(s => {
+          const d = Math.max(0, timeToMin(s.end) - timeToMin(s.start));
+          if (minsByCat[s.cat] !== undefined) minsByCat[s.cat] += d;
+          totalScheduledMins += d;
+        });
+
+        const totalScheduledHrs = (totalScheduledMins / 60).toFixed(1).replace(/\.0$/, '');
+        document.getElementById('todayScheduledTotalBadge').textContent = `今日已排 ${totalScheduledHrs}h`;
+
+        const sleepHrs = Number(state.todaySleepHours) || 8.0;
+        const sleepMins = Math.round(sleepHrs * 60);
+        const freeMins = Math.max(0, 1440 - totalScheduledMins - sleepMins);
+        const labels = [];
+        const dataVals = [];
+        const colors = [];
+        const legendBox = document.getElementById('dashPieLegend');
+        legendBox.innerHTML = '';
+
+        Object.entries(CAT_META).forEach(([catKey, meta]) => {
+          const hrs = +(minsByCat[catKey] / 60).toFixed(2);
+          if (hrs > 0) {
+            labels.push(meta.label);
+            dataVals.push(hrs);
+            colors.push(meta.color);
+            const item = document.createElement('div');
+            item.className = 'flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-[#F8F9FA]';
+            item.innerHTML = `<span class="flex items-center gap-1.5 font-medium"><span class="w-2.5 h-2.5 rounded-full" style="background:${meta.color}"></span>${meta.label}</span><span class="font-bold">${hrs}h</span>`;
+            legendBox.appendChild(item);
+          }
+        });
+
+        labels.push('睡眠時間');
+        dataVals.push(sleepHrs);
+        colors.push('#C4B5DC');
+        const sleepItem = document.createElement('div');
+        sleepItem.className = 'flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-[#F8F9FA]';
+        sleepItem.innerHTML = `<span class="flex items-center gap-1.5 font-medium"><span class="w-2.5 h-2.5 rounded-full bg-[#C4B5DC]"></span>睡眠時間</span><span class="font-bold">${sleepHrs}h</span>`;
+        legendBox.appendChild(sleepItem);
+
+        const freeHrs = +(freeMins / 60).toFixed(1);
+        labels.push('自由時間');
+        dataVals.push(freeHrs);
+        colors.push('#E2E8F0');
+        const freeItem = document.createElement('div');
+        freeItem.className = 'flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-[#F8F9FA]';
+        freeItem.innerHTML = `<span class="flex items-center gap-1.5 font-medium"><span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>自由時間</span><span class="font-bold">${freeHrs}h</span>`;
+        legendBox.appendChild(freeItem);
+
+        const ctx = document.getElementById('dashPieCanvas').getContext('2d');
+        if (dashPieChart) {
+          dashPieChart.destroy();
+          dashPieChart = null;
+        }
+        if (window.Chart) {
+          dashPieChart = new window.Chart(ctx, {
+            type: 'doughnut',
+            data: { labels, datasets: [{ data: dataVals, backgroundColor: colors, borderWidth: 2, borderColor: '#ffffff' }] },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } }
+            }
+          });
+        }
+
+        renderTop3Tasks();
+        renderWeeklyRhythm();
+      }
+
+      function renderTop3Tasks() {
+        const list = document.getElementById('top3TaskList');
+        list.innerHTML = '';
+        const top3 = state.top3Tasks.slice(0, 3);
+        const doneCount = top3.filter(t => t.done).length;
+        const pct = top3.length > 0 ? Math.round((doneCount / top3.length) * 100) : 0;
+        document.getElementById('top3ProgressLabel').textContent = `${doneCount} / ${top3.length} 完成`;
+        document.getElementById('top3ProgressBar').style.width = `${pct}%`;
+
+        top3.forEach(t => {
+          const row = document.createElement('div');
+          row.className = `flex items-center justify-between gap-2 p-3 rounded-xl border transition-all ${t.done ? 'bg-slate-50 border-slate-100 opacity-60' : 'bg-white border-slate-200/80'}`;
+          const label = document.createElement('label');
+          label.className = 'flex items-center gap-2.5 cursor-pointer flex-1';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = t.done;
+          cb.className = 'w-4 h-4 accent-[#7A9A8B] rounded';
+          cb.addEventListener('change', () => {
+            t.done = cb.checked;
+            saveState();
+            renderTop3Tasks();
+            if (t.done) triggerSealCelebrate('完成核心任務！海豹拍拍手 🎉');
+          });
+          const span = document.createElement('span');
+          span.className = `text-xs sm:text-sm font-semibold ${t.done ? 'line-through text-slate-400' : 'text-slate-800'}`;
+          span.textContent = t.title;
+          label.appendChild(cb);
+          label.appendChild(span);
+
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'p-1 text-slate-300 hover:text-rose-500';
+          del.innerHTML = '<i data-lucide="x" class="w-3.5 h-3.5"></i>';
+          del.addEventListener('click', () => {
+            state.top3Tasks = state.top3Tasks.filter(x => x.id !== t.id);
+            saveState();
+            renderTop3Tasks();
+          });
+
+          row.appendChild(label);
+          row.appendChild(del);
+          list.appendChild(row);
+        });
+        if (window.lucide) window.lucide.createIcons();
+      if (cloudConfig.url) pullFromCloud(false); else setCloudStatus('unconfigured', '未設定');
+      renderActiveCountdownUI();
+      setInterval(tickActiveTimers, 1000);
+      }
+
+      // PAGE 1: Dual-Layer Weekly Timetable (08:00 - 22:00, Mon-Sun)
+      function renderTimetable() {
+        const days = [1, 2, 3, 4, 5, 6, 0];
+        const colTemplate = `60px repeat(7, minmax(0, 1fr))`;
+        const header = document.getElementById('ttGridHeader');
+        header.style.gridTemplateColumns = colTemplate;
+        header.innerHTML = '<div class="py-2.5 text-center text-xs font-bold text-slate-400 border-r border-slate-200/70">時間</div>';
+        days.forEach(d => {
+          const isToday = d === new Date().getDay();
+          const cell = document.createElement('div');
+          cell.className = `py-2.5 text-center text-xs font-bold border-r last:border-r-0 border-slate-200/70 ${isToday ? 'text-[#4A6B8C] bg-[#EBF1F6]/60' : 'text-slate-700'}`;
+          cell.textContent = DAY_LABELS[d] + (isToday ? ' (今)' : '');
+          header.appendChild(cell);
+        });
+
+        const body = document.getElementById('ttGridBody');
+        body.innerHTML = '';
+        const startH = 8;
+        const endH = 22;
+        const rowH = 44;
+
+        const rowsWrap = document.createElement('div');
+        for (let h = startH; h < endH; h++) {
+          const row = document.createElement('div');
+          row.className = 'grid border-b border-slate-100 last:border-b-0';
+          row.style.gridTemplateColumns = colTemplate;
+          row.style.height = `${rowH}px`;
+
+          const tCell = document.createElement('div');
+          tCell.className = 'px-2 pt-1 text-right text-[11px] font-semibold text-slate-400 border-r border-slate-200/70';
+          tCell.textContent = `${String(h).padStart(2, '0')}:00`;
+          row.appendChild(tCell);
+
+          days.forEach(d => {
+            const slotBtn = document.createElement('button');
+            slotBtn.type = 'button';
+            slotBtn.className = 'border-r last:border-r-0 border-slate-100 hover:bg-[#EBF1F6]/40 transition-colors';
+            slotBtn.addEventListener('click', () => {
+              document.getElementById('slotDayInput').value = String(d);
+              document.getElementById('slotStartInput').value = `${String(h).padStart(2, '0')}:00`;
+              document.getElementById('slotEndInput').value = `${String(Math.min(22, h + 1)).padStart(2, '0')}:00`;
+              openAddSlotModal();
+            });
+            row.appendChild(slotBtn);
+          });
+          rowsWrap.appendChild(row);
+        }
+        body.appendChild(rowsWrap);
+
+        const overlay = document.createElement('div');
+        overlay.className = 'absolute inset-0 pointer-events-none grid';
+        overlay.style.gridTemplateColumns = colTemplate;
+        overlay.appendChild(document.createElement('div'));
+
+        days.forEach(d => {
+          const col = document.createElement('div');
+          col.className = 'relative h-full';
+          const daySlots = state.slots.filter(s => Number(s.day) === d);
+
+          daySlots.forEach(s => {
+            const sMin = Math.max(startH * 60, timeToMin(s.start));
+            const eMin = Math.min(endH * 60, timeToMin(s.end));
+            if (eMin <= sMin) return;
+
+            const topPx = ((sMin - startH * 60) / 60) * rowH + 2;
+            const heightPx = Math.max(24, ((eMin - sMin) / 60) * rowH - 4);
+            const meta = CAT_META[s.cat] || CAT_META.course;
+            const isTemp = s.layer === 'temp';
+
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = `pointer-events-auto absolute left-1 right-1 rounded-xl border ${meta.bg} ${meta.border} ${isTemp ? 'border-dashed border-2' : ''} px-2 py-1 text-left shadow-2xs hover:shadow-md transition-all overflow-hidden`;
+            card.style.top = `${topPx}px`;
+            card.style.height = `${heightPx}px`;
+
+            card.innerHTML = `
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[11px] font-bold ${meta.text} truncate">${escapeHtml(s.title)}</span>
+                ${isTemp ? '<span class="shrink-0 text-[9px] font-bold px-1 rounded bg-white/80 text-slate-600">暫存</span>' : ''}
+              </div>
+              <div class="text-[10px] ${meta.text} opacity-80 truncate">${s.start}–${s.end}${s.location ? ' ・ ' + escapeHtml(s.location) : ''}</div>
+            `;
+            card.addEventListener('click', (e) => {
+              e.stopPropagation();
+              openSlotDetailModal(s.id);
+            });
+            col.appendChild(card);
+          });
+
+          overlay.appendChild(col);
+        });
+
+        body.appendChild(overlay);
+        renderMobileTimetable();
+      }
+
+      function openAddSlotModal() {
+        const m = document.getElementById('addSlotModal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+      function closeAddSlotModal() {
+        const m = document.getElementById('addSlotModal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+
+      function openSlotDetailModal(id) {
+        const s = state.slots.find(x => x.id === id);
+        if (!s) return;
+        currentDetailSlotId = id;
+        const meta = CAT_META[s.cat] || CAT_META.course;
+        document.getElementById('detailSlotTitle').textContent = s.title;
+        const badge = document.getElementById('detailSlotLayerBadge');
+        badge.textContent = s.layer === 'temp' ? '本週暫存時段' : '永久保存時段';
+        badge.className = s.layer === 'temp'
+          ? 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FBF3EB] text-[#9A6836]'
+          : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EBF1F6] text-[#4A6B8C]';
+        document.getElementById('detailSlotMeta').textContent = `${DAY_LABELS[s.day]} ${s.start}–${s.end} ・ ${meta.label}${s.location ? ' ・ ' + s.location : ''}`;
+        document.getElementById('detailSlotNoteInput').value = s.note || '';
+        document.getElementById('postponeTempSlotBtn').classList.toggle('hidden', s.layer !== 'temp');
+        document.getElementById('detailTempDoneWrap').classList.toggle('hidden', s.layer !== 'temp');
+        document.getElementById('detailTempDoneInput').checked = Boolean(s.done);
+        renderSlotGearChecklist(s);
+
+        const m = document.getElementById('slotDetailModal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+      function closeSlotDetailModal() {
+        const m = document.getElementById('slotDetailModal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+        currentDetailSlotId = null;
+      }
+
+      // PAGE 2: Monthly Calendar
+      function renderCalendar() {
+        const y = calMonthDate.getFullYear();
+        const m = calMonthDate.getMonth();
+        document.getElementById('calMonthLabel').textContent = `${y} 年 ${m + 1} 月`;
+
+        const firstDay = new Date(y, m, 1).getDay();
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+        const todayStr = fmtDateKey(new Date());
+
+        const grid = document.getElementById('calGrid');
+        grid.innerHTML = '';
+
+        for (let i = 0; i < firstDay; i++) {
+          const blank = document.createElement('div');
+          blank.className = 'h-16 rounded-xl bg-slate-50/50';
+          grid.appendChild(blank);
+        }
+
+        const typeColor = { exam: 'bg-[#6366F1]', deadline: 'bg-rose-500', trip: 'bg-[#7A9A8B]' };
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dateStr = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          const evs = state.calendarEvents.filter(x => x.date === dateStr);
+          const isToday = dateStr === todayStr;
+          const isSel = dateStr === calSelectedDateStr;
+
+          const cell = document.createElement('button');
+          cell.type = 'button';
+          cell.className = `h-16 p-1.5 rounded-xl border text-left flex flex-col justify-between transition-all ${
+            isSel ? 'border-[#6B8CAE] bg-[#EBF1F6]/50 ring-2 ring-[#6B8CAE]/20' : 'border-slate-200/70 bg-white hover:bg-slate-50'
+          }`;
+
+          const dotsHtml = evs.slice(0, 3).map(ev => `<span class="w-1.5 h-1.5 rounded-full ${ev.done ? 'bg-slate-300' : (typeColor[ev.type] || 'bg-[#6B8CAE]')}"></span>`).join('');
+          const firstLabel = evs[0] ? `<div class="text-[9px] truncate font-medium text-slate-600">${escapeHtml(evs[0].title)}</div>` : '';
+
+          cell.innerHTML = `
+            <div class="flex items-center justify-between w-full">
+              <span class="text-xs font-bold ${isToday ? 'px-1.5 py-0.5 rounded-md bg-[#6B8CAE] text-white' : 'text-slate-700'}">${d}</span>
+              <div class="flex gap-0.5">${dotsHtml}</div>
+            </div>
+            ${firstLabel}
+          `;
+          cell.addEventListener('click', () => {
+            calSelectedDateStr = dateStr;
+            renderCalendar();
+          });
+          grid.appendChild(cell);
+        }
+
+        checkHighPressureWeeks();
+        renderCalDayDetail();
+      }
+
+      function renderCalDayDetail() {
+        document.getElementById('calSelectedTitle').textContent = `${calSelectedDateStr} 行程與死線`;
+        const evs = state.calendarEvents.filter(x => x.date === calSelectedDateStr);
+        document.getElementById('calSelectedBadge').textContent = `${evs.length} 項`;
+
+        const list = document.getElementById('calDayList');
+        list.innerHTML = '';
+        if (evs.length === 0) {
+          list.innerHTML = '<div class="text-xs text-slate-400 text-center py-6 bg-[#F8F9FA] rounded-xl">該日無重要死線或行程</div>';
+          return;
+        }
+        evs.forEach(ev => {
+          const row = document.createElement('div');
+          row.className = 'flex items-start justify-between gap-2 p-2.5 rounded-xl bg-[#F8F9FA] border border-slate-200/70';
+          const label = document.createElement('label');
+          label.className = 'flex items-start gap-2 cursor-pointer flex-1';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = ev.done;
+          cb.className = 'mt-0.5 w-3.5 h-3.5 accent-[#7A9A8B] rounded';
+          cb.addEventListener('change', () => {
+            ev.done = cb.checked;
+            saveState();
+            renderCalendar();
+          });
+          const div = document.createElement('div');
+          div.innerHTML = `<div class="text-xs font-bold ${ev.done ? 'line-through text-slate-400' : 'text-slate-800'}">${escapeHtml(ev.title)}</div><div class="text-[10px] text-slate-500">${escapeHtml(ev.note || '')}</div>`;
+          label.appendChild(cb);
+          label.appendChild(div);
+
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'p-1 text-slate-300 hover:text-rose-500';
+          del.innerHTML = '<i data-lucide="trash-2" class="w-3.5 h-3.5"></i>';
+          del.addEventListener('click', () => {
+            state.calendarEvents = state.calendarEvents.filter(x => x.id !== ev.id);
+            saveState();
+            renderCalendar();
+          });
+
+          row.appendChild(label);
+          row.appendChild(del);
+          list.appendChild(row);
+        });
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      // PAGE 3: Health & Sleep Management Center
+      const ING_CAT_MAP = {
+        '雞胸肉': 'protein', '水煮蛋': 'protein', '毛豆': 'protein', '豆腐': 'protein',
+        '地瓜': 'carb', '燕麥': 'carb',
+        '青菜': 'fiber'
+      };
+      let weeklySleepChart = null;
+
+      function calcSleepHours(bedStr, wakeStr) {
+        const b = timeToMin(bedStr);
+        const w = timeToMin(wakeStr);
+        let diff = w - b;
+        if (diff <= 0) diff += 1440;
+        return +(diff / 60).toFixed(1);
+      }
+
+      function renderSleepModule() {
+        document.getElementById('sleepBedInput').value = state.sleepBed || '22:30';
+        document.getElementById('sleepWakeInput').value = state.sleepWake || '07:30';
+        const hrs = calcSleepHours(state.sleepBed || '22:30', state.sleepWake || '07:30');
+        document.getElementById('sleepHoursBadge').textContent = `${hrs} 小時`;
+
+        const starsRow = document.getElementById('sleepStarsRow');
+        starsRow.innerHTML = '';
+        for (let i = 1; i <= 5; i++) {
+          const active = i <= (state.sleepStars || 4);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `text-lg transition-transform hover:scale-110 ${active ? 'text-amber-400' : 'text-slate-300'}`;
+          btn.textContent = '★';
+          btn.addEventListener('click', () => {
+            state.sleepStars = i;
+            saveState();
+            renderSleepModule();
+          });
+          starsRow.appendChild(btn);
+        }
+
+        const adv = document.getElementById('sleepAdviceBox');
+        if (hrs >= 7 && hrs <= 9) {
+          adv.textContent = `昨晚睡了 ${hrs} 小時，完美達成 7–9 小時黃金睡眠！維持規律作息讓專注力更穩定。`;
+        } else if (hrs < 7) {
+          adv.textContent = `昨晚只睡了 ${hrs} 小時，稍微偏少囉！今天午休可以閉眼小睡 20 分鐘補充電力。`;
+        } else {
+          adv.textContent = `昨晚睡了 ${hrs} 小時，睡得很飽足！起床記得多曬太陽與喝水喚醒身體。`;
+        }
+
+        const ctx = document.getElementById('weeklySleepCanvas').getContext('2d');
+        if (weeklySleepChart) {
+          weeklySleepChart.destroy();
+          weeklySleepChart = null;
+        }
+        const sleepArr = Array.isArray(state.weeklySleepData) ? state.weeklySleepData : [7.5, 8.0, 6.8, hrs, 7.5, 8.5, 8.0];
+        if (window.Chart) {
+          weeklySleepChart = new window.Chart(ctx, {
+            type: 'bar',
+            data: {
+              labels: ['一', '二', '三', '四', '五', '六', '日'],
+              datasets: [{
+                label: '睡眠時數 (h)',
+                data: sleepArr,
+                backgroundColor: '#9B89B3',
+                borderRadius: 8
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: { y: { beginAtZero: true, max: 12 } },
+              plugins: { legend: { display: false } }
+            }
+          });
+        }
+      }
+
+      function renderNutritionEval() {
+        const catMap = { ...ING_CAT_MAP };
+        (state.customIngredients || []).forEach(ci => {
+          catMap[ci.name] = ci.cat;
+        });
+
+        let pCnt = 0, cCnt = 0, fCnt = 0;
+        (state.selectedIngs || []).forEach(name => {
+          const c = catMap[name];
+          if (c === 'protein') pCnt++;
+          else if (c === 'carb') cCnt++;
+          else if (c === 'fiber') fCnt++;
+        });
+
+        const pPct = Math.min(100, pCnt * 45);
+        const cPct = Math.min(100, cCnt * 50);
+        const fPct = Math.min(100, fCnt * 50);
+
+        document.getElementById('nutriProteinPct').textContent = `${pPct}%`;
+        document.getElementById('nutriProteinBar').style.width = `${pPct}%`;
+        document.getElementById('nutriCarbPct').textContent = `${cPct}%`;
+        document.getElementById('nutriCarbBar').style.width = `${cPct}%`;
+        document.getElementById('nutriFiberPct').textContent = `${fPct}%`;
+        document.getElementById('nutriFiberBar').style.width = `${fPct}%`;
+
+        let msg = '';
+        if (pPct >= 80 && cPct >= 50 && fPct >= 50) {
+          msg = `蛋白質達標率 ${pPct}%、碳水 ${cPct}%、纖維 ${fPct}%，三大營養素超級均衡！海豹營養師給你一個讚 👍`;
+        } else if (pPct >= 80 && fPct < 50) {
+          msg = `蛋白質達標率 ${pPct}% 表現很棒！膳食纖維稍微偏低，下一餐加一份燙青菜或芭樂就完美平衡囉 🥦`;
+        } else if (pPct < 50) {
+          msg = `目前蛋白質只有 ${pPct}%，記得搭配水煮蛋、雞胸肉或無糖豆漿，才不會下午容易餓喔 💪`;
+        } else if (cPct < 50) {
+          msg = `蛋白質 ${pPct}% 不錯喔！可以再搭半顆地瓜或一碗燕麥補充優質碳水，大腦才有能量讀書！`;
+        } else {
+          msg = `目前營養進度：蛋白質 ${pPct}%、碳水 ${cPct}%、纖維 ${fPct}%，再多勾選幾樣手邊食材看看搭配建議吧！`;
+        }
+        document.getElementById('sealDietitianText').textContent = msg;
+      }
+
+      function renderNutrition() {
+        renderSleepModule();
+
+        document.getElementById('waterCountLabel').textContent = `${state.waterCups} / 8 杯`;
+        const wGrid = document.getElementById('waterCupsGrid');
+        wGrid.innerHTML = '';
+        for (let i = 1; i <= 8; i++) {
+          const filled = i <= state.waterCups;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `h-9 rounded-xl border text-xs font-bold transition-all ${filled ? 'bg-[#EBF1F6] border-[#6B8CAE] text-[#36516E]' : 'bg-[#F8F9FA] border-slate-200 text-slate-400'}`;
+          btn.textContent = '💧';
+          btn.addEventListener('click', () => {
+            state.waterCups = i === state.waterCups ? i - 1 : i;
+            saveState();
+            renderNutrition();
+          });
+          wGrid.appendChild(btn);
+        }
+
+        const eqBox = document.getElementById('nutriEquipList');
+        eqBox.innerHTML = '';
+        EQUIP_LIST.forEach(eq => {
+          const active = state.selectedEquip.includes(eq);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = active ? 'px-3 py-1.5 rounded-full text-xs font-semibold bg-[#7A9A8B] text-white' : 'px-3 py-1.5 rounded-full text-xs font-medium bg-[#F8F9FA] border border-slate-200 text-slate-600';
+          btn.textContent = eq;
+          btn.addEventListener('click', () => {
+            if (active) state.selectedEquip = state.selectedEquip.filter(x => x !== eq);
+            else state.selectedEquip.push(eq);
+            saveState();
+            renderNutrition();
+          });
+          eqBox.appendChild(btn);
+        });
+
+        const allIngs = [...ING_LIST, ...(state.customIngredients || []).map(x => x.name)];
+        const ingBox = document.getElementById('nutriIngList');
+        ingBox.innerHTML = '';
+        allIngs.forEach(ing => {
+          const active = state.selectedIngs.includes(ing);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = active ? 'px-3 py-1.5 rounded-full text-xs font-semibold bg-[#D4A373] text-white' : 'px-3 py-1.5 rounded-full text-xs font-medium bg-[#F8F9FA] border border-slate-200 text-slate-600';
+          btn.textContent = ing;
+          btn.addEventListener('click', () => {
+            if (active) state.selectedIngs = state.selectedIngs.filter(x => x !== ing);
+            else state.selectedIngs.push(ing);
+            saveState();
+            renderNutrition();
+          });
+          ingBox.appendChild(btn);
+        });
+
+        renderNutritionEval();
+      }
+
+      function generateHealthMeal() {
+        const equips = state.selectedEquip.length ? state.selectedEquip.join(' / ') : '電鍋';
+        const ings = state.selectedIngs.length ? state.selectedIngs : ['雞胸肉', '青菜', '水煮蛋'];
+        const box = document.getElementById('nutriRecipeBox');
+        box.classList.remove('hidden');
+        box.innerHTML = `
+          <div class="text-sm font-bold text-[#3B594B]">【${escapeHtml(equips)}】15 分鐘高蛋白均衡餐（${escapeHtml(ings.slice(0, 4).join('＋'))}）</div>
+          <p class="leading-relaxed">1. 將 ${escapeHtml(ings.slice(0, 3).join('、'))} 切好放入內鍋，灑少許海鹽、黑胡椒與一小匙橄欖油。<br>2. 以 ${escapeHtml(equips)} 加熱約 10–12 分鐘即可完成。<br><strong>營養重點：</strong>優質蛋白搭配高纖蔬菜，維持飽足感又不造成下午昏沉。</p>
+        `;
+      }
+
+      // Smart Reminder & Pomodoro
+      function playChime() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          const ctx = new Ctx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+          osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.15);
+          gain.gain.setValueAtTime(0.14, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.65);
+        } catch (e) {
+          // ignore
+        }
+      }
+
+      function triggerSmartReminder(type) {
+        playChime();
+        const banner = document.getElementById('smartReminderBanner');
+        const titleEl = document.getElementById('smartReminderTitle');
+        const msgEl = document.getElementById('smartReminderMsg');
+        if (type === 'sport') {
+          titleEl.textContent = '🏃 運動時間到了！';
+          msgEl.textContent = '距離排定的慢跑／健身還有 10 分鐘，記得帶水壺與毛巾喔！';
+        } else {
+          titleEl.textContent = '📖 進入讀書時段';
+          msgEl.textContent = '建議先完成 25 分鐘專注閱讀，要直接啟動下方番茄鐘嗎？';
+        }
+        const box = document.getElementById('smartReminderChecklist');
+        box.innerHTML = '';
+        const items = type === 'sport' ? ['水壺', '毛巾／替換衣物'] : ['講義／筆記', '充電器', '水壺'];
+        items.forEach(item => {
+          const lbl = document.createElement('label');
+          lbl.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F8F9FA] border border-slate-200 text-xs font-medium text-slate-700 cursor-pointer';
+          lbl.innerHTML = `<input type="checkbox" class="w-3.5 h-3.5 accent-[#7A9A8B] rounded" /><span>${item}</span>`;
+          box.appendChild(lbl);
+        });
+        banner.classList.remove('hidden');
+      }
+
+      function checkReminderClock() {
+        const now = new Date();
+        const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        const sportTime = document.getElementById('sportRemindTime').value;
+        const studyTime = document.getElementById('studyRemindTime').value;
+        const keyS = fmtDateKey(now) + '_sport_' + hhmm;
+        const keyB = fmtDateKey(now) + '_study_' + hhmm;
+
+        if (hhmm === sportTime && !triggeredReminders[keyS]) {
+          triggeredReminders[keyS] = true;
+          triggerSmartReminder('sport');
+        }
+        if (hhmm === studyTime && !triggeredReminders[keyB]) {
+          triggeredReminders[keyB] = true;
+          triggerSmartReminder('study');
+        }
+      }
+
+      function updatePomoUI() {
+        const m = Math.floor(pomoSeconds / 60);
+        const s = pomoSeconds % 60;
+        document.getElementById('pomoDisplay').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        document.getElementById('pomoStartPauseBtn').textContent = pomoRunning ? '暫停' : '開始專注';
+        document.getElementById('pomoStatusBadge').textContent = pomoRunning ? '專注倒數中' : '待機中';
+      }
+
+      function startPomodoro() {
+        pomoRunning = true;
+        clearInterval(pomoTimerId);
+        pomoTimerId = setInterval(() => {
+          if (pomoSeconds > 0) {
+            pomoSeconds -= 1;
+            updatePomoUI();
+          } else {
+            pomoRunning = false;
+            clearInterval(pomoTimerId);
+            playChime();
+            showToast('25 分鐘專注完成！起來伸展一下吧'); updateSealAppearance(); triggerSealCelebrate('番茄鐘 25 分鐘完成囉！🎉');
+            pomoSeconds = 1500;
+            updatePomoUI();
+          }
+        }, 1000);
+        updatePomoUI();
+        updateSealAppearance();
+      }
+
+      // Floating AI Assistant
+      function renderAiChat() {
+        const box = document.getElementById('aiChatMessages');
+        box.innerHTML = '';
+        state.chatMessages.forEach(msg => {
+          const isUser = msg.sender === 'user';
+          const wrap = document.createElement('div');
+          wrap.className = `flex flex-col ${isUser ? 'items-end' : 'items-start'}`;
+          const bubble = document.createElement('div');
+          bubble.className = isUser
+            ? 'max-w-[85%] px-3 py-2 rounded-2xl rounded-tr-sm bg-[#6B8CAE] text-white text-xs whitespace-pre-line'
+            : 'max-w-[90%] px-3 py-2 rounded-2xl rounded-tl-sm bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs whitespace-pre-line';
+          bubble.textContent = msg.text;
+          wrap.appendChild(bubble);
+
+          if (msg.action === 'cancel_timer' && msg.timerId) {
+            const actWrap = document.createElement('div');
+            actWrap.className = 'mt-1.5 flex flex-wrap gap-1.5';
+            const cancelBtn = document.createElement('button');
+            cancelBtn.type = 'button';
+            cancelBtn.className = 'px-2.5 py-1 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 text-[11px] font-semibold';
+            cancelBtn.textContent = '取消此提醒';
+            cancelBtn.addEventListener('click', () => {
+              state.activeTimers = (state.activeTimers || []).filter(t => t.id !== msg.timerId);
+              saveState();
+              renderActiveCountdownUI();
+              showToast('已取消該倒數提醒');
+            });
+            actWrap.appendChild(cancelBtn);
+            if ('Notification' in window && Notification.permission !== 'granted') {
+              const notifBtn = document.createElement('button');
+              notifBtn.type = 'button';
+              notifBtn.className = 'px-2.5 py-1 rounded-xl bg-[#FBF3EB] text-[#845526] text-[11px] font-semibold';
+              notifBtn.textContent = '🔔 開啟平板系統推播權限';
+              notifBtn.addEventListener('click', requestTabletNotificationPermission);
+              actWrap.appendChild(notifBtn);
+            }
+            wrap.appendChild(actWrap);
+          }
+          if (msg.action === 'jump_timetable') {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'mt-1.5 px-3 py-1 rounded-xl bg-[#6B8CAE] text-white text-[11px] font-semibold';
+            btn.textContent = '📅 一鍵跳轉至週課表查看';
+            btn.addEventListener('click', () => {
+              switchMainTab('timetable');
+              document.getElementById('aiChatPanel').classList.add('hidden');
+            });
+            wrap.appendChild(btn);
+          }
+          if (msg.action === 'low_battery') {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'mt-1.5 px-3 py-1 rounded-xl bg-[#9B89B3] text-white text-[11px] font-semibold';
+            btn.textContent = '🌙 一鍵開啟低精力模式';
+            btn.addEventListener('click', () => {
+              state.lowBatteryMode = true;
+              saveState();
+              applyLowBatteryMode();
+      updateSealAppearance();
+            });
+            wrap.appendChild(btn);
+          }
+          box.appendChild(wrap);
+        });
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function handleAiPrompt(raw) {
+        const text = raw.trim();
+        if (!text) return;
+        state.chatMessages.push({ id: 'u_' + Date.now(), sender: 'user', text });
+
+        let reply = '';
+        let action = null;
+
+        const examMatch = text.match(/(\d{1,2})\/(\d{1,2})[^\d]*(?:要考|考|期中|期末)?\s*([\u4e00-\u9fa5A-Za-z0-9]+?)\s*(\d+)\s*[-~～到]\s*(\d+)\s*章/);
+        const relMatch = text.match(/(?:提醒我|幫我記|設|定)?\s*(半|[一二兩三四五六七八九十]+|\d+(?:\.\d+)?)\s*(小時|鐘頭|hr|hrs|分鐘|分|min|mins)\s*(?:後|以後|之後)?\s*(.+)/i);
+        if (relMatch) {
+          const zhMap = { '半': 0.5, '一': 1, '二': 2, '兩': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9, '十': 10 };
+          let numVal = zhMap[relMatch[1]] !== undefined ? zhMap[relMatch[1]] : parseFloat(relMatch[1]);
+          if (isNaN(numVal) || numVal <= 0) numVal = 30;
+          const unit = relMatch[2].toLowerCase();
+          const isHour = unit.includes('小時') || unit.includes('鐘頭') || unit.startsWith('h');
+          const durationMins = Math.max(1, Math.round(isHour ? numVal * 60 : numVal));
+          const taskTitle = relMatch[3].replace(/^(?:去|要|記得)\s*/, '').trim() || '完成事項';
+
+          const targetTs = Date.now() + durationMins * 60000;
+          const targetDate = new Date(targetTs);
+          const hhmm = `${String(targetDate.getHours()).padStart(2, '0')}:${String(targetDate.getMinutes()).padStart(2, '0')}`;
+          const timerId = 'rt_' + Date.now();
+
+          if (!Array.isArray(state.activeTimers)) state.activeTimers = [];
+          state.activeTimers.push({ id: timerId, title: taskTitle, targetTs, durationMins });
+          renderActiveCountdownUI();
+
+          state.chatMessages.push({
+            id: 'a_' + Date.now(),
+            sender: 'ai',
+            text: `收到！已設定在 ${hhmm}（${durationMins} 分鐘後）提醒你：${taskTitle} 🫧`,
+            action: 'cancel_timer',
+            timerId
+          });
+          saveState();
+          renderAiChat();
+          return;
+        }
+        if (text.includes('重新整理')) {
+          renderDailyBriefingCard();
+          reply = '已為你重新掃描今日課表、死線與飲水狀態並更新上方簡報卡囉 🔄';
+        } else if (text.includes('診斷本週空堂')) {
+          const openDays = [1, 2, 3, 4, 5].map(d => {
+            const cnt = state.slots.filter(sl => Number(sl.day) === d).length;
+            return `${DAY_LABELS[d]}(${cnt}項)`;
+          }).join('、');
+          reply = `本週各日排程密度：${openDays}。建議把需要高專注的複習排在時段較少的日子，並保留晚上 22:30 後充足睡眠！`;
+        } else if (text.includes('順延今日未完成')) {
+          postponeIncompleteTasksToTomorrow();
+          reply = '已將今日未完成的暫存時段自動順延至明天，並同步更新時間圓餅圖與週課表！';
+        } else if (examMatch) {
+          const mm = parseInt(examMatch[1], 10);
+          const dd = parseInt(examMatch[2], 10);
+          const subject = examMatch[3].trim();
+          const chStart = parseInt(examMatch[4], 10);
+          const chEnd = Math.max(chStart, parseInt(examMatch[5], 10));
+          const year = new Date().getFullYear();
+          const examDateStr = `${year}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+
+          state.calendarEvents.push({
+            id: 'ce_' + Date.now(),
+            date: examDateStr,
+            title: `${subject} 考試 (${chStart}-${chEnd}章)`,
+            type: 'exam',
+            note: 'AI 秘書自動建立考試死線',
+            done: false
+          });
+
+          const scheduledLines = [];
+          let curDay = new Date().getDay();
+          let searchDayOffset = 0;
+          for (let ch = chStart; ch <= chEnd; ch++) {
+            let placed = false;
+            while (searchDayOffset < 7 && !placed) {
+              const d = (curDay + searchDayOffset) % 7;
+              const startHr = searchDayOffset === 0 ? Math.max(8, new Date().getHours() + 1) : 9;
+              for (let h = startHr; h <= 21; h++) {
+                // Avoid >= 22:30 sleep & avoid existing slots (including Me Time)
+                const sMin = h * 60;
+                const eMin = (h + 1) * 60;
+                if (eMin > 22 * 60 + 30) continue;
+                const conflict = state.slots.some(sl => Number(sl.day) === d && timeToMin(sl.start) < eMin && timeToMin(sl.end) > sMin);
+                if (!conflict) {
+                  const st = `${String(h).padStart(2, '0')}:00`;
+                  const en = `${String(h + 1).padStart(2, '0')}:00`;
+                  state.slots.push({
+                    id: `s_${Date.now()}_${ch}`,
+                    title: `複習${subject} 第${ch}章`,
+                    day: d,
+                    start: st,
+                    end: en,
+                    cat: 'study',
+                    layer: 'temp',
+                    location: '自習室 / 宿舍',
+                    note: `考試日期 ${mm}/${dd}・避開睡眠與 Me Time`
+                  });
+                  scheduledLines.push(`• ${DAY_LABELS[d]} ${st}–${en}：複習${subject} 第${ch}章`);
+                  placed = true;
+                  break;
+                }
+              }
+              if (!placed) searchDayOffset++;
+            }
+          }
+
+          renderTimetable();
+          renderCalendar();
+          renderDashboard();
+          action = 'jump_timetable';
+          reply = `已為你在月曆 ${mm}/${dd} 新增「${subject} 考試」死線，並將第 ${chStart}–${chEnd} 章拆解排入週課表空堂（已避開 22:30 後睡眠與 Me Time）：\n\n${scheduledLines.join('\n')}`;
+        } else if (/好累|沒電|累了|疲憊/.test(text)) {
+          reply = '辛苦了！今天先照顧好自己的電量比較重要 🫂\n要不要一鍵開啟「低精力模式」，先把圖表與雜訊收起來呢？';
+          action = 'low_battery';
+        } else if (text.includes('推薦今日減脂餐')) {
+          switchMainTab('nutrition');
+          generateHealthMeal();
+          reply = '已幫你切換到「營養與備餐」分頁並生成了一份 15 分鐘高蛋白減脂餐食譜！';
+        } else if (text.includes('運動與讀書時數是否平衡')) {
+          let studyMins = 0, healthMins = 0;
+          state.slots.forEach(s => {
+            const d = Math.max(0, timeToMin(s.end) - timeToMin(s.start));
+            if (s.cat === 'study') studyMins += d;
+            if (s.cat === 'health') healthMins += d;
+          });
+          const sH = (studyMins / 60).toFixed(1);
+          const hH = (healthMins / 60).toFixed(1);
+          reply = `本週已排定自主讀書 ${sH} 小時、運動健康 ${hH} 小時。\n${healthMins >= 120 ? '節奏很均衡！記得運動後補充蛋白質與水分 💧' : '建議本週再多排 1–2 次 1 小時的暫存運動時段，幫助大腦維持專注力喔！'}`;
+        } else if (/排|運動|讀書|暫存/.test(text) && /\d+點|\d{1,2}:\d{2}/.test(text)) {
+          let targetDay = new Date().getDay();
+          if (text.includes('明天')) targetDay = (targetDay + 1) % 7;
+          const m = text.match(/(\d{1,2})\s*點/);
+          let hr = m ? parseInt(m[1], 10) : 16;
+          if (text.includes('下午') && hr < 12) hr += 12;
+          if (text.includes('晚上') && hr < 12) hr += 12;
+          const startStr = `${String(hr).padStart(2, '0')}:00`;
+          const endStr = `${String(Math.min(22, hr + 1)).padStart(2, '0')}:00`;
+          const cat = text.includes('運動') ? 'health' : text.includes('讀書') ? 'study' : 'admin';
+          const title = text.includes('運動') ? '暫存運動時段' : text.includes('讀書') ? '自主讀書衝刺' : '暫存行程';
+
+          state.slots.push({
+            id: 's_' + Date.now(),
+            title,
+            day: targetDay,
+            start: startStr,
+            end: endStr,
+            cat,
+            layer: 'temp',
+            location: cat === 'health' ? '操場 / 健身房' : '自習室',
+            note: '由 AI 生活秘書自動排入'
+          });
+          renderTimetable();
+          renderDashboard();
+          reply = `已幫你在週課表的「${DAY_LABELS[targetDay]} ${startStr}–${endStr}」新增一個虛線暫存時段：【${title}】！`;
+        } else if (/\d+/.test(text)) {
+          const match = text.match(/(\d+(?:\.\d+)?)/);
+          const amt = match ? Math.round(parseFloat(match[1])) : 0;
+          const label = text.replace(/\d+(?:\.\d+)?/g, '').replace(/元|塊/g, '').trim() || '日常消費';
+          if (amt > 0) {
+            state.ledgerEntries.push({
+              id: 'lg_' + Date.now(),
+              date: fmtDateKey(new Date()),
+              type: 'expense',
+              category: /餐|飯|麵|飲料|蛋|咖啡/.test(label) ? '餐飲' : /車|捷運|公車|高鐵/.test(label) ? '交通' : '其他',
+              amount: amt,
+              note: label
+            });
+            if (state.activeTab === 'budget') renderBudgetTab();
+            reply = `已幫你記帳：「${label}」支出 NT$ ${amt} 💰（已同步更新「記帳與預算」分頁）`;
+          } else {
+            reply = '收到！若要記帳可輸入「午餐 雞胸肉便當 95」。';
+          }
+        } else {
+          reply = '收到！你可以試著對我說「明天下午4點排暫存時段去運動」、「午餐 雞胸肉便當 95」或「好累」，也可以直接點上方快捷膠囊喔！';
+        }
+
+        state.chatMessages.push({ id: 'a_' + Date.now(), sender: 'ai', text: reply, action });
+        saveState();
+        renderAiChat();
+      }
+
+
+      function getMonthKey(d) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      }
+
+      function renderBudgetTab() {
+        const mKey = getMonthKey(ledgerMonthDate);
+        document.getElementById('ledgerMonthLabel').textContent = `${ledgerMonthDate.getFullYear()} 年 ${ledgerMonthDate.getMonth() + 1} 月`;
+        document.getElementById('weeklyBudgetInput').value = state.weeklyBudgetTotal || 1500;
+        if (!document.getElementById('ledgerDateInput').value) {
+          document.getElementById('ledgerDateInput').value = fmtDateKey(new Date());
+        }
+
+        const monthEntries = (state.ledgerEntries || [])
+          .filter(x => (x.date || '').startsWith(mKey))
+          .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+        let inc = 0, exp = 0;
+        monthEntries.forEach(x => {
+          if (x.type === 'income') inc += Number(x.amount) || 0;
+          else exp += Number(x.amount) || 0;
+        });
+        const net = inc - exp;
+
+        const budgetTotal = Math.max(100, Number(state.weeklyBudgetTotal) || 1500);
+        const rem = Math.max(0, budgetTotal - exp);
+        const pct = Math.max(0, Math.min(100, Math.round((rem / budgetTotal) * 100)));
+        document.getElementById('budgetRemainingLabel').textContent = `NT$ ${rem.toLocaleString()}`;
+        const fill = document.getElementById('budgetBarFill');
+        fill.style.width = `${pct}%`;
+        fill.style.backgroundColor = pct < 25 ? '#e11d48' : '#D4A373';
+
+        document.getElementById('ledgerTotalIncome').textContent = `NT$ ${inc.toLocaleString()}`;
+        document.getElementById('ledgerTotalExpense').textContent = `NT$ ${exp.toLocaleString()}`;
+        document.getElementById('ledgerNetBalance').textContent = `NT$ ${net.toLocaleString()}`;
+
+        const settled = (state.settledMonths || {})[mKey];
+        document.getElementById('ledgerSettleStatus').textContent = settled
+          ? `已於 ${settled.settledAt} 結算（結餘 NT$ ${settled.net.toLocaleString()}）`
+          : '尚未月底結算';
+        document.getElementById('settleMonthBtn').textContent = settled ? '重新結算本月' : '月底結算';
+
+        const list = document.getElementById('ledgerListContainer');
+        list.innerHTML = '';
+        if (monthEntries.length === 0) {
+          list.innerHTML = '<div class="text-xs text-slate-400 text-center py-6 bg-[#F8F9FA] rounded-xl">本月尚無收支紀錄</div>';
+        } else {
+          monthEntries.forEach(item => {
+            const isInc = item.type === 'income';
+            const row = document.createElement('div');
+            row.className = 'flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-[#F8F9FA] border border-slate-200/70';
+            row.innerHTML = `
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isInc ? 'bg-[#ECF3EF] text-[#3B594B]' : 'bg-rose-50 text-rose-700'}">${escapeHtml(item.category)}</span>
+                  <span class="text-xs font-bold text-slate-800 truncate">${escapeHtml(item.note || item.category)}</span>
+                </div>
+                <div class="text-[10px] text-slate-400 mt-0.5">${escapeHtml(item.date)}</div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-xs sm:text-sm font-bold ${isInc ? 'text-[#4F7060]' : 'text-rose-600'}">${isInc ? '+' : '-'}NT$ ${Number(item.amount).toLocaleString()}</span>
+              </div>
+            `;
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.className = 'p-1 text-slate-300 hover:text-rose-500';
+            del.innerHTML = '<i data-lucide="trash-2" class="w-3.5 h-3.5"></i>';
+            del.addEventListener('click', () => {
+              state.ledgerEntries = state.ledgerEntries.filter(x => x.id !== item.id);
+              saveState();
+              renderBudgetTab();
+            });
+            row.querySelector('.shrink-0').appendChild(del);
+            list.appendChild(row);
+          });
+        }
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+
+      function checkHighPressureWeeks() {
+        const important = state.calendarEvents.filter(x => !x.done && (x.type === 'exam' || x.type === 'deadline'));
+        const dates = [...new Set(important.map(x => x.date))].sort();
+        let highAlert = null;
+        for (let i = 0; i < dates.length; i++) {
+          const d1 = new Date(dates[i]);
+          const inWindow = important.filter(ev => {
+            const diff = (new Date(ev.date) - d1) / (1000 * 60 * 60 * 24);
+            return diff >= 0 && diff <= 2;
+          });
+          if (inWindow.length >= 2) {
+            highAlert = `偵測到 ${dates[i]} 起 3 天內有 ${inWindow.length} 項重要考試或死線（${inWindow.map(e => e.title).join('、')}），建議提前分散複習進度，避免高壓熬夜！`;
+            break;
+          }
+        }
+        const banner = document.getElementById('highPressureBanner');
+        if (highAlert) {
+          document.getElementById('highPressureText').textContent = highAlert;
+          banner.classList.remove('hidden');
+        } else {
+          banner.classList.add('hidden');
+        }
+      }
+
+      function postponeSlotToNextOpen(slotId) {
+        const s = state.slots.find(x => x.id === slotId);
+        if (!s) return;
+        const dur = Math.max(30, timeToMin(s.end) - timeToMin(s.start));
+        const origDay = Number(s.day);
+        const origEnd = timeToMin(s.end);
+
+        for (let offset = 0; offset < 7; offset++) {
+          const d = (origDay + offset) % 7;
+          const startSearch = offset === 0 ? Math.max(8 * 60, origEnd) : 8 * 60;
+          for (let m = startSearch; m + dur <= 22 * 60; m += 30) {
+            const e = m + dur;
+            const conflict = state.slots.some(other => other.id !== s.id && Number(other.day) === d && timeToMin(other.start) < e && timeToMin(other.end) > m);
+            if (!conflict) {
+              s.day = d;
+              s.start = `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+              s.end = `${String(Math.floor(e / 60)).padStart(2, '0')}:${String(e % 60).padStart(2, '0')}`;
+              saveState();
+              closeSlotDetailModal();
+              renderTimetable();
+              renderDashboard();
+              showToast(`已自動順延至 ${DAY_LABELS[d]} ${s.start}–${s.end}，圓餅圖已更新！`);
+              return;
+            }
+          }
+        }
+        showToast('本週已無足夠連續空堂可順延');
+      }
+
+      function updateMicroTimerUI() {
+        const m = Math.floor(microSeconds / 60);
+        const sec = microSeconds % 60;
+        document.getElementById('microTimerDisplay').textContent = `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+        document.getElementById('microPauseBtn').textContent = microRunning ? '暫停' : '繼續';
+      }
+
+      function drawAndStartMicroTask() {
+        const pool = state.microTasks && state.microTasks.length ? state.microTasks : ['複習 10 個外語單字'];
+        const picked = pool[Math.floor(Math.random() * pool.length)];
+        document.getElementById('microTaskTitle').textContent = `🎯 ${picked}`;
+        document.getElementById('microTaskActiveBox').classList.remove('hidden');
+        microSeconds = 900;
+        microRunning = true;
+        clearInterval(microTimerId);
+        microTimerId = setInterval(() => {
+          if (microSeconds > 0) {
+            microSeconds -= 1;
+            updateMicroTimerUI();
+          } else {
+            microRunning = false;
+            clearInterval(microTimerId);
+            playChime();
+            showToast('15 分鐘微任務完成！'); triggerSealCelebrate('15 分鐘專注達標！海豹為你歡呼 ✨');
+          }
+        }, 1000);
+        updateMicroTimerUI();
+        updateSealAppearance();
+      }
+
+
+      function renderWeeklyRhythm() {
+        let studyMins = 0, sportCnt = 0, meMins = 0;
+        state.slots.forEach(sl => {
+          const d = Math.max(0, timeToMin(sl.end) - timeToMin(sl.start));
+          if (sl.cat === 'study') studyMins += d;
+          if (sl.cat === 'health') sportCnt += 1;
+          if (sl.cat === 'metime') meMins += d;
+        });
+        const sH = (studyMins / 60).toFixed(1).replace(/\.0$/, '');
+        const mH = (meMins / 60).toFixed(1).replace(/\.0$/, '');
+        document.getElementById('rhythmStudyHrs').textContent = `${sH}h`;
+        document.getElementById('rhythmSportCnt').textContent = `${sportCnt} 次`;
+        document.getElementById('rhythmMeTimeHrs').textContent = `${mH}h`;
+
+        let msg = '這週你有好好兼顧學習、運動與獨處休息，維持著屬於自己的穩定步調，繼續保持！';
+        if (sportCnt === 0) msg = '這週課業辛苦了，別忘了在空堂安插一次輕鬆的散步或運動，幫身體充充電！';
+        else if (meMins === 0) msg = '這週排了不少任務，記得留一點純粹放空的 Me Time 給自己喔！';
+        document.getElementById('weeklyRhythmComment').textContent = msg;
+      }
+
+      function renderSlotGearChecklist(slot) {
+        const box = document.getElementById('detailGearChecklistBox');
+        const list = document.getElementById('detailGearChecklist');
+        list.innerHTML = '';
+        let items = [];
+        if (slot.cat === 'health') items = ['水壺', '毛巾／替換衣物'];
+        else if (slot.cat === 'course') items = ['講義', '充電器'];
+        else if (slot.cat === 'study') items = ['課本／筆記', '充電器'];
+
+        if (items.length === 0) {
+          box.classList.add('hidden');
+          return;
+        }
+        box.classList.remove('hidden');
+        if (!slot.gearChecked) slot.gearChecked = {};
+        items.forEach(it => {
+          const lbl = document.createElement('label');
+          lbl.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 cursor-pointer';
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = Boolean(slot.gearChecked[it]);
+          cb.className = 'w-3.5 h-3.5 accent-[#7A9A8B] rounded';
+          cb.addEventListener('change', () => {
+            slot.gearChecked[it] = cb.checked;
+            saveState();
+          });
+          lbl.appendChild(cb);
+          lbl.appendChild(document.createTextNode(it));
+          list.appendChild(lbl);
+        });
+      }
+
+
+      let lastStretchTs = Date.now();
+      let sealBubbleTimer = null;
+
+      function updateSealAppearance() {
+        const isLow = Boolean(state.lowBatteryMode);
+        const isSleep = isLow || isBedtimeHours();
+        document.getElementById('sealEyesAwake').classList.toggle('hidden', isSleep);
+        document.getElementById('sealEyesSleepy').classList.toggle('hidden', !isSleep);
+        if (isLow) {
+          showSealBubble('切換陪睡模式，我們一起關機充電吧 🌙', false, 999999);
+        }
+      }
+
+      function showSealBubble(msg, withWaterBtn = false, duration = 6000) {
+        const b = document.getElementById('sealBubble');
+        document.getElementById('sealBubbleText').textContent = msg;
+        document.getElementById('sealDrinkWaterBtn').classList.toggle('hidden', !withWaterBtn);
+        b.classList.remove('hidden');
+        clearTimeout(sealBubbleTimer);
+        if (duration < 900000) {
+          sealBubbleTimer = setTimeout(() => {
+            if (!state.lowBatteryMode) b.classList.add('hidden');
+          }, duration);
+        }
+      }
+
+      function triggerSealCelebrate(msg = '太棒了！又完成一件事囉 🎉') {
+        const grp = document.getElementById('sealAnimGroup');
+        grp.classList.remove('seal-bounce');
+        void grp.offsetWidth;
+        grp.classList.add('seal-bounce');
+        showSealBubble(msg, false, 3500);
+      }
+
+      function triggerSedentaryWaterReminder() {
+        document.getElementById('sealWaterBadge').classList.remove('hidden');
+        playChime();
+        showSealBubble('已經坐好一陣子囉！起來伸展走走、喝口水吧 💧', true, 15000);
+      }
+
+      function postponeIncompleteTasksToTomorrow() {
+        const todayD = new Date().getDay();
+        const tomorrowD = (todayD + 1) % 7;
+        let movedSlots = 0;
+        state.slots.forEach(sl => {
+          if (Number(sl.day) === todayD && sl.layer === 'temp' && !sl.done) {
+            sl.day = tomorrowD;
+            movedSlots++;
+          }
+        });
+        saveState();
+        renderTimetable();
+        renderDashboard();
+        renderDailyBriefingCard();
+        showToast(movedSlots > 0 ? `已將今日 ${movedSlots} 個未完成暫存時段順延至明日！` : '今日沒有未完成的暫存時段可順延');
+      }
+
+      function renderDailyBriefingCard() {
+        const now = new Date();
+        const totalMinsNow = now.getHours() * 60 + now.getMinutes();
+        const todayD = now.getDay();
+        const tomorrowD = (todayD + 1) % 7;
+
+        let periodBadge = '🌅 早安開機簡報';
+        let greeting = '早安！今天也要穩穩地前進喔 ☀️';
+        let periodKey = 'morning';
+        if (totalMinsNow >= 11 * 60 + 30 && totalMinsNow < 18 * 60 + 30) {
+          periodBadge = '☀️ 午間進度盤點';
+          greeting = '午安！吃飽了嗎？來看看下午的節奏吧 🍱';
+          periodKey = 'afternoon';
+        } else if (totalMinsNow >= 18 * 60 + 30 || totalMinsNow < 5 * 60) {
+          periodBadge = '🌙 晚間收心結算';
+          greeting = '晚上好，辛苦了一整天！來做個溫柔的今日結算吧 🌙';
+          periodKey = 'evening';
+        }
+
+        document.getElementById('briefingPeriodBadge').textContent = periodBadge;
+        document.getElementById('briefingGreeting').textContent = greeting;
+
+        // Weather
+        document.getElementById('briefingWeather').textContent = '🌤️ 台南多雲時晴 25°C・出門記得帶水壺與防曬／輕便雨具 💧';
+
+        // Today's classes & study/sport counts
+        const todaySlots = state.slots.filter(sl => Number(sl.day) === todayD).sort((a, b) => timeToMin(a.start) - timeToMin(b.start));
+        const courseSlots = todaySlots.filter(sl => sl.cat === 'course');
+        const studySportSlots = todaySlots.filter(sl => sl.cat === 'study' || sl.cat === 'health');
+        const tomorrowCourses = state.slots.filter(sl => Number(sl.day) === tomorrowD && sl.cat === 'course').sort((a, b) => timeToMin(a.start) - timeToMin(b.start));
+
+        const schedBox = document.getElementById('briefingScheduleInfo');
+        if (periodKey === 'morning') {
+          const firstClass = courseSlots[0] ? `${courseSlots[0].start} ${courseSlots[0].title}${courseSlots[0].location ? ' (' + courseSlots[0].location + ')' : ''}` : '今日無固定課程';
+          schedBox.innerHTML = `<div>📅 今日共 <b>${courseSlots.length}</b> 堂課、<b>${studySportSlots.length}</b> 個讀書/運動時段</div><div>🏫 第一堂課：<b>${escapeHtml(firstClass)}</b></div>`;
+        } else if (periodKey === 'afternoon') {
+          const openTip = studySportSlots.length > 0 ? `下午已排「${escapeHtml(studySportSlots[0].title)}」` : '午後有空堂，適合抽一張 15 分鐘微任務或去運動';
+          schedBox.innerHTML = `<div>📅 今日 <b>${courseSlots.length}</b> 堂課・<b>${studySportSlots.length}</b> 個讀書/運動時段</div><div>💡 午後建議：${openTip}</div>`;
+        } else {
+          const tmrFirst = tomorrowCourses[0] ? `${tomorrowCourses[0].start} ${tomorrowCourses[0].title}` : '明天沒有早課，可安心多睡一點';
+          schedBox.innerHTML = `<div>🌙 晚間提醒：備餐、整理明天書包，22:30 準備放下手機收心</div><div>📆 明日預告：<b>${escapeHtml(tmrFirst)}</b></div>`;
+        }
+
+        // 22:30 - 05:30 Gentle Bedtime Guardrail
+        const incBox = document.getElementById('briefingIncompleteBox');
+        const dlBox = document.getElementById('briefingDeadlineBox');
+        if (isBedtimeHours()) {
+          document.getElementById('briefingPeriodBadge').textContent = '🌙 晚安睡前護欄';
+          document.getElementById('briefingGreeting').textContent = '已經晚上十點半囉，把沒做完的事交給明天的自己吧，現在先安心休息 🌙';
+          incBox.innerHTML = '';
+          dlBox.classList.add('hidden');
+          return;
+        }
+        dlBox.classList.remove('hidden');
+
+        // Incomplete tasks + one-click postpone button
+        const incompleteTop3 = state.top3Tasks.filter(t => !t.done);
+        const incompleteTemp = todaySlots.filter(sl => sl.layer === 'temp' && !sl.done);
+        incBox.innerHTML = '';
+
+        if (incompleteTop3.length === 0 && incompleteTemp.length === 0) {
+          incBox.innerHTML = '<div class="text-emerald-600 font-semibold text-[11px]">✅ 今日核心任務與暫存排程已全數完成！</div>';
+        } else {
+          const itemsList = [
+            ...incompleteTop3.map(t => `• ${escapeHtml(t.title)}`),
+            ...incompleteTemp.map(sl => `• ${escapeHtml(sl.title)} (${sl.start})`)
+          ].slice(0, 4).join('<br>');
+          incBox.innerHTML = `<div class="font-bold text-slate-700 dark:text-slate-200 text-[11px]">尚未完成：</div><div class="text-[11px] text-slate-600 dark:text-slate-300 leading-snug">${itemsList}</div>`;
+          const ppBtn = document.createElement('button');
+          ppBtn.type = 'button';
+          ppBtn.className = 'mt-1 px-2.5 py-1 rounded-lg bg-[#FBF3EB] hover:bg-[#f5e5d5] text-[#845526] text-[10px] font-bold transition-colors';
+          ppBtn.textContent = '⏭️ 未完成一鍵順延至明日';
+          ppBtn.addEventListener('click', postponeIncompleteTasksToTomorrow);
+          incBox.appendChild(ppBtn);
+        }
+
+        // Nearest Calendar Deadline
+        const todayStr = fmtDateKey(now);
+        const upcoming = state.calendarEvents
+          .filter(ev => !ev.done && ev.date >= todayStr)
+          .sort((a, b) => a.date.localeCompare(b.date));
+        if (upcoming.length > 0) {
+          const nearest = upcoming[0];
+          const diff = Math.round((new Date(nearest.date) - new Date(todayStr)) / (1000 * 60 * 60 * 24));
+          dlBox.textContent = `⏳ 最近死線：${nearest.date.slice(5)} ${nearest.title}（${diff === 0 ? '就是今天！' : '倒數 ' + diff + ' 天'}）`;
+        } else {
+          dlBox.textContent = '⏳ 近期月曆無急迫死線，維持穩定節奏即可';
+        }
+
+        // Hydration & Sedentary status
+        const minsSinceWalk = Math.floor((Date.now() - lastStretchTs) / 60000);
+        const waterMsg = state.waterCups < 8 ? `飲水 ${state.waterCups}/8 杯（記得多喝水💧）` : `飲水 ${state.waterCups}/8 杯已達標！`;
+        document.getElementById('briefingHealthBox').innerHTML = `<span>💧 ${waterMsg}</span><span>距離上次走動 ${minsSinceWalk} 分鐘</span>`;
+      }
+
+
+      function isBedtimeHours() {
+        const now = new Date();
+        const m = now.getHours() * 60 + now.getMinutes();
+        return m >= (22 * 60 + 30) || m < (5 * 60 + 30);
+      }
+
+      function renderMobileTimetable() {
+        const bar = document.getElementById('mobileDayCircleBar');
+        const list = document.getElementById('mobileDaySlotList');
+        if (!bar || !list) return;
+
+        const days = [1, 2, 3, 4, 5, 6, 0];
+        const shortChar = { 1: '一', 2: '二', 3: '三', 4: '四', 5: '五', 6: '六', 0: '日' };
+        bar.innerHTML = '';
+        days.forEach(d => {
+          const active = Number(mobileSelectedDay) === d;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = active
+            ? 'w-10 h-10 rounded-full bg-[#6B8CAE] text-white text-xs font-bold shadow-xs flex items-center justify-center transition-all'
+            : 'w-10 h-10 rounded-full bg-[#F8F9FA] text-slate-600 hover:bg-slate-100 text-xs font-semibold flex items-center justify-center transition-all';
+          btn.textContent = shortChar[d];
+          btn.addEventListener('click', () => {
+            mobileSelectedDay = d;
+            renderMobileTimetable();
+          });
+          bar.appendChild(btn);
+        });
+
+        list.innerHTML = '';
+        const daySlots = state.slots
+          .filter(sl => Number(sl.day) === Number(mobileSelectedDay))
+          .sort((a, b) => timeToMin(a.start) - timeToMin(b.start));
+
+        if (daySlots.length === 0) {
+          list.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200/70 p-8 text-center text-xs text-slate-400">${DAY_LABELS[mobileSelectedDay]}目前沒有排定時段，點擊上方「新增時段」即可加入</div>`;
+          return;
+        }
+
+        daySlots.forEach(sl => {
+          const meta = CAT_META[sl.cat] || CAT_META.course;
+          const isTemp = sl.layer === 'temp';
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = `w-full min-h-[56px] text-left p-3.5 rounded-2xl border ${meta.bg} ${meta.border} ${isTemp ? 'border-dashed border-2' : ''} flex items-center justify-between gap-3 shadow-2xs`;
+          card.innerHTML = `
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-bold ${meta.text} truncate">${escapeHtml(sl.title)}</span>
+                ${isTemp ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-white/80 text-slate-600">暫存</span>' : ''}
+              </div>
+              <div class="text-xs ${meta.text} opacity-80 mt-0.5">${sl.start}–${sl.end}${sl.location ? ' ・ ' + escapeHtml(sl.location) : ''}</div>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 ${meta.text} opacity-70 shrink-0"></i>
+          `;
+          card.addEventListener('click', () => openSlotDetailModal(sl.id));
+          list.appendChild(card);
+        });
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+
+      function requestTabletNotificationPermission() {
+        if (!('Notification' in window)) {
+          showToast('目前瀏覽器環境不支援系統推播，將以網頁內音效與橫幅提醒');
+          return;
+        }
+        try {
+          Notification.requestPermission().then(perm => {
+            if (perm === 'granted') showToast('已開啟系統推播通知權限 🔔');
+            else showToast('未取得系統推播權限，將使用網頁內提醒');
+          });
+        } catch (e) {
+          showToast('將使用網頁內提醒與音效');
+        }
+      }
+
+      function fireTimerAlert(title) {
+        playChime();
+        const banner = document.getElementById('smartReminderBanner');
+        document.getElementById('smartReminderTitle').textContent = '⏰ 倒數提醒時間到了！';
+        document.getElementById('smartReminderMsg').textContent = `時間到囉！該去${title}了 🧺`;
+        banner.classList.remove('hidden');
+
+        triggerSealCelebrate(`時間到囉！該去${title}了 🧺`);
+
+        try {
+          if ('Notification' in window && Notification.permission === 'granted') {
+            new Notification('CampusFlow 小白海豹提醒', { body: `時間到囉！該去${title}了 🧺` });
+          }
+        } catch (e) {
+          // ignore notification error in sandbox
+        }
+      }
+
+      function renderActiveCountdownUI() {
+        const cap = document.getElementById('sealCountdownCapsule');
+        const bar = document.getElementById('aiPanelTimerBar');
+        const timers = state.activeTimers || [];
+        const now = Date.now();
+
+        if (timers.length === 0) {
+          cap.classList.add('hidden');
+          bar.classList.add('hidden');
+          return;
+        }
+
+        const first = timers[0];
+        const remSec = Math.max(0, Math.ceil((first.targetTs - now) / 1000));
+        const mm = Math.floor(remSec / 60);
+        const ss = remSec % 60;
+        cap.textContent = `⏳ ${first.title} ${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+        cap.classList.remove('hidden');
+
+        bar.classList.remove('hidden');
+        bar.innerHTML = '';
+        timers.forEach(t => {
+          const rSec = Math.max(0, Math.ceil((t.targetTs - now) / 1000));
+          const m = Math.floor(rSec / 60);
+          const sec = rSec % 60;
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between px-3 py-1.5 rounded-xl bg-[#EBF1F6] text-[#36516E] text-[11px] font-bold';
+          row.innerHTML = `<span>⏳ ${escapeHtml(t.title)} (${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')})</span>`;
+          const cancel = document.createElement('button');
+          cancel.type = 'button';
+          cancel.className = 'text-rose-500 hover:underline text-[10px]';
+          cancel.textContent = '取消';
+          cancel.addEventListener('click', () => {
+            state.activeTimers = state.activeTimers.filter(x => x.id !== t.id);
+            saveState();
+            renderActiveCountdownUI();
+          });
+          row.appendChild(cancel);
+          bar.appendChild(row);
+        });
+      }
+
+      function tickActiveTimers() {
+        const timers = state.activeTimers || [];
+        if (timers.length === 0) return;
+        const now = Date.now();
+        const due = timers.filter(t => t.targetTs <= now);
+        if (due.length > 0) {
+          state.activeTimers = timers.filter(t => t.targetTs > now);
+          saveState();
+          due.forEach(t => fireTimerAlert(t.title));
+        }
+        renderActiveCountdownUI();
+      }
+
+      function initListeners() {
+        document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            switchMainTab(btn.getAttribute('data-nav'));
+            saveState();
+          });
+        });
+
+        document.getElementById('lowBatteryToggleBtn').addEventListener('click', () => {
+          state.lowBatteryMode = !state.lowBatteryMode;
+          saveState();
+          applyLowBatteryMode();
+        });
+        document.getElementById('exitLowBatteryBtn').addEventListener('click', () => {
+          state.lowBatteryMode = false;
+          saveState();
+          applyLowBatteryMode();
+        });
+
+        // Dashboard actions
+        document.getElementById('top3AddForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = document.getElementById('top3AddInput').value.trim();
+          if (!title) return;
+          state.top3Tasks.unshift({ id: 't_' + Date.now(), title, done: false });
+          document.getElementById('top3AddInput').value = '';
+          saveState();
+          renderTop3Tasks();
+        });
+
+        document.getElementById('testSportReminderBtn').addEventListener('click', () => triggerSmartReminder('sport'));
+        document.getElementById('testStudyReminderBtn').addEventListener('click', () => triggerSmartReminder('study'));
+        document.getElementById('dismissSmartBannerBtn').addEventListener('click', () => {
+          document.getElementById('smartReminderBanner').classList.add('hidden');
+        });
+        document.getElementById('bannerStartPomodoroBtn').addEventListener('click', () => {
+          document.getElementById('smartReminderBanner').classList.add('hidden');
+          switchMainTab('dashboard');
+          startPomodoro();
+        });
+        document.getElementById('openPomodoroBtn').addEventListener('click', () => {
+          document.getElementById('pomodoroCard').scrollIntoView({ behavior: 'smooth' });
+        });
+        document.getElementById('pomoStartPauseBtn').addEventListener('click', () => {
+          if (pomoRunning) {
+            pomoRunning = false;
+            clearInterval(pomoTimerId);
+            updatePomoUI();
+          } else {
+            startPomodoro();
+          }
+        });
+        document.getElementById('pomoResetBtn').addEventListener('click', () => {
+          pomoRunning = false;
+          clearInterval(pomoTimerId);
+          pomoSeconds = 1500;
+          updatePomoUI();
+        });
+
+        // Timetable actions
+        document.getElementById('openAddSlotBtn').addEventListener('click', openAddSlotModal);
+        document.getElementById('closeAddSlotBtn').addEventListener('click', closeAddSlotModal);
+        document.getElementById('cancelAddSlotBtn').addEventListener('click', closeAddSlotModal);
+        document.getElementById('clearTempSlotsBtn').addEventListener('click', () => {
+          state.slots = state.slots.filter(s => s.layer !== 'temp');
+          saveState();
+          renderTimetable();
+          renderDashboard();
+          showToast('已清空所有本週暫存時段');
+        });
+
+        document.getElementById('addSlotForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = document.getElementById('slotTitleInput').value.trim();
+          const layer = document.querySelector('input[name="slotLayer"]:checked').value;
+          const day = parseInt(document.getElementById('slotDayInput').value, 10);
+          const cat = document.getElementById('slotCatInput').value;
+          const start = document.getElementById('slotStartInput').value;
+          const end = document.getElementById('slotEndInput').value;
+          const location = document.getElementById('slotLocationInput').value.trim();
+          const note = document.getElementById('slotNoteInput').value.trim();
+          if (!title || timeToMin(end) <= timeToMin(start)) {
+            showToast('請確認名稱與結束時間');
+            return;
+          }
+          state.slots.push({ id: 's_' + Date.now(), title, day, start, end, cat, layer, location, note });
+          document.getElementById('slotTitleInput').value = '';
+          saveState();
+          closeAddSlotModal();
+          renderTimetable();
+          renderDashboard();
+          showToast('已新增時段並同步更新圓餅圖');
+        });
+
+        document.getElementById('closeSlotDetailBtn').addEventListener('click', closeSlotDetailModal);
+        document.getElementById('saveSlotNoteBtn').addEventListener('click', () => {
+          const s = state.slots.find(x => x.id === currentDetailSlotId);
+          if (!s) return;
+          s.note = document.getElementById('detailSlotNoteInput').value.trim();
+          saveState();
+          closeSlotDetailModal();
+          renderTimetable();
+          showToast('已更新備註');
+        });
+        document.getElementById('deleteSlotBtn').addEventListener('click', () => {
+          state.slots = state.slots.filter(x => x.id !== currentDetailSlotId);
+          saveState();
+          closeSlotDetailModal();
+          renderTimetable();
+          renderDashboard();
+          showToast('已刪除該時段');
+        });
+
+        // Calendar actions
+        document.getElementById('calPrevBtn').addEventListener('click', () => {
+          calMonthDate.setMonth(calMonthDate.getMonth() - 1);
+          renderCalendar();
+        });
+        document.getElementById('calNextBtn').addEventListener('click', () => {
+          calMonthDate.setMonth(calMonthDate.getMonth() + 1);
+          renderCalendar();
+        });
+        document.getElementById('calAddForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = document.getElementById('calEventTitle').value.trim();
+          const type = document.getElementById('calEventType').value;
+          const note = document.getElementById('calEventNote').value.trim();
+          if (!title) return;
+          state.calendarEvents.push({ id: 'ce_' + Date.now(), date: calSelectedDateStr, title, type, note, done: false });
+          document.getElementById('calEventTitle').value = '';
+          document.getElementById('calEventNote').value = '';
+          saveState();
+          renderCalendar();
+          showToast('已新增月曆日程');
+        });
+
+        // Nutrition actions
+        document.getElementById('generateHealthMealBtn').addEventListener('click', generateHealthMeal);
+
+
+
+        // Budget & Ledger listeners
+        document.getElementById('weeklyBudgetInput').addEventListener('change', (e) => {
+          const v = parseInt(e.target.value, 10);
+          if (v >= 100) {
+            state.weeklyBudgetTotal = v;
+            saveState();
+            renderBudgetTab();
+            showToast(`已更新預算為 NT$ ${v.toLocaleString()}`);
+          }
+        });
+        document.getElementById('ledgerPrevMonthBtn').addEventListener('click', () => {
+          ledgerMonthDate.setMonth(ledgerMonthDate.getMonth() - 1);
+          renderBudgetTab();
+        });
+        document.getElementById('ledgerNextMonthBtn').addEventListener('click', () => {
+          ledgerMonthDate.setMonth(ledgerMonthDate.getMonth() + 1);
+          renderBudgetTab();
+        });
+        document.getElementById('ledgerAddForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const date = document.getElementById('ledgerDateInput').value;
+          const type = document.getElementById('ledgerTypeInput').value;
+          const category = document.getElementById('ledgerCatInput').value;
+          const amount = parseFloat(document.getElementById('ledgerAmountInput').value);
+          const note = document.getElementById('ledgerNoteInput').value.trim();
+          if (!date || !amount || amount <= 0) return;
+          if (!Array.isArray(state.ledgerEntries)) state.ledgerEntries = [];
+          state.ledgerEntries.push({ id: 'lg_' + Date.now(), date, type, category, amount, note });
+          document.getElementById('ledgerAmountInput').value = '';
+          document.getElementById('ledgerNoteInput').value = '';
+          saveState();
+          renderBudgetTab();
+          showToast('已記帳一筆');
+        });
+        document.getElementById('settleMonthBtn').addEventListener('click', () => {
+          const mKey = getMonthKey(ledgerMonthDate);
+          const monthEntries = (state.ledgerEntries || []).filter(x => (x.date || '').startsWith(mKey));
+          let inc = 0, exp = 0;
+          monthEntries.forEach(x => { if (x.type === 'income') inc += Number(x.amount) || 0; else exp += Number(x.amount) || 0; });
+          if (!state.settledMonths) state.settledMonths = {};
+          state.settledMonths[mKey] = { settledAt: fmtDateKey(new Date()), income: inc, expense: exp, net: inc - exp };
+          saveState();
+          renderBudgetTab();
+          showToast(`已完成 ${mKey} 月底結算！結餘 NT$ ${(inc - exp).toLocaleString()}`);
+        });
+
+
+        document.getElementById('postponeTempSlotBtn').addEventListener('click', () => {
+          if (currentDetailSlotId) postponeSlotToNextOpen(currentDetailSlotId);
+        });
+        document.getElementById('drawMicroTaskBtn').addEventListener('click', drawAndStartMicroTask);
+        document.getElementById('microPauseBtn').addEventListener('click', () => {
+          if (microRunning) {
+            microRunning = false;
+            clearInterval(microTimerId);
+          } else {
+            microRunning = true;
+            clearInterval(microTimerId);
+            microTimerId = setInterval(() => {
+              if (microSeconds > 0) { microSeconds -= 1; updateMicroTimerUI(); }
+              else { microRunning = false; clearInterval(microTimerId); playChime(); }
+            }, 1000);
+          }
+          updateMicroTimerUI();
+        });
+        document.getElementById('microDoneBtn').addEventListener('click', () => {
+          microRunning = false;
+          clearInterval(microTimerId);
+          document.getElementById('microTaskActiveBox').classList.add('hidden');
+          showToast('完成 15 分鐘微任務，太棒了！'); updateSealAppearance(); triggerSealCelebrate('15 分鐘微任務完成！✨');
+        });
+        document.getElementById('addMicroTaskForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const v = document.getElementById('newMicroTaskInput').value.trim();
+          if (!v) return;
+          if (!Array.isArray(state.microTasks)) state.microTasks = [];
+          state.microTasks.push(v);
+          document.getElementById('newMicroTaskInput').value = '';
+          saveState();
+          showToast('已加入微任務抽卡池');
+        });
+
+
+        document.getElementById('detailTempDoneInput').addEventListener('change', (e) => {
+          const sl = state.slots.find(x => x.id === currentDetailSlotId);
+          if (sl) {
+            sl.done = e.target.checked;
+            saveState();
+            renderTimetable();
+          }
+        });
+        document.getElementById('weeklyResetBtn').addEventListener('click', () => {
+          const before = state.slots.length;
+          state.slots = state.slots.filter(sl => !(sl.layer === 'temp' && sl.done));
+          const removed = before - state.slots.length;
+          const keptTemp = state.slots.filter(sl => sl.layer === 'temp').length;
+          saveState();
+          renderTimetable();
+          renderDashboard();
+          showToast(`已開啟新的一週！清空 ${removed} 項已完成暫存，保留 ${keptTemp} 項未完成暫存`);
+        });
+        document.getElementById('openBatchImportBtn').addEventListener('click', () => {
+          const m = document.getElementById('batchImportModal');
+          m.classList.remove('hidden');
+          m.classList.add('flex');
+        });
+        document.getElementById('closeBatchImportBtn').addEventListener('click', () => {
+          const m = document.getElementById('batchImportModal');
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+        });
+        document.getElementById('cancelBatchImportBtn').addEventListener('click', () => {
+          const m = document.getElementById('batchImportModal');
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+        });
+        document.getElementById('batchImportForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const raw = document.getElementById('batchImportTextarea').value.trim();
+          const dayMap = { '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '日': 0 };
+          let added = 0;
+          raw.split(/\r?\n/).forEach(line => {
+            const m = line.trim().match(/^(?:週|星期)([一二三四五六日])\s+(\d{1,2}:\d{2})\s*[-–~]\s*(\d{1,2}:\d{2})\s+(\S+)(?:\s+(.+))?$/);
+            if (m) {
+              const padT = t => t.length === 4 ? '0' + t : t;
+              state.slots.push({
+                id: 's_' + Date.now() + '_' + added,
+                title: m[4],
+                day: dayMap[m[1]],
+                start: padT(m[2]),
+                end: padT(m[3]),
+                cat: 'course',
+                layer: 'permanent',
+                location: m[5] ? m[5].trim() : '',
+                note: '批次匯入固定課程'
+              });
+              added++;
+            }
+          });
+          if (added > 0) {
+            saveState();
+            renderTimetable();
+            renderDashboard();
+            document.getElementById('batchImportTextarea').value = '';
+            const mod = document.getElementById('batchImportModal');
+            mod.classList.add('hidden');
+            mod.classList.remove('flex');
+            showToast(`成功批次匯入 ${added} 堂永久固定課程！`);
+          } else {
+            showToast('格式無法辨識，請參考範例格式：週一 10:00-12:00 教育心理學 紅樓A201');
+          }
+        });
+
+
+        // Minimalist White Seal AI Assistant interactions
+        document.getElementById('sealPokeBtn').addEventListener('click', () => {
+          const grp = document.getElementById('sealAnimGroup');
+          grp.classList.remove('seal-bounce');
+          void grp.offsetWidth;
+          grp.classList.add('seal-bounce');
+
+          if (state.lowBatteryMode) {
+            showSealBubble('切換陪睡模式，我們一起關機充電吧 🌙', false, 5000);
+            return;
+          }
+          const panel = document.getElementById('aiChatPanel');
+          panel.classList.toggle('hidden');
+          if (!panel.classList.contains('hidden')) {
+            renderDailyBriefingCard();
+            renderAiChat();
+          }
+        });
+        document.getElementById('closeAiPanelBtn').addEventListener('click', () => {
+          document.getElementById('aiChatPanel').classList.add('hidden');
+        });
+        document.getElementById('refreshBriefingBtn').addEventListener('click', () => {
+          renderDailyBriefingCard();
+          showToast('已更新今日簡報卡');
+        });
+        document.getElementById('testSedentaryBtn').addEventListener('click', triggerSedentaryWaterReminder);
+        document.getElementById('enableNotifBtn').addEventListener('click', requestTabletNotificationPermission);
+        document.getElementById('sealDrinkWaterBtn').addEventListener('click', () => {
+          state.waterCups = Math.min(8, (state.waterCups || 0) + 1);
+          lastStretchTs = Date.now();
+          document.getElementById('sealWaterBadge').classList.add('hidden');
+          document.getElementById('sealBubble').classList.add('hidden');
+          saveState();
+          renderNutrition();
+          renderDailyBriefingCard();
+          showToast(`太棒了！今日飲水 +1（目前 ${state.waterCups} / 8 杯）`);
+        });
+        document.getElementById('sealCollapseBtn').addEventListener('click', () => {
+          document.getElementById('sealContainer').classList.add('hidden');
+          document.getElementById('sealBubble').classList.add('hidden');
+          document.getElementById('aiChatPanel').classList.add('hidden');
+          document.getElementById('sealWakeBtn').classList.remove('hidden');
+        });
+        document.getElementById('sealWakeBtn').addEventListener('click', () => {
+          document.getElementById('sealWakeBtn').classList.add('hidden');
+          document.getElementById('sealContainer').classList.remove('hidden');
+          showSealBubble('小白海豹回來陪你囉！點我打開今日簡報', false, 3200);
+        });
+        document.getElementById('aiChatForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const input = document.getElementById('aiChatInput');
+          const val = input.value;
+          input.value = '';
+          handleAiPrompt(val);
+        });
+
+
+        // Cloud Sync & JSON Backup
+        document.getElementById('jsonBackupBtn').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `campusflow-backup-${fmtDateKey(new Date())}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('已下載 JSON 備份檔案');
+        });
+        document.getElementById('cloudSyncBtn').addEventListener('click', () => {
+          document.getElementById('cloudUrlInput').value = cloudConfig.url || '';
+          document.getElementById('cloudTokenInput').value = cloudConfig.token || '';
+          const m = document.getElementById('cloudSyncModal');
+          m.classList.remove('hidden');
+          m.classList.add('flex');
+        });
+        document.getElementById('closeCloudModalBtn').addEventListener('click', () => {
+          const m = document.getElementById('cloudSyncModal');
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+        });
+        document.getElementById('cloudSyncForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const url = document.getElementById('cloudUrlInput').value.trim();
+          const token = document.getElementById('cloudTokenInput').value.trim();
+          if (url && !url.startsWith('https://')) {
+            showToast('請輸入有效的 https:// Apps Script 網址');
+            return;
+          }
+          cloudConfig = { url, token };
+          saveCloudConfig();
+          const m = document.getElementById('cloudSyncModal');
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+          if (url) {
+            pullFromCloud(false);
+          } else {
+            setCloudStatus('unconfigured', '未設定');
+          }
+        });
+        document.getElementById('clearCloudConfigBtn').addEventListener('click', () => {
+          cloudConfig = { url: '', token: '' };
+          saveCloudConfig();
+          document.getElementById('cloudUrlInput').value = '';
+          document.getElementById('cloudTokenInput').value = '';
+          setCloudStatus('unconfigured', '未設定');
+          showToast('已清除雲端同步設定');
+        });
+        document.getElementById('forceUploadCloudBtn').addEventListener('click', () => {
+          const url = document.getElementById('cloudUrlInput').value.trim();
+          const token = document.getElementById('cloudTokenInput').value.trim();
+          if (!url || !url.startsWith('https://')) {
+            showToast('請先輸入有效的 https:// Apps Script 網址');
+            return;
+          }
+          cloudConfig = { url, token };
+          saveCloudConfig();
+          pushToCloud(true);
+        });
+        document.getElementById('forceDownloadCloudBtn').addEventListener('click', () => {
+          const url = document.getElementById('cloudUrlInput').value.trim();
+          const token = document.getElementById('cloudTokenInput').value.trim();
+          if (!url || !url.startsWith('https://')) {
+            showToast('請先輸入有效的 https:// Apps Script 網址');
+            return;
+          }
+          cloudConfig = { url, token };
+          saveCloudConfig();
+          pullFromCloud(true);
+        });
+
+
+        document.getElementById('saveSleepBtn').addEventListener('click', () => {
+          const bed = document.getElementById('sleepBedInput').value || '22:30';
+          const wake = document.getElementById('sleepWakeInput').value || '07:30';
+          const hrs = calcSleepHours(bed, wake);
+          state.sleepBed = bed;
+          state.sleepWake = wake;
+          state.todaySleepHours = hrs;
+          const idx = new Date().getDay() === 0 ? 6 : new Date().getDay() - 1;
+          if (!Array.isArray(state.weeklySleepData)) state.weeklySleepData = [7.5, 8.0, 6.8, 9.0, 7.5, 8.5, 8.0];
+          state.weeklySleepData[idx] = hrs;
+          saveState();
+          renderSleepModule();
+          renderDashboard();
+          showToast(`已打卡今日睡眠 ${hrs} 小時，並同步更新至圓餅圖！`);
+        });
+        document.getElementById('addCustomIngForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('customIngNameInput').value.trim();
+          const cat = document.getElementById('customIngCatSelect').value;
+          if (!name) return;
+          if (!Array.isArray(state.customIngredients)) state.customIngredients = [];
+          if (!state.customIngredients.some(x => x.name === name) && !ING_LIST.includes(name)) {
+            state.customIngredients.push({ name, cat });
+          }
+          if (!state.selectedIngs.includes(name)) state.selectedIngs.push(name);
+          document.getElementById('customIngNameInput').value = '';
+          saveState();
+          renderNutrition();
+          showToast(`已新增食材「${name}」並自動勾選`);
+        });
+
+        document.querySelectorAll('.ai-quick-btn').forEach(btn => {
+          btn.addEventListener('click', () => handleAiPrompt(btn.getAttribute('data-ai-cmd')));
+        });
+      }
+
+      loadState();
+      loadCloudConfig();
+      initListeners();
+      applyLowBatteryMode();
+      switchMainTab(state.activeTab || 'dashboard');
+      updatePomoUI();
+      renderAiChat();
+      if (window.lucide) window.lucide.createIcons();
+      setInterval(() => { updateSealAppearance(); checkReminderClock(); if (Date.now() - lastStretchTs >= 45 * 60000) triggerSedentaryWaterReminder(); }, 30000);
+    })();
+  </script>
+</body>
+</html>
+```
