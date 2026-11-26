@@ -836,23 +836,68 @@
     </div>
   </div>
 
-  <!-- Slot Detail Modal (Click to inspect & edit note or delete) -->
+  <!-- Slot Detail & Edit Modal (Click any timetable block to edit or delete) -->
   <div id="slotDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-[2px]">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 w-full max-w-md overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-start justify-between">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 w-full max-w-md overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex items-start justify-between shrink-0">
         <div>
           <div class="flex items-center gap-2 flex-wrap">
-            <h3 id="detailSlotTitle" class="text-base font-bold text-slate-900 dark:text-white"></h3>
+            <h3 id="detailSlotTitle" class="text-base font-bold text-slate-900 dark:text-white">✏️ 編輯時段</h3>
             <span id="detailSlotLayerBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold"></span>
           </div>
-          <p id="detailSlotMeta" class="text-xs text-slate-500 mt-1"></p>
+          <p id="detailSlotMeta" class="text-xs text-slate-500 mt-0.5"></p>
         </div>
         <button id="closeSlotDetailBtn" type="button" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
-      <div class="p-5 space-y-3">
+      <div class="p-5 space-y-3 overflow-y-auto soft-scroll">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">活動名稱</label>
+          <input id="detailSlotTitleInput" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8F9FA] dark:bg-slate-800 text-xs font-semibold" />
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">星期</label>
+            <select id="detailSlotDayInput" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8F9FA] dark:bg-slate-800 text-xs">
+              <option value="1">週一</option>
+              <option value="2">週二</option>
+              <option value="3">週三</option>
+              <option value="4">週四</option>
+              <option value="5">週五</option>
+              <option value="6">週六</option>
+              <option value="0">週日</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">開始時間</label>
+            <select id="detailSlotStartInput" class="w-full px-2 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8F9FA] dark:bg-slate-800 text-xs"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">結束時間</label>
+            <select id="detailSlotEndInput" class="w-full px-2 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8F9FA] dark:bg-slate-800 text-xs"></select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">類別</label>
+            <select id="detailSlotCatInput" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8F9FA] dark:bg-slate-800 text-xs">
+              <option value="course">課程</option>
+              <option value="study">讀書</option>
+              <option value="health">運動</option>
+              <option value="me">Me Time</option>
+              <option value="admin">行政庶務</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">時段屬性</label>
+            <select id="detailSlotLayerInput" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8F9FA] dark:bg-slate-800 text-xs">
+              <option value="fixed">永久課表</option>
+              <option value="temp">本週暫存</option>
+            </select>
+          </div>
+        </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">備註細節（需帶物品、報告章節進度）</label>
-          <textarea id="detailSlotNoteInput" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs"></textarea>
+          <textarea id="detailSlotNoteInput" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8F9FA] dark:bg-slate-800 text-xs"></textarea>
         </div>
         <div id="detailGearChecklistBox" class="hidden p-3 rounded-xl bg-[#F8F9FA] border border-slate-200/70 space-y-1.5">
           <div class="text-[11px] font-bold text-slate-700">防呆攜帶物品檢查</div>
@@ -866,8 +911,8 @@
           ⏭️ 今天沒空，自動順延到下一個空堂
         </button>
         <div class="flex items-center justify-between pt-2">
-          <button id="deleteSlotBtn" type="button" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-semibold">刪除此時段</button>
-          <button id="saveSlotNoteBtn" type="button" class="px-4 py-2 rounded-xl bg-[#6B8CAE] hover:bg-[#5A7B9D] text-white text-xs font-semibold">儲存筆記</button>
+          <button id="deleteSlotBtn" type="button" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-semibold">🗑️ 刪除此時段</button>
+          <button id="saveSlotNoteBtn" type="button" class="px-4 py-2 rounded-xl bg-[#6B8CAE] hover:bg-[#5A7B9D] text-white text-xs font-semibold">💾 儲存修改</button>
         </div>
       </div>
     </div>
@@ -1470,22 +1515,44 @@
             const meta = CAT_META[s.cat] || CAT_META.course;
             const isTemp = s.layer === 'temp';
 
-            const card = document.createElement('button');
-            card.type = 'button';
-            card.className = `pointer-events-auto absolute left-1 right-1 rounded-xl border ${meta.bg} ${meta.border} ${isTemp ? 'border-dashed border-2' : ''} px-2 py-1 text-left shadow-2xs hover:shadow-md transition-all overflow-hidden`;
+            const card = document.createElement('div');
+            card.setAttribute('role', 'button');
+            card.setAttribute('tabindex', '0');
+            card.className = `group/slot cursor-pointer pointer-events-auto absolute left-1 right-1 rounded-xl border ${meta.bg} ${meta.border} ${isTemp ? 'border-dashed border-2' : ''} px-2 py-1 text-left shadow-2xs hover:shadow-md transition-all overflow-hidden`;
             card.style.top = `${topPx}px`;
             card.style.height = `${heightPx}px`;
 
             card.innerHTML = `
               <div class="flex items-center justify-between gap-1">
-                <span class="text-[11px] font-bold ${meta.text} truncate">${escapeHtml(s.title)}</span>
-                ${isTemp ? '<span class="shrink-0 text-[9px] font-bold px-1 rounded bg-white/80 text-slate-600">暫存</span>' : ''}
+                <span class="text-[11px] font-bold ${meta.text} truncate ${s.done ? 'line-through opacity-60' : ''}">${escapeHtml(s.title)}</span>
+                <div class="flex items-center gap-0.5 shrink-0">
+                  ${isTemp ? '<span class="text-[9px] font-bold px-1 rounded bg-white/80 text-slate-600">暫存</span>' : ''}
+                  <button type="button" title="刪除此時段" class="slot-quick-del opacity-0 group-hover/slot:opacity-100 focus:opacity-100 w-4 h-4 rounded-full bg-white/80 hover:bg-rose-100 text-slate-400 hover:text-rose-600 text-[10px] flex items-center justify-center transition-opacity">✕</button>
+                </div>
               </div>
               <div class="text-[10px] ${meta.text} opacity-80 truncate">${s.start}–${s.end}${s.location ? ' ・ ' + escapeHtml(s.location) : ''}</div>
             `;
+            const delBtn = card.querySelector('.slot-quick-del');
+            if (delBtn) {
+              delBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                state.slots = state.slots.filter(x => x.id !== s.id);
+                saveState();
+                renderTimetable();
+                renderDashboard();
+                renderDailyBriefingCard();
+                showToast(`已刪除「${s.title}」`);
+              });
+            }
             card.addEventListener('click', (e) => {
               e.stopPropagation();
               openSlotDetailModal(s.id);
+            });
+            card.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openSlotDetailModal(s.id);
+              }
             });
             col.appendChild(card);
           });
@@ -1564,18 +1631,47 @@
         m.classList.remove('flex');
       }
 
+      function populateEditHalfHourSelects(selStartVal, selEndVal) {
+        const startSel = document.getElementById('detailSlotStartInput');
+        const endSel = document.getElementById('detailSlotEndInput');
+        if (!startSel || !endSel) return;
+        startSel.innerHTML = '';
+        endSel.innerHTML = '';
+        for (let m = 7 * 60; m <= 22 * 60 + 30; m += 30) {
+          const hh = String(Math.floor(m / 60)).padStart(2, '0');
+          const mm = String(m % 60).padStart(2, '0');
+          const val = `${hh}:${mm}`;
+          const opt1 = document.createElement('option');
+          opt1.value = val;
+          opt1.textContent = val;
+          if (val === selStartVal) opt1.selected = true;
+          startSel.appendChild(opt1);
+
+          const opt2 = document.createElement('option');
+          opt2.value = val;
+          opt2.textContent = val;
+          if (val === selEndVal) opt2.selected = true;
+          endSel.appendChild(opt2);
+        }
+      }
+
       function openSlotDetailModal(id) {
         const s = state.slots.find(x => x.id === id);
         if (!s) return;
         currentDetailSlotId = id;
         const meta = CAT_META[s.cat] || CAT_META.course;
-        document.getElementById('detailSlotTitle').textContent = s.title;
+        document.getElementById('detailSlotTitle').textContent = `✏️ 編輯時段`;
         const badge = document.getElementById('detailSlotLayerBadge');
         badge.textContent = s.layer === 'temp' ? '本週暫存時段' : '永久保存時段';
         badge.className = s.layer === 'temp'
           ? 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FBF3EB] text-[#9A6836]'
           : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EBF1F6] text-[#4A6B8C]';
         document.getElementById('detailSlotMeta').textContent = `${DAY_LABELS[s.day]} ${s.start}–${s.end} ・ ${meta.label}${s.location ? ' ・ ' + s.location : ''}`;
+        document.getElementById('detailSlotTitleInput').value = s.title || '';
+        document.getElementById('detailSlotDayInput').value = String(s.day);
+        populateEditHalfHourSelects(s.start, s.end);
+        document.getElementById('detailSlotCatInput').value = s.cat || 'course';
+        document.getElementById('detailSlotLayerInput').value = s.layer === 'temp' ? 'temp' : 'fixed';
         document.getElementById('detailSlotNoteInput').value = s.note || '';
         document.getElementById('postponeTempSlotBtn').classList.toggle('hidden', s.layer !== 'temp');
         document.getElementById('detailTempDoneWrap').classList.toggle('hidden', s.layer !== 'temp');
@@ -3553,11 +3649,38 @@
         document.getElementById('saveSlotNoteBtn').addEventListener('click', () => {
           const s = state.slots.find(x => x.id === currentDetailSlotId);
           if (!s) return;
-          s.note = document.getElementById('detailSlotNoteInput').value.trim();
+          const newTitle = document.getElementById('detailSlotTitleInput').value.trim();
+          const newDay = Number(document.getElementById('detailSlotDayInput').value);
+          const newStart = document.getElementById('detailSlotStartInput').value;
+          const newEnd = document.getElementById('detailSlotEndInput').value;
+          const newCat = document.getElementById('detailSlotCatInput').value;
+          const newLayer = document.getElementById('detailSlotLayerInput').value === 'temp' ? 'temp' : 'fixed';
+          const newNote = document.getElementById('detailSlotNoteInput').value.trim();
+
+          if (!newTitle) {
+            showToast('請輸入活動名稱！');
+            return;
+          }
+          if (timeToMin(newEnd) <= timeToMin(newStart)) {
+            showToast('結束時間必須晚於開始時間！');
+            return;
+          }
+
+          s.title = newTitle;
+          s.day = newDay;
+          s.start = newStart;
+          s.end = newEnd;
+          s.cat = newCat;
+          s.layer = newLayer;
+          s.note = newNote;
+          if (newLayer === 'fixed') s.done = false;
+
           saveState();
           closeSlotDetailModal();
           renderTimetable();
-          showToast('已更新備註');
+          renderDashboard();
+          renderDailyBriefingCard();
+          showToast('已儲存時段修改 💾');
         });
         document.getElementById('deleteSlotBtn').addEventListener('click', () => {
           state.slots = state.slots.filter(x => x.id !== currentDetailSlotId);
@@ -3565,6 +3688,7 @@
           closeSlotDetailModal();
           renderTimetable();
           renderDashboard();
+          renderDailyBriefingCard();
           showToast('已刪除該時段');
         });
 
