@@ -803,72 +803,63 @@
   <!-- MINIMALIST WHITE SEAL AI ASSISTANT (Bottom-Right) -->
   <div id="sealMascotWidget" class="fixed bottom-4 right-4 z-40 flex flex-col items-end select-none">
     <!-- Expandable AI Window -->
-    <div id="aiChatPanel" class="hidden mb-2.5 w-[345px] sm:w-[400px] max-h-[80vh] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/80 dark:border-slate-700 flex flex-col overflow-hidden">
+    <div id="aiChatPanel" class="hidden mb-2.5 w-[340px] sm:w-[390px] max-h-[74vh] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/80 dark:border-slate-700 flex flex-col overflow-hidden">
       <!-- Header -->
-      <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800 bg-[#F8F9FA] dark:bg-slate-800/80 flex items-center justify-between gap-2">
+      <div class="px-4 py-2.5 border-b border-slate-100 dark:border-slate-800 bg-[#F6F7F9] dark:bg-slate-800/80 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#7A9A8B]"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#5F8D7E]"></span>
           <div>
-            <div class="text-xs font-bold text-slate-900 dark:text-white">小白海豹 AI 助手</div>
-            <div class="text-[10px] text-slate-400">三時段動態簡報・喝水久坐提醒</div>
+            <div class="text-xs font-bold text-[#1E293B] dark:text-white">小白海豹生活簡報助手</div>
+            <div class="text-[10px] text-[#64748B]">每日簡報・週期總結・智慧建議</div>
           </div>
         </div>
-        <div class="flex items-center gap-1.5">
-          <button id="enableNotifBtn" type="button" class="px-2 py-1 rounded-lg bg-[#FBF3EB] hover:bg-[#f5e5d5] text-[#845526] text-[10px] font-semibold" title="開啟平板系統推播權限">
-            🔔 開啟推播
-          </button>
-          <button id="testSedentaryBtn" type="button" class="px-2 py-1 rounded-lg bg-[#EBF1F6] hover:bg-[#dce7f0] text-[#36516E] text-[10px] font-semibold" title="預覽久坐與喝水提醒">
-            💧 測試久坐/喝水
-          </button>
-          <button id="clearAiChatBtn" type="button" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-200 text-[10px] font-semibold" title="清空對話紀錄">
-            🧹 清空
-          </button>
-          <button id="closeAiPanelBtn" type="button" class="p-1 rounded-lg text-slate-400 hover:text-slate-600">
+        <div class="flex items-center gap-1">
+          <button id="enableNotifBtn" type="button" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-[#64748B] text-[10px] font-semibold" title="開啟平板系統推播權限">🔔</button>
+          <button id="testSedentaryBtn" type="button" class="px-2 py-1 rounded-lg bg-[#EDF2F6] text-[#4A7C9B] text-[10px] font-semibold" title="久坐喝水提醒">💧</button>
+          <button id="clearAiChatBtn" type="button" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-[#64748B] text-[10px] font-semibold" title="清空對話">🧹</button>
+          <button id="closeAiPanelBtn" type="button" class="p-1 rounded-lg text-[#64748B] hover:text-[#1E293B]" aria-label="收合">
             <i data-lucide="chevron-down" class="w-4 h-4"></i>
           </button>
         </div>
       </div>
 
-      <!-- Scrollable Body: Briefing Card + Chat Messages -->
-      <div id="aiScrollBody" class="flex-1 overflow-y-auto p-3.5 space-y-3 soft-scroll bg-[#F8F9FA]/50 dark:bg-slate-950/40">
+      <!-- Scrollable Body: Concise Briefing Card + Chat Messages -->
+      <div id="aiScrollBody" class="flex-1 overflow-y-auto p-3.5 space-y-3 soft-scroll bg-[#F6F7F9]/60 dark:bg-slate-950/40">
         <div id="aiPanelTimerBar" class="hidden space-y-1.5"></div>
-        <!-- Auto-Generated Daily Briefing Card -->
-        <div id="sealBriefingCard" class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-[#6B8CAE]/30 shadow-2xs space-y-2.5 text-xs">
+        <!-- Concise Auto-Generated Daily Briefing Card -->
+        <div id="sealBriefingCard" class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-[#4A7C9B]/20 shadow-2xs space-y-2 text-xs">
           <div class="flex items-center justify-between gap-2">
-            <span id="briefingPeriodBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EBF1F6] text-[#36516E]">早安開機簡報</span>
-            <button id="refreshBriefingBtn" type="button" class="text-[10px] font-semibold text-[#6B8CAE] hover:underline">🔄 重新整理</button>
+            <span id="briefingPeriodBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EDF2F6] text-[#4A7C9B]">☀️ 今日重點簡報</span>
+            <button id="refreshBriefingBtn" type="button" class="text-[10px] font-semibold text-[#4A7C9B] hover:underline">🔄 更新</button>
           </div>
-          <div id="briefingGreeting" class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm"></div>
-          <div class="px-2.5 py-1.5 rounded-xl bg-[#ECF3EF]/70 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] flex items-center justify-between gap-2">
+          <div id="briefingGreeting" class="font-bold text-[#1E293B] dark:text-white text-xs"></div>
+          <p id="briefingOneLineHighlight" class="text-[11px] text-[#4A7C9B] dark:text-sky-300 font-semibold leading-relaxed"></p>
+          <div class="px-2.5 py-1.5 rounded-xl bg-[#EDF3F1]/80 dark:bg-slate-800 text-[#2F5241] dark:text-slate-200 text-[11px] flex items-center justify-between gap-2">
             <span id="briefingWeather"></span>
-            <button id="briefingWeatherRefreshBtn" type="button" title="重抓臺南氣象" class="shrink-0 text-[#4F7060] hover:opacity-75"><i data-lucide="refresh-cw" class="w-3 h-3"></i></button>
+            <button id="briefingWeatherRefreshBtn" type="button" title="重抓臺南氣象" class="shrink-0 text-[#5F8D7E] hover:opacity-75"><i data-lucide="refresh-cw" class="w-3 h-3"></i></button>
           </div>
-          <div id="briefingScheduleInfo" class="space-y-1 text-[11px] text-slate-600 dark:text-slate-300"></div>
+          <div id="briefingScheduleInfo" class="space-y-1 text-[11px] text-[#64748B] dark:text-slate-300"></div>
           <div id="briefingIncompleteBox" class="space-y-1"></div>
-          <div id="briefingDeadlineBox" class="px-2.5 py-1.5 rounded-xl bg-[#FBF3EB]/80 dark:bg-slate-800 text-[#845526] dark:text-amber-300 text-[11px] font-medium"></div>
-          <div id="briefingHealthBox" class="flex items-center justify-between gap-2 pt-1 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400"></div>
+          <div id="briefingDeadlineBox" class="px-2.5 py-1.5 rounded-xl bg-[#F6F7F9] dark:bg-slate-800 text-[#64748B] dark:text-slate-300 text-[11px] font-medium"></div>
+          <div id="briefingHealthBox" class="flex items-center justify-between gap-2 pt-1 border-t border-slate-100 dark:border-slate-800 text-[11px] text-[#64748B] dark:text-slate-400"></div>
         </div>
 
         <!-- Chat History -->
         <div id="aiChatMessages" class="space-y-2.5"></div>
       </div>
 
-      <!-- Collapsible Quick Command Menu (Hidden by Default) -->
-      <div id="aiQuickMenuDrawer" class="hidden px-3 py-2 border-t border-slate-100 dark:border-slate-800 bg-[#F8F9FA] dark:bg-slate-800/90 flex flex-wrap gap-1.5">
-        <button type="button" data-ai-cmd="🔍 分析今日行程" class="ai-quick-btn px-2.5 py-1 rounded-full bg-[#ECF3EF] text-[#3B594B] text-[11px] font-semibold">🔍 分析今日行程</button>
-        <button type="button" data-ai-cmd="✨ 尋找黃金空堂" class="ai-quick-btn px-2.5 py-1 rounded-full bg-[#FBF3EB] text-[#845526] text-[11px] font-semibold">✨ 尋找黃金空堂</button>
-        <button type="button" data-ai-cmd="📊 本週負載" class="ai-quick-btn px-2.5 py-1 rounded-full bg-[#EBF1F6] text-[#36516E] text-[11px] font-semibold">📊 本週負載</button>
-        <button type="button" data-ai-cmd="💰 預算速報" class="ai-quick-btn px-2.5 py-1 rounded-full bg-[#FBF3EB] text-[#845526] text-[11px] font-semibold">💰 預算速報</button>
-        <button type="button" data-ai-cmd="🩺 突發不適調養" class="ai-quick-btn px-2.5 py-1 rounded-full bg-[#FCE7F3] text-[#9D174D] text-[11px] font-semibold">🩺 突發不適調養</button>
-        <button type="button" data-ai-cmd="🎯 死線衝刺診斷" class="ai-quick-btn px-2.5 py-1 rounded-full bg-[#EEF2FF] text-[#3730A3] text-[11px] font-semibold">🎯 死線衝刺診斷</button>
-        <button type="button" data-ai-cmd="🌙 睡眠與精力檢視" class="ai-quick-btn px-2.5 py-1 rounded-full bg-[#F3EFF8] text-[#5A4875] text-[11px] font-semibold">🌙 睡眠與精力檢視</button>
+      <!-- 4 Unified Core Quick Pills -->
+      <div id="aiCoreQuickPills" class="px-3 py-2 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 grid grid-cols-2 gap-1.5">
+        <button type="button" data-ai-cmd="☀️ 今日簡報" class="ai-quick-btn px-2.5 py-1.5 rounded-xl bg-[#EDF2F6] hover:bg-[#dfe8f0] text-[#1E293B] text-[11px] font-bold transition-colors">☀️ 今日簡報</button>
+        <button type="button" data-ai-cmd="📊 本週總結" class="ai-quick-btn px-2.5 py-1.5 rounded-xl bg-[#EDF3F1] hover:bg-[#dce9e2] text-[#1E293B] text-[11px] font-bold transition-colors">📊 本週總結</button>
+        <button type="button" data-ai-cmd="🗓️ 智慧排程建議" class="ai-quick-btn px-2.5 py-1.5 rounded-xl bg-[#F6F7F9] hover:bg-slate-200 text-[#4A7C9B] text-[11px] font-bold transition-colors">🗓️ 智慧排程建議</button>
+        <button type="button" data-ai-cmd="🌿 飲食避雷評估" class="ai-quick-btn px-2.5 py-1.5 rounded-xl bg-[#F6F7F9] hover:bg-slate-200 text-[#5F8D7E] text-[11px] font-bold transition-colors">🌿 飲食避雷評估</button>
       </div>
 
       <!-- Input -->
       <form id="aiChatForm" class="p-2.5 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-1.5">
-        <button id="aiQuickMenuToggleBtn" type="button" title="展開或收合快捷指令" aria-expanded="false" class="px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8F9FA] dark:bg-slate-800 hover:bg-[#EBF1F6] text-slate-600 dark:text-slate-300 text-xs font-semibold shrink-0 transition-colors">✨</button>
-        <input id="aiChatInput" type="text" required placeholder="問我任何事（如：有點頭痛、電腦沒聲音、什麼是認知負荷）" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8F9FA] dark:bg-slate-800 text-xs focus:outline-none" />
-        <button type="submit" class="p-2 rounded-xl bg-[#6B8CAE] text-white hover:bg-[#5A7B9D] shrink-0" aria-label="送出">
+        <input id="aiChatInput" type="text" required placeholder="輸入指令（如：一三五晚上7點 運動、今日簡報）" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6F7F9] dark:bg-slate-800 text-xs focus:outline-none" />
+        <button type="submit" class="p-2 rounded-xl bg-[#4A7C9B] text-white hover:bg-[#3B6682] shrink-0" aria-label="送出">
           <i data-lucide="send" class="w-4 h-4"></i>
         </button>
       </form>
@@ -1215,6 +1206,62 @@
             </div>
           </div>
 
+          <!-- Open Food Facts Real Nutrition Database Search & Verified Local Cache -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/70 dark:border-slate-800 shadow-xs p-5 space-y-3.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div>
+                <h2 class="text-sm font-bold text-[#1E293B] dark:text-white">🔍 查詢公開營養資料庫（Open Food Facts）</h2>
+                <p class="text-[11px] text-[#64748B]">即時連線查詢真實食品每 100g 蛋白質與熱量，免人工猜測</p>
+              </div>
+              <a href="https://consumer.fda.gov.tw/Food/TFND.aspx?nodeID=178" target="_blank" rel="noopener noreferrer" class="min-h-[36px] inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-[#EDF2F6] hover:bg-[#dfe8f0] text-[#4A7C9B] text-[11px] font-bold transition-colors">
+                🔗 衛福部食藥署食品營養資料庫
+              </a>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="offSearchInput" type="text" placeholder="輸入食材查詢（如：藍莓、無糖豆漿、雞胸肉、希臘優格）" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6F7F9] dark:bg-slate-800 text-xs focus:outline-none" />
+              <button id="offSearchBtn" type="button" class="px-4 py-2 rounded-xl bg-[#4A7C9B] hover:bg-[#3B6682] text-white text-xs font-bold shrink-0 transition-colors">🔍 搜尋</button>
+            </div>
+            <div id="offSearchStatus" class="hidden text-xs text-[#64748B]"></div>
+            <div id="offResultsList" class="space-y-2 max-h-56 overflow-y-auto soft-scroll"></div>
+
+            <!-- Selected Food Gram Converter -->
+            <div id="offSelectedFoodBox" class="hidden p-3.5 rounded-xl bg-[#EDF3F1]/75 dark:bg-slate-800 border border-[#5F8D7E]/40 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span id="offSelectedName" class="text-xs font-bold text-[#1E293B] dark:text-white truncate"></span>
+                <span id="offSelectedBase" class="text-[11px] text-[#5F8D7E] font-semibold shrink-0"></span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs text-[#64748B] shrink-0">實際份量</span>
+                  <input id="offGramsInput" type="number" min="1" max="2000" step="5" value="100" class="w-20 px-2 py-1.5 rounded-lg border border-slate-200 bg-white dark:bg-slate-900 text-xs font-bold text-right" />
+                  <span class="text-xs text-[#64748B]">g</span>
+                </div>
+                <select id="offMealTargetSelect" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white dark:bg-slate-900 text-xs font-semibold">
+                  <option value="breakfast">加入：🌅 早餐</option>
+                  <option value="lunch">加入：☀️ 午餐</option>
+                  <option value="dinner">加入：🌙 晚餐</option>
+                  <option value="snack">加入：🍎 點心</option>
+                </select>
+                <div id="offScaledPreview" class="text-xs font-bold text-[#4A7C9B] text-right">蛋白質 0g</div>
+              </div>
+              <button id="offAddFoodBtn" type="button" class="w-full min-h-[44px] rounded-xl bg-[#5F8D7E] hover:bg-[#4e7769] text-white text-xs font-bold transition-colors">
+                ➕ 換算加入今日攝取並快取至本地資料庫
+              </button>
+            </div>
+
+            <!-- Local Verified Cache -->
+            <div class="space-y-1.5 pt-1 border-t border-slate-100 dark:border-slate-800">
+              <div class="text-[11px] font-bold text-[#64748B]">📦 本地已驗證食材庫（免聯網秒選）</div>
+              <div id="verifiedFoodsCacheList" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <!-- Today's Logged Verified Foods -->
+            <div id="todayLoggedFoodsWrap" class="hidden space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div class="text-[11px] font-bold text-[#1E293B] dark:text-slate-200">📋 今日實測食材累計明細</div>
+              <div id="todayLoggedFoodsList" class="space-y-1.5"></div>
+            </div>
+          </div>
+
           <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/70 dark:border-slate-800 shadow-xs p-5 space-y-4">
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <div>
@@ -1403,6 +1450,19 @@
           </div>
         </div>
 
+        <!-- Sub-item 4: Auto-Snapshots Time Machine -->
+        <div class="settings-acc-item rounded-2xl border border-slate-200/80 dark:border-slate-700 overflow-hidden">
+          <button type="button" id="openSnapshotsAccBtn" class="settings-acc-header w-full min-h-[52px] px-4 py-2.5 bg-[#F6F7F9] dark:bg-slate-800 flex items-center justify-between gap-2 text-left">
+            <span class="text-xs font-bold text-[#1E293B] dark:text-white">⏳ 誤刪救回（自動歷史快照）</span>
+            <span id="snapshotsCountBadge" class="text-xs text-[#64748B] flex-1 text-right">0 筆</span>
+            <span class="settings-acc-arrow text-[#64748B] text-sm transition-transform">▾</span>
+          </button>
+          <div class="settings-acc-body hidden p-3.5 bg-white dark:bg-slate-900 space-y-2.5">
+            <div id="autoSnapshotsList" class="space-y-2 max-h-56 overflow-y-auto pr-1 soft-scroll"></div>
+            <button type="button" class="settings-done-collapse w-full min-h-[44px] rounded-xl bg-[#F6F7F9] text-[#64748B] text-xs font-semibold">完成並收起 ▴</button>
+          </div>
+        </div>
+
         <!-- Sub-item 3: Low Battery Mode -->
         <div class="settings-acc-item rounded-2xl border border-slate-200/80 dark:border-slate-700 overflow-hidden">
           <button type="button" class="settings-acc-header w-full min-h-[52px] px-4 py-2.5 bg-[#F6F7F9] dark:bg-slate-800 flex items-center justify-between gap-2 text-left">
@@ -1523,30 +1583,24 @@
   <!-- Toast -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-lg"></div>
 
+  <!-- 6-Second Bottom Floating Undo Bar (Tier 1 Protection) -->
+  <div id="undoToastBar" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] max-w-[92vw] px-4 py-2.5 rounded-2xl bg-[#1E293B] text-white shadow-2xl border border-slate-700 flex items-center gap-3 text-xs">
+    <span id="undoToastText" class="truncate">🗑️ 已刪除項目</span>
+    <button id="undoToastRestoreBtn" type="button" class="min-h-[36px] px-3 py-1 rounded-xl bg-[#5F8D7E] hover:bg-[#4e7769] text-white font-bold shrink-0 transition-colors">
+      ↩️ 立即復原
+    </button>
+  </div>
+
   <script>
     (function () {
       const STORAGE_KEY = 'campusflow_v2_state';
       const DAILY_NUTRITION_KEY = 'campusflow_daily_nutrition_v1';
+      const SNAPSHOTS_KEY = 'uniflow_auto_snapshots';
       const MEAL_QUICK_TAGS = ['燕麥／洋車前子殼', '水煮蛋', '雞胸肉', '毛豆', '無糖優格', '益生菌', '無糖豆漿', '豆腐', '地瓜', '燙青菜／葉菜', '外食便當／清湯'];
-      const PROTEIN_TABLE = [
-        { key: '雞胸肉', g: 22 },
-        { key: '水煮蛋', g: 7 },
-        { key: '茶葉蛋', g: 7 },
-        { key: '茶碗蒸', g: 7 },
-        { key: '蒸蛋', g: 7 },
-        { key: '毛豆', g: 11 },
-        { key: '無糖豆漿', g: 10 },
-        { key: '豆漿', g: 10 },
-        { key: '無糖優格', g: 8 },
-        { key: '優格', g: 8 },
-        { key: '嫩豆腐', g: 8 },
-        { key: '豆腐', g: 8 },
-        { key: '魚肉', g: 18 },
-        { key: '魚湯', g: 18 },
-        { key: '鮮奶', g: 8 },
-        { key: '牛奶', g: 8 },
-        { key: '外食便當', g: 18 }
-      ];
+      const VERIFIED_FOODS_KEY = 'campusflow_verified_foods_v1';
+      let verifiedFoodsCache = [];
+      let offSearchResults = [];
+      let selectedOffFood = null;
       let dailyNutritionState = { waterGoalMl: 2000, proteinGoalG: 75, days: {} };
       let activeMealDateKey = '';
       let manualScheduleContext = null; // null = auto-detect; 'exam' | 'home' | 'normal'
@@ -1666,7 +1720,22 @@
       let cloudConfig = { url: '', token: '' };
       let cloudSyncTimer = null;
 
+      function loadVerifiedFoods() {
+        try {
+          const raw = localStorage.getItem(VERIFIED_FOODS_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          verifiedFoodsCache = Array.isArray(arr) ? arr : [];
+        } catch (e) { verifiedFoodsCache = []; }
+      }
+
+      function saveVerifiedFoods() {
+        try {
+          localStorage.setItem(VERIFIED_FOODS_KEY, JSON.stringify(verifiedFoodsCache.slice(0, 40)));
+        } catch (e) {}
+      }
+
       function loadDailyNutrition() {
+        loadVerifiedFoods();
         try {
           const raw = localStorage.getItem(DAILY_NUTRITION_KEY);
           if (raw) {
@@ -1723,22 +1792,152 @@
         if (typeof d.gutStatus !== 'string') d.gutStatus = '';
         if (typeof d.probioticDone !== 'boolean') d.probioticDone = false;
         if (typeof d.bodyStatus !== 'string') d.bodyStatus = '';
+        if (!Array.isArray(d.loggedFoods)) d.loggedFoods = [];
         return d;
       }
 
-      function estimateProteinGrams(combinedText) {
-        let total = 0;
-        let working = String(combinedText || '');
-        PROTEIN_TABLE.forEach(item => {
-          const escaped = item.key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-          const re = new RegExp(escaped + '(?:\\s*[*x×X]\\s*(\\d+))?', 'g');
-          working = working.replace(re, (_, mult) => {
-            const count = mult ? Math.max(1, parseInt(mult, 10)) : 1;
-            total += item.g * count;
-            return ' ';
+      function estimateProteinGrams(combinedText, dateKey) {
+        const d = getNutritionDay(dateKey || activeMealDateKey || fmtDateKey(new Date()));
+        const loggedSum = (d.loggedFoods || []).reduce((acc, f) => acc + (Number(f.proteinG) || 0), 0);
+        return Math.round(loggedSum * 10) / 10;
+      }
+
+      function renderVerifiedFoodsCacheAndLogged() {
+        const cacheBox = document.getElementById('verifiedFoodsCacheList');
+        if (cacheBox) {
+          cacheBox.innerHTML = '';
+          if (verifiedFoodsCache.length === 0) {
+            cacheBox.innerHTML = '<span class="text-[11px] text-[#64748B]">尚未快取食材，請先於上方搜尋 Open Food Facts</span>';
+          } else {
+            verifiedFoodsCache.forEach(food => {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'px-2.5 py-1 rounded-full bg-[#F6F7F9] hover:bg-[#EDF2F6] border border-slate-200 text-[11px] font-semibold text-[#1E293B] transition-colors';
+              btn.textContent = `${food.name} (${food.protein100g}g/100g)`;
+              btn.addEventListener('click', () => selectOffFoodForGrams(food));
+              cacheBox.appendChild(btn);
+            });
+          }
+        }
+
+        const d = getNutritionDay(activeMealDateKey);
+        const loggedWrap = document.getElementById('todayLoggedFoodsWrap');
+        const loggedList = document.getElementById('todayLoggedFoodsList');
+        if (loggedWrap && loggedList) {
+          const items = d.loggedFoods || [];
+          loggedWrap.classList.toggle('hidden', items.length === 0);
+          loggedList.innerHTML = '';
+          items.forEach(item => {
+            const row = document.createElement('div');
+            row.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#F6F7F9] dark:bg-slate-800 text-xs';
+            row.innerHTML = `
+              <div class="min-w-0 flex-1">
+                <span class="font-bold text-[#1E293B] dark:text-white truncate">${escapeHtml(item.name)}</span>
+                <span class="text-[#64748B] ml-1.5">${item.grams}g → <strong class="text-[#4A7C9B]">蛋白質 ${item.proteinG}g</strong>・${item.kcal} kcal</span>
+              </div>
+            `;
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.className = 'px-2 py-1 text-slate-400 hover:text-rose-600 text-xs font-bold shrink-0';
+            del.textContent = '✕';
+            del.addEventListener('click', () => {
+              d.loggedFoods = d.loggedFoods.filter(x => x.id !== item.id);
+              saveDailyNutrition();
+              renderDailyHydrationAndMeals();
+            });
+            row.appendChild(del);
+            loggedList.appendChild(row);
           });
-        });
-        return Math.round(total);
+        }
+      }
+
+      function updateOffScaledPreview() {
+        const preview = document.getElementById('offScaledPreview');
+        const gramsInp = document.getElementById('offGramsInput');
+        if (!preview || !gramsInp || !selectedOffFood) return;
+        const g = Math.max(1, Number(gramsInp.value) || 100);
+        const p = +((selectedOffFood.protein100g * g) / 100).toFixed(1);
+        const k = Math.round((selectedOffFood.kcal100g * g) / 100);
+        preview.textContent = `蛋白質 ${p}g・${k} kcal`;
+      }
+
+      function selectOffFoodForGrams(food) {
+        selectedOffFood = food;
+        const box = document.getElementById('offSelectedFoodBox');
+        const nameEl = document.getElementById('offSelectedName');
+        const baseEl = document.getElementById('offSelectedBase');
+        const gramsInp = document.getElementById('offGramsInput');
+        if (!box || !nameEl || !baseEl || !gramsInp) return;
+        nameEl.textContent = food.name;
+        baseEl.textContent = `每 100g：蛋白質 ${food.protein100g}g / ${food.kcal100g} kcal`;
+        gramsInp.value = 100;
+        box.classList.remove('hidden');
+        updateOffScaledPreview();
+      }
+
+      async function searchOpenFoodFacts(query) {
+        const kw = String(query || '').trim();
+        if (!kw) return;
+        const statusEl = document.getElementById('offSearchStatus');
+        const listEl = document.getElementById('offResultsList');
+        if (!statusEl || !listEl) return;
+        statusEl.classList.remove('hidden');
+        statusEl.textContent = `🔍 正在連線 Open Food Facts 查詢「${kw}」...`;
+        listEl.innerHTML = '';
+
+        const parseProducts = (data) => {
+          const prods = Array.isArray(data && data.products) ? data.products : [];
+          return prods
+            .filter(p => (p.product_name || p.product_name_zh || p.generic_name) && p.nutriments && p.nutriments['proteins_100g'] !== undefined)
+            .slice(0, 5)
+            .map((p, idx) => ({
+              id: 'off_' + (p.code || Date.now() + '_' + idx),
+              name: String(p.product_name_zh || p.product_name || p.generic_name).trim(),
+              protein100g: +(Number(p.nutriments['proteins_100g']) || 0).toFixed(1),
+              kcal100g: Math.round(Number(p.nutriments['energy-kcal_100g']) || 0),
+              fiber100g: +(Number(p.nutriments['fiber_100g']) || 0).toFixed(1),
+              source: 'Open Food Facts 資料庫'
+            }));
+        };
+
+        try {
+          let results = [];
+          try {
+            const twUrl = `https://tw.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(kw)}&search_simple=1&action=process&json=1&page_size=6`;
+            const resTw = await fetch(twUrl);
+            if (resTw.ok) results = parseProducts(await resTw.json());
+          } catch (e) {}
+
+          if (results.length === 0) {
+            const worldUrl = `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(kw)}&search_simple=1&action=process&json=1&page_size=6`;
+            const resW = await fetch(worldUrl);
+            if (resW.ok) results = parseProducts(await resW.json());
+          }
+
+          offSearchResults = results;
+          if (results.length === 0) {
+            statusEl.textContent = `在 Open Food Facts 找不到「${kw}」的完整蛋白質數據，建議換個關鍵字或點擊上方食藥署資料庫核對。`;
+            return;
+          }
+
+          statusEl.textContent = `找到 ${results.length} 筆真實資料庫紀錄（點擊任一筆進行克數換算）：`;
+          results.forEach(item => {
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = 'w-full text-left p-3 rounded-xl bg-[#F6F7F9] hover:bg-[#EDF2F6] border border-slate-200/80 flex items-center justify-between gap-2 transition-colors';
+            card.innerHTML = `
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-bold text-[#1E293B] truncate">${escapeHtml(item.name)}</div>
+                <div class="text-[11px] text-[#64748B] mt-0.5">每 100g：蛋白質 <strong class="text-[#4A7C9B]">${item.protein100g}g</strong> ／ 熱量 ${item.kcal100g} kcal${item.fiber100g > 0 ? ` ／ 纖維 ${item.fiber100g}g` : ''}</div>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[10px] font-semibold text-[#5F8D7E] shrink-0">${item.source}</span>
+            `;
+            card.addEventListener('click', () => selectOffFoodForGrams(item));
+            listEl.appendChild(card);
+          });
+        } catch (err) {
+          statusEl.textContent = '目前無法連線至 Open Food Facts 資料庫（請確認網路狀態，或直接從下方本地已驗證食材庫挑選）。';
+        }
       }
 
       function getWeeklyExerciseStats() {
@@ -1843,7 +2042,7 @@
         const combined = `${m.breakfast || ''} ${m.lunch || ''} ${m.dinner || ''} ${m.snack || ''}`;
         const hasAnyMeal = combined.trim().length > 0;
 
-        const proteinG = estimateProteinGrams(combined);
+        const proteinG = estimateProteinGrams(combined, dateKey);
         const proteinGap = Math.max(0, proteinGoal - proteinG);
         const proteinPct = Math.round((proteinG / proteinGoal) * 100);
 
@@ -2073,6 +2272,7 @@
           const mkBadge = (ok, label) => `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${ok ? 'bg-[#ECF3EF] text-[#2F5241]' : 'bg-slate-100 text-slate-400'}">${ok ? '✓' : '○'} ${label}</span>`;
           badges.innerHTML = mkBadge(ev.hasProtein, `蛋白質 ${ev.proteinG}g`) + mkBadge(ev.hasFiber, '膳食纖維/蔬菜') + mkBadge(ev.hasCarb, '複合澱粉');
         }
+        renderVerifiedFoodsCacheAndLogged();
         const evalTxt = document.getElementById('mealWaterEvalText');
         if (evalTxt) evalTxt.textContent = ev.summary;
 
@@ -2153,6 +2353,125 @@
             });
             wrap.appendChild(btn);
           });
+        });
+      }
+
+      let pendingUndoRestoreFn = null;
+      let undoToastTimer = null;
+
+      function loadAutoSnapshots() {
+        try {
+          const raw = localStorage.getItem(SNAPSHOTS_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveAutoSnapshot(reason = '自動備份') {
+        try {
+          const now = new Date();
+          const pad = n => String(n).padStart(2, '0');
+          const timeLabel = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+          const snaps = loadAutoSnapshots();
+          snaps.unshift({
+            id: 'snap_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            ts: now.getTime(),
+            dateKey: fmtDateKey(now),
+            timeLabel,
+            reason,
+            slotCount: Array.isArray(state.slots) ? state.slots.length : 0,
+            payload: {
+              state: JSON.parse(JSON.stringify(state)),
+              dailyNutrition: JSON.parse(JSON.stringify(dailyNutritionState))
+            }
+          });
+          localStorage.setItem(SNAPSHOTS_KEY, JSON.stringify(snaps.slice(0, 10)));
+          renderAutoSnapshotsList();
+        } catch (e) {}
+      }
+
+      function ensureDailyInitialSnapshot() {
+        const todayKey = fmtDateKey(new Date());
+        const snaps = loadAutoSnapshots();
+        const hasToday = snaps.some(s => s.dateKey === todayKey && s.reason === '每日自動備份');
+        if (!hasToday) {
+          saveAutoSnapshot('每日自動備份');
+        }
+      }
+
+      function triggerUndoableDelete(itemName, restoreFn) {
+        pendingUndoRestoreFn = restoreFn;
+        const bar = document.getElementById('undoToastBar');
+        const txt = document.getElementById('undoToastText');
+        if (!bar || !txt) return;
+        txt.textContent = `🗑️ 已刪除「${itemName}」 ｜`;
+        bar.classList.remove('hidden');
+        clearTimeout(undoToastTimer);
+        undoToastTimer = setTimeout(() => {
+          bar.classList.add('hidden');
+          pendingUndoRestoreFn = null;
+        }, 6000);
+      }
+
+      function renderAutoSnapshotsList() {
+        const list = document.getElementById('autoSnapshotsList');
+        const badge = document.getElementById('snapshotsCountBadge');
+        const snaps = loadAutoSnapshots();
+        if (badge) badge.textContent = `${snaps.length} 筆`;
+        if (!list) return;
+        list.innerHTML = '';
+        if (snaps.length === 0) {
+          list.innerHTML = '<div class="text-xs text-[#64748B] text-center py-4 bg-[#F6F7F9] rounded-xl">目前尚無歷史快照紀錄</div>';
+          return;
+        }
+        snaps.forEach(snap => {
+          const row = document.createElement('div');
+          row.className = 'p-2.5 rounded-xl bg-[#F6F7F9] dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-between gap-2';
+          const isDelSnap = snap.reason === '刪除前自動備份';
+          row.innerHTML = `
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${isDelSnap ? 'bg-amber-50 text-amber-800' : 'bg-[#EDF3F1] text-[#2F5241]'}">${escapeHtml(snap.reason)}</span>
+                <span class="text-[11px] font-bold text-[#1E293B] dark:text-white">課表 ${snap.slotCount || 0} 堂</span>
+              </div>
+              <div class="text-[10px] text-[#64748B] mt-0.5 tabular-nums">${escapeHtml(snap.timeLabel)}</div>
+            </div>
+          `;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'min-h-[36px] px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-[#4A7C9B]/40 text-[#4A7C9B] hover:bg-[#EDF2F6] text-[11px] font-bold shrink-0 transition-colors';
+          btn.textContent = '🔄 還原至此版本';
+          let armed = false;
+          btn.addEventListener('click', () => {
+            if (!armed) {
+              armed = true;
+              btn.textContent = '⚠️ 確定覆蓋還原？';
+              btn.className = 'min-h-[36px] px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold shrink-0 transition-colors';
+              setTimeout(() => {
+                if (armed) {
+                  armed = false;
+                  btn.textContent = '🔄 還原至此版本';
+                  btn.className = 'min-h-[36px] px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-[#4A7C9B]/40 text-[#4A7C9B] hover:bg-[#EDF2F6] text-[11px] font-bold shrink-0 transition-colors';
+                }
+              }, 4000);
+              return;
+            }
+            if (snap.payload && snap.payload.state) {
+              state = Object.assign({}, state, snap.payload.state);
+              saveState();
+            }
+            if (snap.payload && snap.payload.dailyNutrition) {
+              dailyNutritionState = Object.assign({}, dailyNutritionState, snap.payload.dailyNutrition);
+              saveDailyNutrition();
+            }
+            renderAllActiveViews();
+            if (state.activeTab === 'nutrition') renderNutrition();
+            showToast(`已成功還原至 ${snap.timeLabel} 的歷史快照！`);
+          });
+          row.appendChild(btn);
+          list.appendChild(row);
         });
       }
 
@@ -2493,9 +2812,19 @@
           del.className = 'p-1 text-slate-300 hover:text-rose-500';
           del.innerHTML = '<i data-lucide="x" class="w-3.5 h-3.5"></i>';
           del.addEventListener('click', () => {
+            saveAutoSnapshot('刪除前自動備份');
+            const backupItem = JSON.parse(JSON.stringify(t));
+            const idx = state.top3Tasks.findIndex(x => x.id === t.id);
             state.top3Tasks = state.top3Tasks.filter(x => x.id !== t.id);
             saveState();
             renderTop3Tasks();
+            renderTimetableRightSidebar();
+            triggerUndoableDelete(t.title, () => {
+              state.top3Tasks.splice(Math.max(0, idx), 0, backupItem);
+              saveState();
+              renderTop3Tasks();
+              renderTimetableRightSidebar();
+            });
           });
 
           row.appendChild(label);
@@ -2998,10 +3327,19 @@
           del.className = 'text-[10px] text-slate-400 hover:text-rose-500 px-1 shrink-0';
           del.textContent = '✕';
           del.addEventListener('click', () => {
+            saveAutoSnapshot('刪除前自動備份');
+            const backupSub = JSON.parse(JSON.stringify(t));
+            const idx = slot.tasks.findIndex(x => x.id === t.id);
             slot.tasks = slot.tasks.filter(x => x.id !== t.id);
             saveState();
             renderSlotTasksList(slot);
             renderTimetable();
+            triggerUndoableDelete(t.text, () => {
+              slot.tasks.splice(Math.max(0, idx), 0, backupSub);
+              saveState();
+              renderSlotTasksList(slot);
+              renderTimetable();
+            });
           });
 
           row.appendChild(lbl);
@@ -3192,9 +3530,19 @@
           del.className = 'p-1 text-slate-300 hover:text-rose-500';
           del.innerHTML = '<i data-lucide="trash-2" class="w-3.5 h-3.5"></i>';
           del.addEventListener('click', () => {
+            saveAutoSnapshot('刪除前自動備份');
+            const backupEv = JSON.parse(JSON.stringify(ev));
+            const idx = state.calendarEvents.findIndex(x => x.id === ev.id);
             state.calendarEvents = state.calendarEvents.filter(x => x.id !== ev.id);
             saveState();
             renderCalendar();
+            renderTodayTimelineCard();
+            triggerUndoableDelete(ev.title, () => {
+              state.calendarEvents.splice(Math.max(0, idx), 0, backupEv);
+              saveState();
+              renderCalendar();
+              renderTodayTimelineCard();
+            });
           });
 
           row.appendChild(label);
@@ -3815,7 +4163,63 @@
           renderAiChat();
           return;
         }
-        if (text.includes('重新整理')) {
+        if (/今日簡報|早安簡報|今日重點/.test(text)) {
+          const now = new Date();
+          const todayIdx = now.getDay();
+          const todayKey = fmtDateKey(now);
+          const nowMin = now.getHours() * 60 + now.getMinutes();
+          const todaySlots = (state.slots || []).filter(s => Number(s.day) === todayIdx).sort((a, b) => timeToMin(a.start) - timeToMin(b.start));
+          const todayCal = (state.calendarEvents || []).filter(e => e.date === todayKey);
+          const nextSlot = todaySlots.find(s => timeToMin(s.end) > nowMin);
+          const ev = evaluateMealsAndWater(todayKey);
+          const proPct = Math.round((ev.proteinG / ev.proteinGoal) * 100);
+          const watPct = Math.round((ev.waterMl / ev.goal) * 100);
+          const weatherStr = formatTainanBriefingWeather();
+          const outfitTip = getWeatherOutfitAdvice();
+          reply = `☀️ 【今日即時簡報】\n• 今日行程：課表 ${todaySlots.length} 堂 ＋ 日曆 ${todayCal.length} 筆（${nextSlot ? `下一堂 ${nextSlot.start}「${nextSlot.title}」` : '今日課表已全數結束'}）\n• 營養達成率：蛋白質 ${ev.proteinG}/${ev.proteinGoal}g (${proPct}%) ｜ 飲水 ${ev.waterMl}/${ev.goal}ml (${watPct}%)\n• 臺南氣象：${weatherStr}\n• 貼心提醒：${outfitTip}`;
+        } else if (/本週總結|週期總結|這週總結/.test(text)) {
+          let studyMins = 0;
+          let exCount = 0;
+          (state.slots || []).forEach(s => {
+            const d = Math.max(0, timeToMin(s.end) - timeToMin(s.start));
+            if (s.cat === 'study') studyMins += d;
+            if (s.cat === 'health') exCount++;
+          });
+          const studyHrs = (studyMins / 60).toFixed(1);
+          const exPct = Math.min(100, Math.round((exCount / 3) * 100));
+          const totalTasks = (state.top3Tasks || []).length;
+          const doneTasks = (state.top3Tasks || []).filter(t => t.done).length;
+          const taskPct = totalTasks > 0 ? Math.round((doneTasks / totalTasks) * 100) : 100;
+          reply = `📊 【本週階段總結】\n• 自主學習：本週累計排定 ${studyHrs} 小時\n• 運動達標率：已排 ${exCount} 次（目標 3 次，達成率 ${exPct}%）\n• 核心待辦進度：已完成 ${doneTasks}/${totalTasks} 項 (${taskPct}%)\n\n🦭 小海豹鼓勵：${exCount >= 3 ? '這週的運動與學習節奏非常穩健，繼續保持！' : '已經做得很棒囉！下週可以趁空堂多排 1 次輕鬆運動，讓身體更有活力 ✨'}`;
+        } else if (/智慧排程建議|尋找黃金空堂|幫我排入/.test(text)) {
+          const golden = findGoldenAutoFillSlots('黃金時段複習');
+          if (golden.length > 0) {
+            const listStr = golden.map(g => `• ${DAY_LABELS[g.day]} ${g.start}–${g.end}：${g.title}`).join('\n');
+            state.chatMessages.push({
+              id: 'a_' + Date.now(),
+              sender: 'ai',
+              text: `🗓️ 【智慧空堂排程建議】\n已避開正餐與滿載日，為你挑出 ${golden.length} 段 1.5 小時黃金空堂：\n\n${listStr}`,
+              action: 'auto_fill_golden',
+              goldenSlots: golden
+            });
+            saveState();
+            renderAiChat();
+            return;
+          } else {
+            reply = '這週課表排得非常滿，暫時找不到 1.5 小時的連續空堂，建議先好好維持現有節奏喔！';
+          }
+        } else if (/飲食避雷評估|洋車前子|今天怎麼吃|考試日飲食|健康評估|飲食評估/.test(text)) {
+          const todayKey = fmtDateKey(new Date());
+          const ctxInfo = detectScheduleContext();
+          const ev = evaluateMealsAndWater(todayKey);
+          const bodyEv = evaluateBodyAndExercise(todayKey);
+          const psylliumTip = ev.hasHighFiberTrigger && ev.waterMl < 1500
+            ? '⚠️ 偵測到高纖（燕麥／洋車前子殼／地瓜），目前喝水未達 1500ml，請立刻補一杯 +250ml 溫水！'
+            : ctxInfo.mode === 'exam'
+            ? '🚨 今日為考試／報告日：請暫避洋車前子殼、大量毛豆與濃豆漿，改選水煮蛋＋雞胸肉＋溫開水！'
+            : '🌿 若想補充洋車前子殼或燕麥，建議在在宿舍／無考試時段搭配 300ml 以上溫水飲用。';
+          reply = `🌿 【飲食避雷與時機評估】\n• 今日情境：${ctxInfo.title}\n• 蛋白質進度：${ev.proteinG}/${ev.proteinGoal}g（還差 ${ev.proteinGap}g）\n• 飲水進度：${ev.waterMl}/${ev.goal}ml\n• 重點建議：${psylliumTip}\n• 運動搭配：${bodyEv.advice}`;
+        } else if (text.includes('重新整理')) {
           renderDailyBriefingCard();
           reply = '已為你重新掃描今日課表、死線與飲水狀態並更新上方簡報卡囉 🔄';
         } else if (/分析今日|今日行程/.test(text)) {
@@ -4055,26 +4459,8 @@
           renderTimetable();
           renderDashboard();
           reply = `已幫你在週課表的「${DAY_LABELS[targetDay]} ${startStr}–${endStr}」新增一個虛線暫存時段：【${title}】！`;
-        } else if (/\d+/.test(text)) {
-          const match = text.match(/(\d+(?:\.\d+)?)/);
-          const amt = match ? Math.round(parseFloat(match[1])) : 0;
-          const label = text.replace(/\d+(?:\.\d+)?/g, '').replace(/元|塊/g, '').trim() || '日常消費';
-          if (amt > 0) {
-            state.ledgerEntries.push({
-              id: 'lg_' + Date.now(),
-              date: fmtDateKey(new Date()),
-              type: 'expense',
-              category: /餐|飯|麵|飲料|蛋|咖啡/.test(label) ? '餐飲' : /車|捷運|公車|高鐵/.test(label) ? '交通' : '其他',
-              amount: amt,
-              note: label
-            });
-            if (state.activeTab === 'budget') renderBudgetTab();
-            reply = `已幫你記帳：「${label}」支出 NT$ ${amt} 💰（已同步更新「記帳與預算」分頁）`;
-          } else {
-            reply = '收到！若要記帳可輸入「午餐 雞胸肉便當 95」。';
-          }
         } else {
-          reply = '收到！你可以試著對我說「明天下午4點排暫存時段去運動」、「午餐 雞胸肉便當 95」或「好累」，也可以直接點上方快捷膠囊喔！';
+          reply = '我是專注於「☀️ 今日簡報」、「📊 本週總結」與「🗓️ 智慧排程／🌿 飲食避雷」的小白海豹喔！單筆紀錄或設定請使用主畫面的控管中心，或直接點上方 4 顆快捷鍵 🦭';
         }
 
         state.chatMessages.push({ id: 'a_' + Date.now(), sender: 'ai', text: reply, action });
@@ -4167,9 +4553,17 @@
             del.className = 'p-1 text-slate-300 hover:text-rose-500';
             del.innerHTML = '<i data-lucide="trash-2" class="w-3.5 h-3.5"></i>';
             del.addEventListener('click', () => {
+              saveAutoSnapshot('刪除前自動備份');
+              const backupLg = JSON.parse(JSON.stringify(item));
+              const idx = state.ledgerEntries.findIndex(x => x.id === item.id);
               state.ledgerEntries = state.ledgerEntries.filter(x => x.id !== item.id);
               saveState();
               renderBudgetTab();
+              triggerUndoableDelete(item.note || item.category, () => {
+                state.ledgerEntries.splice(Math.max(0, idx), 0, backupLg);
+                saveState();
+                renderBudgetTab();
+              });
             });
             row.querySelector('.shrink-0').appendChild(del);
             list.appendChild(row);
@@ -4394,6 +4788,16 @@
 
         document.getElementById('briefingPeriodBadge').textContent = periodBadge;
         document.getElementById('briefingGreeting').textContent = greeting;
+        const oneLine = document.getElementById('briefingOneLineHighlight');
+        if (oneLine) {
+          const evNow = evaluateMealsAndWater(fmtDateKey(now));
+          const nowM = now.getHours() * 60 + now.getMinutes();
+          const todaySlots = (state.slots || []).filter(s => Number(s.day) === now.getDay()).sort((a, b) => timeToMin(a.start) - timeToMin(b.start));
+          const nextSlot = todaySlots.find(s => timeToMin(s.end) > nowM);
+          const nextTxt = nextSlot ? `下一堂 ${nextSlot.start}「${nextSlot.title}」` : '今日課表已完成';
+          const tempTxt = liveWeather && liveWeather.temp !== null ? `臺南 ${Math.round(liveWeather.temp)}°C` : '臺南';
+          oneLine.textContent = `☀️ 今日 ${todaySlots.length} 堂課（${nextTxt}）｜蛋白質 ${evNow.proteinG}/${evNow.proteinGoal}g｜飲水 ${evNow.waterMl}/${evNow.goal}ml｜${tempTxt}`;
+        }
 
         // Live Tainan Weather
         document.getElementById('briefingWeather').textContent = formatTainanBriefingWeather();
@@ -5036,11 +5440,18 @@
         document.getElementById('closeAddSlotBtn').addEventListener('click', closeAddSlotModal);
         document.getElementById('cancelAddSlotBtn').addEventListener('click', closeAddSlotModal);
         document.getElementById('clearTempSlotsBtn').addEventListener('click', () => {
+          saveAutoSnapshot('刪除前自動備份');
+          const prevSlots = JSON.parse(JSON.stringify(state.slots));
           state.slots = state.slots.filter(s => s.layer !== 'temp');
           saveState();
           renderTimetable();
           renderDashboard();
-          showToast('已清空所有本週暫存時段');
+          triggerUndoableDelete('全部本週暫存時段', () => {
+            state.slots = prevSlots;
+            saveState();
+            renderTimetable();
+            renderDashboard();
+          });
         });
 
         document.getElementById('addSlotForm').addEventListener('submit', (e) => {
@@ -5198,6 +5609,10 @@
         document.getElementById('confirmDeleteSlotModalBtn').addEventListener('click', () => {
           if (!pendingDeleteSlotId) return;
           const target = state.slots.find(x => x.id === pendingDeleteSlotId);
+          if (!target) return;
+          saveAutoSnapshot('刪除前自動備份');
+          const backupSlot = JSON.parse(JSON.stringify(target));
+          const idx = state.slots.findIndex(x => x.id === pendingDeleteSlotId);
           state.slots = state.slots.filter(x => x.id !== pendingDeleteSlotId);
           saveState();
           closeDeleteSlotConfirm();
@@ -5205,7 +5620,13 @@
           renderTimetable();
           renderDashboard();
           renderDailyBriefingCard();
-          showToast(`已刪除「${target ? target.title : '該時段'}」`);
+          triggerUndoableDelete(backupSlot.title, () => {
+            state.slots.splice(Math.max(0, idx), 0, backupSlot);
+            saveState();
+            renderTimetable();
+            renderDashboard();
+            renderDailyBriefingCard();
+          });
         });
         document.getElementById('toggleFixedLockBtn').addEventListener('click', () => {
           state.fixedTimetableLocked = !(state.fixedTimetableLocked !== false);
@@ -5348,6 +5769,8 @@
           if (e.target.id === 'weeklyResetConfirmModal') closeWeeklyResetModal();
         });
         document.getElementById('confirmWeeklyResetModalBtn').addEventListener('click', () => {
+          saveAutoSnapshot('刪除前自動備份');
+          const prevSlots = JSON.parse(JSON.stringify(state.slots));
           const before = state.slots.length;
           state.slots = state.slots.filter(sl => sl.layer !== 'temp');
           const removed = before - state.slots.length;
@@ -5356,7 +5779,13 @@
           renderTimetable();
           renderDashboard();
           renderDailyBriefingCard();
-          showToast(`已開啟新的一週！清空 ${removed} 項本週暫存時段，永久課表已完整保留 🔄`);
+          triggerUndoableDelete(`新的一週（${removed} 項暫存）`, () => {
+            state.slots = prevSlots;
+            saveState();
+            renderTimetable();
+            renderDashboard();
+            renderDailyBriefingCard();
+          });
         });
         document.getElementById('openBatchImportBtn').addEventListener('click', () => {
           const m = document.getElementById('batchImportModal');
@@ -5716,6 +6145,44 @@
             renderDailyHydrationAndMeals();
           });
         });
+        document.getElementById('offSearchBtn').addEventListener('click', () => {
+          searchOpenFoodFacts(document.getElementById('offSearchInput').value);
+        });
+        document.getElementById('offSearchInput').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            searchOpenFoodFacts(e.target.value);
+          }
+        });
+        document.getElementById('offGramsInput').addEventListener('input', updateOffScaledPreview);
+        document.getElementById('offAddFoodBtn').addEventListener('click', () => {
+          if (!selectedOffFood) return;
+          const grams = Math.max(1, Number(document.getElementById('offGramsInput').value) || 100);
+          const mealSlot = document.getElementById('offMealTargetSelect').value || 'lunch';
+          const proteinG = +((selectedOffFood.protein100g * grams) / 100).toFixed(1);
+          const kcal = Math.round((selectedOffFood.kcal100g * grams) / 100);
+
+          const d = getNutritionDay(activeMealDateKey);
+          d.loggedFoods.push({
+            id: 'lf_' + Date.now(),
+            name: selectedOffFood.name,
+            grams,
+            proteinG,
+            kcal,
+            mealSlot
+          });
+          const label = `${selectedOffFood.name}(${grams}g)`;
+          const curMealTxt = (d.meals[mealSlot] || '').trim();
+          d.meals[mealSlot] = curMealTxt ? `${curMealTxt}、${label}` : label;
+
+          if (!verifiedFoodsCache.some(f => f.name === selectedOffFood.name)) {
+            verifiedFoodsCache.unshift(selectedOffFood);
+            saveVerifiedFoods();
+          }
+          saveDailyNutrition();
+          renderDailyHydrationAndMeals();
+          showToast(`已加入「${selectedOffFood.name} ${grams}g」（蛋白質 +${proteinG}g）並存入本地資料庫！`);
+        });
         document.getElementById('saveMealRecordBtn').addEventListener('click', () => {
           const d = getNutritionDay(activeMealDateKey);
           d.meals.breakfast = document.getElementById('mealBreakfastInput').value.trim();
@@ -5835,7 +6302,17 @@
           const m = document.getElementById('settingsBackupModal');
           if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
         };
+        document.getElementById('undoToastRestoreBtn').addEventListener('click', () => {
+          if (typeof pendingUndoRestoreFn === 'function') {
+            pendingUndoRestoreFn();
+            pendingUndoRestoreFn = null;
+          }
+          clearTimeout(undoToastTimer);
+          document.getElementById('undoToastBar').classList.add('hidden');
+          showToast('已立即無損復原！✨');
+        });
         document.getElementById('openSettingsModalBtn').addEventListener('click', () => {
+          renderAutoSnapshotsList();
           const m = document.getElementById('settingsBackupModal');
           if (m) { m.classList.remove('hidden'); m.classList.add('flex'); if (window.lucide) window.lucide.createIcons(); }
         });
@@ -5992,35 +6469,23 @@
               csm.classList.add('hidden');
               csm.classList.remove('flex');
             }
-            const qd = document.getElementById('aiQuickMenuDrawer');
-            const qt = document.getElementById('aiQuickMenuToggleBtn');
-            if (qd) qd.classList.add('hidden');
-            if (qt) qt.setAttribute('aria-expanded', 'false');
+
           }
         });
 
         document.getElementById('refreshWeatherBtn').addEventListener('click', () => fetchTainanLiveWeather(true));
         document.getElementById('briefingWeatherRefreshBtn').addEventListener('click', () => fetchTainanLiveWeather(true));
 
-        const quickToggleBtn = document.getElementById('aiQuickMenuToggleBtn');
-        const quickDrawer = document.getElementById('aiQuickMenuDrawer');
-        if (quickToggleBtn && quickDrawer) {
-          quickToggleBtn.addEventListener('click', () => {
-            const willOpen = quickDrawer.classList.contains('hidden');
-            quickDrawer.classList.toggle('hidden', !willOpen);
-            quickToggleBtn.setAttribute('aria-expanded', String(willOpen));
-          });
-        }
         document.querySelectorAll('.ai-quick-btn').forEach(btn => {
           btn.addEventListener('click', () => {
-            if (quickDrawer) quickDrawer.classList.add('hidden');
-            if (quickToggleBtn) quickToggleBtn.setAttribute('aria-expanded', 'false');
             handleAiPrompt(btn.getAttribute('data-ai-cmd'));
           });
         });
       }
 
       loadState();
+      ensureDailyInitialSnapshot();
+      renderAutoSnapshotsList();
       loadCloudConfig();
       initListeners();
       applyLowBatteryMode();
