@@ -318,6 +318,21 @@
         </div>
       </div>
 
+      <!-- Default-Expanded Today's Schedule Card (Merged Timetable + Calendar) -->
+      <div id="ttSideTodayCard" class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 space-y-3 overflow-hidden">
+        <div id="ttSideTodayHeader" role="button" tabindex="0" class="cursor-pointer flex items-center justify-between gap-2 min-h-[44px]">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="ttSideTodayTitle" class="text-base font-bold text-[#1E293B] dark:text-white truncate">📅 今日行程</span>
+            <span id="ttSideTodayCount" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#EDF2F6] text-[#4A7C9B] shrink-0">0 筆</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="ttSideTodaySyncBtn" type="button" class="px-3 py-1.5 rounded-full bg-[#F6F7F9] hover:bg-slate-200 text-[#4A7C9B] text-xs font-bold transition-colors">🔄 同步</button>
+            <span id="ttSideTodayArrow" class="text-[#64748B] text-sm transition-transform duration-200 inline-block" style="transform: rotate(180deg);">▾</span>
+          </div>
+        </div>
+        <div id="ttSideTodayBody" class="space-y-2 pr-1 soft-scroll" style="max-height: 260px; overflow-y: auto;"></div>
+      </div>
+
       <!-- Weekly Rhythm Summary Card -->
       <div class="bg-white rounded-2xl border border-slate-200/70 shadow-xs p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div class="space-y-1">
@@ -372,11 +387,14 @@
 
       <!-- Category Legend + Collapsed Sidebar Restore Capsule -->
       <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-        <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600 dark:text-slate-300">
-          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#EBF1F6] border border-[#8AA6C1]"></span>固定課程</span>
+        <div class="flex flex-wrap items-center gap-2.5 text-xs text-slate-600 dark:text-slate-300">
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#EBF1F6] border border-[#8AA6C1]"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0 text-[#36516E]"><path d="M3 10L12 4l9 6"/><path d="M5 10v9"/><path d="M9 10v9"/><path d="M15 10v9"/><path d="M19 10v9"/><path d="M2 19h20"/></svg><span>固定課程</span></span>
           <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#F2EEF8] border border-[#B1A1C7]"></span>自主讀書／Me Time</span>
           <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#ECF3EF] border border-[#8FB09F]"></span>運動與健康</span>
           <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#F7EFE6] border border-[#CBB094]"></span>臨時事務／奶茶色</span>
+          <button id="toggleFixedLockBtn" type="button" class="min-h-[44px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#8AA6C1]/60 bg-[#EDF2F6] hover:bg-[#dfe8f0] text-[#1E293B] text-xs font-bold transition-colors">
+            🔒 固定課表已鎖定（點此解鎖編輯）
+          </button>
         </div>
         <button id="expandSidebarBtn" type="button" class="hidden min-h-[44px] px-4 py-2 rounded-full bg-white dark:bg-slate-800 border border-[#4A7C9B]/40 text-[#4A7C9B] hover:bg-[#EDF2F6] text-xs font-bold shadow-xs transition-all">
           ◂ 展開控管中心
@@ -1006,6 +1024,9 @@
         <button id="closeSlotDetailBtn" type="button" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <div class="p-5 space-y-3 overflow-y-auto soft-scroll">
+        <div id="detailFixedLockNotice" class="hidden p-3 rounded-xl bg-[#EDF2F6] border border-[#8AA6C1]/60 text-xs font-semibold text-[#36516E]">
+          🔒 目前為「固定課表鎖定」狀態，僅可查看與勾選待辦／備忘；若需修改時間或刪除，請先至課表上方解鎖。
+        </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">活動名稱</label>
           <input id="detailSlotTitleInput" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8F9FA] dark:bg-slate-800 text-xs font-semibold" />
@@ -1403,6 +1424,25 @@
       <div class="px-5 py-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
         <button id="cancelSettingsModalBtn" type="button" class="min-h-[44px] px-4 py-2 rounded-xl text-rose-600 hover:bg-rose-50 text-xs font-semibold">關閉</button>
         <button id="doneSettingsModalBtn" type="button" class="min-h-[44px] px-5 py-2 rounded-xl bg-[#4A7C9B] hover:bg-[#3B6682] text-white text-xs font-semibold">完成</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Slot Confirmation Modal (Double-Protection Anti-Accidental Delete) -->
+  <div id="deleteSlotConfirmModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-[2px]">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 w-full max-w-sm overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <h3 class="text-base font-bold text-[#1E293B] dark:text-white">🗑️ 確認刪除時段</h3>
+        <button id="closeDeleteSlotModalBtn" type="button" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[#64748B] hover:text-[#1E293B]" aria-label="關閉">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="deleteSlotConfirmText" class="p-5 text-xs text-[#64748B] dark:text-slate-300 leading-relaxed">
+        確定要刪除嗎？此動作無法復原。
+      </div>
+      <div class="px-5 py-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+        <button id="cancelDeleteSlotModalBtn" type="button" class="min-h-[44px] px-4 py-2 rounded-xl text-[#64748B] hover:bg-slate-100 text-xs font-semibold">取消</button>
+        <button id="confirmDeleteSlotModalBtn" type="button" class="min-h-[44px] px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">確定刪除</button>
       </div>
     </div>
   </div>
@@ -2340,6 +2380,7 @@
 
       function renderDashboard() {
         renderDashboardLiveNextStrip();
+        renderTodayTimelineCard();
         const now = new Date();
         const daysZh = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
         document.getElementById('dashDateBanner').textContent = `${now.getMonth() + 1} 月 ${now.getDate()} 日 ${daysZh[now.getDay()]}`;
@@ -2482,7 +2523,92 @@
         }
       }
 
+      function renderTodayTimelineCard() {
+        const now = new Date();
+        const todayIdx = now.getDay();
+        const todayKey = fmtDateKey(now);
+        const nowMin = now.getHours() * 60 + now.getMinutes();
+
+        const titleEl = document.getElementById('ttSideTodayTitle');
+        if (titleEl) titleEl.textContent = `📅 今日行程（${DAY_LABELS[todayIdx]}）`;
+
+        const items = [];
+        (state.slots || []).forEach(s => {
+          if (Number(s.day) === todayIdx) {
+            items.push({
+              id: s.id,
+              source: '🏫 課表',
+              title: s.title,
+              timeStr: `${s.start}–${s.end}`,
+              startMin: timeToMin(s.start),
+              endMin: timeToMin(s.end),
+              isSlot: true
+            });
+          }
+        });
+        (state.calendarEvents || []).forEach(e => {
+          if (e.date === todayKey) {
+            const st = e.start || '08:00';
+            const en = e.end || '22:00';
+            items.push({
+              id: e.id,
+              source: '📆 日曆',
+              title: e.title,
+              timeStr: e.start ? `${e.start}${e.end ? '–' + e.end : ''}` : '全天',
+              startMin: e.start ? timeToMin(st) : 0,
+              endMin: e.end ? timeToMin(en) : 24 * 60,
+              isSlot: false
+            });
+          }
+        });
+
+        items.sort((a, b) => a.startMin - b.startMin);
+
+        const cntEl = document.getElementById('ttSideTodayCount');
+        if (cntEl) cntEl.textContent = `${items.length} 筆`;
+
+        const body = document.getElementById('ttSideTodayBody');
+        if (!body) return;
+        body.innerHTML = '';
+        if (items.length === 0) {
+          body.innerHTML = '<div class="text-xs text-[#64748B] text-center py-4 bg-[#F6F7F9] dark:bg-slate-800/60 rounded-xl">今日無排定行程，適合在宿舍自由安排讀書或休息 🦭</div>';
+          return;
+        }
+
+        let highlightedFirstUpcoming = false;
+        items.forEach(item => {
+          const isPast = item.endMin <= nowMin;
+          const isCurrentOrNext = !isPast && !highlightedFirstUpcoming;
+          if (isCurrentOrNext) highlightedFirstUpcoming = true;
+
+          const row = document.createElement('div');
+          row.className = `flex items-center justify-between gap-2 px-3 py-2 rounded-xl border transition-all text-xs ${
+            isCurrentOrNext
+              ? 'border-[#4A7C9B] bg-[#EDF2F6]/65 dark:bg-slate-800'
+              : 'border-slate-200/70 dark:border-slate-700 bg-[#F6F7F9] dark:bg-slate-800/60'
+          }`;
+          if (isPast) row.style.opacity = '0.55';
+          if (item.isSlot) {
+            row.classList.add('cursor-pointer');
+            row.addEventListener('click', () => openSlotDetailModal(item.id));
+          }
+
+          row.innerHTML = `
+            <div class="min-w-0 flex-1 space-y-0.5">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-bold text-[#4A7C9B] tabular-nums shrink-0">${escapeHtml(item.timeStr)}</span>
+                <span class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200/70 text-[10px] font-semibold text-[#64748B] shrink-0">${item.source}</span>
+              </div>
+              <div class="font-bold text-[#1E293B] dark:text-white truncate">${escapeHtml(item.title)}</div>
+            </div>
+            ${isCurrentOrNext ? '<span class="w-2 h-2 rounded-full bg-[#4A7C9B] shrink-0"></span>' : ''}
+          `;
+          body.appendChild(row);
+        });
+      }
+
       function renderTimetableRightSidebar() {
+        renderTodayTimelineCard();
         // 1. Health summary
         const sideNutri = document.getElementById('ttSideNutritionText');
         if (sideNutri) {
@@ -2596,6 +2722,7 @@
       }
 
       function renderTimetable() {
+        renderFixedLockBtn();
         const days = [1, 2, 3, 4, 5, 6, 0];
         const colTemplate = `60px repeat(7, minmax(0, 1fr))`;
         const header = document.getElementById('ttGridHeader');
@@ -2678,10 +2805,13 @@
 
             card.innerHTML = `
               <div class="flex items-center justify-between gap-1">
-                <span class="text-[11px] font-bold ${meta.text} truncate ${s.done ? 'line-through opacity-60' : ''}">${escapeHtml(s.title)}</span>
+                <span class="inline-flex items-center gap-1 min-w-0 text-[11px] font-bold ${meta.text} ${s.done ? 'line-through opacity-60' : ''}">
+                  ${s.cat === 'course' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0 text-[#36516E]"><path d="M3 10L12 4l9 6"/><path d="M5 10v9"/><path d="M9 10v9"/><path d="M15 10v9"/><path d="M19 10v9"/><path d="M2 19h20"/></svg>' : ''}
+                  <span class="truncate">${escapeHtml(s.title)}</span>
+                </span>
                 <div class="flex items-center gap-0.5 shrink-0">
                   ${isTemp ? '<span class="text-[9px] font-bold px-1 rounded bg-white/80 text-slate-600">暫存</span>' : ''}
-                  <button type="button" title="刪除此時段" class="slot-quick-del opacity-0 group-hover/slot:opacity-100 focus:opacity-100 w-4 h-4 rounded-full bg-white/80 hover:bg-rose-100 text-slate-400 hover:text-rose-600 text-[10px] flex items-center justify-center transition-opacity">✕</button>
+                  ${!(isFixedCourseLocked(s)) ? '<button type="button" title="刪除此時段" class="slot-quick-del opacity-0 group-hover/slot:opacity-100 focus:opacity-100 w-4 h-4 rounded-full bg-white/80 hover:bg-rose-100 text-slate-400 hover:text-rose-600 text-[10px] flex items-center justify-center transition-opacity">✕</button>' : ''}
                 </div>
               </div>
               <div class="flex items-center justify-between gap-1">
@@ -2704,12 +2834,7 @@
             if (delBtn) {
               delBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                state.slots = state.slots.filter(x => x.id !== s.id);
-                saveState();
-                renderTimetable();
-                renderDashboard();
-                renderDailyBriefingCard();
-                showToast(`已刪除「${s.title}」`);
+                openDeleteSlotConfirm(s.id);
               });
             }
             card.addEventListener('click', (e) => {
@@ -2741,7 +2866,7 @@
         });
 
         body.appendChild(overlay);
-        updateTimetableNowLine();
+        updateTimetableNowLine(); renderTodayTimelineCard();
         renderMobileTimetable();
         renderTimetableRightSidebar();
         if (state.activeTab === 'nutrition') renderDailyHydrationAndMeals();
@@ -2885,6 +3010,55 @@
         });
       }
 
+      let pendingDeleteSlotId = null;
+
+      function isFixedCourseLocked(slot) {
+        const locked = state.fixedTimetableLocked !== false; // default locked
+        return locked && slot && slot.layer !== 'temp' && slot.cat === 'course';
+      }
+
+      function renderFixedLockBtn() {
+        const btn = document.getElementById('toggleFixedLockBtn');
+        if (!btn) return;
+        const locked = state.fixedTimetableLocked !== false;
+        if (locked) {
+          btn.textContent = '🔒 固定課表已鎖定（點此解鎖編輯）';
+          btn.className = 'min-h-[44px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#8AA6C1]/60 bg-[#EDF2F6] hover:bg-[#dfe8f0] text-[#1E293B] text-xs font-bold transition-colors';
+        } else {
+          btn.textContent = '🔓 解鎖編輯（點擊恢復鎖定）';
+          btn.className = 'min-h-[44px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#5F8D7E]/60 bg-[#EDF3F1] hover:bg-[#dcebe2] text-[#2F5241] text-xs font-bold transition-colors';
+        }
+      }
+
+      function openDeleteSlotConfirm(slotId) {
+        const s = state.slots.find(x => x.id === slotId);
+        if (!s) return;
+        if (isFixedCourseLocked(s)) {
+          showToast('🔒 固定課表已鎖定，請先於課表上方解鎖後再刪除');
+          return;
+        }
+        pendingDeleteSlotId = slotId;
+        const txt = document.getElementById('deleteSlotConfirmText');
+        if (txt) {
+          txt.innerHTML = `確定要刪除「<strong class="text-[#1E293B] dark:text-white">${escapeHtml(s.title)}</strong>」嗎？此動作無法復原。`;
+        }
+        const m = document.getElementById('deleteSlotConfirmModal');
+        if (m) {
+          m.classList.remove('hidden');
+          m.classList.add('flex');
+          if (window.lucide) window.lucide.createIcons();
+        }
+      }
+
+      function closeDeleteSlotConfirm() {
+        pendingDeleteSlotId = null;
+        const m = document.getElementById('deleteSlotConfirmModal');
+        if (m) {
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+        }
+      }
+
       function openSlotDetailModal(id) {
         const s = state.slots.find(x => x.id === id);
         if (!s) return;
@@ -2903,6 +3077,14 @@
         document.getElementById('detailSlotCatInput').value = s.cat || 'course';
         document.getElementById('detailSlotLayerInput').value = s.layer === 'temp' ? 'temp' : 'fixed';
         document.getElementById('detailSlotNoteInput').value = s.note || '';
+        const locked = isFixedCourseLocked(s);
+        document.getElementById('detailFixedLockNotice').classList.toggle('hidden', !locked);
+        ['detailSlotTitleInput', 'detailSlotDayInput', 'detailSlotStartInput', 'detailSlotEndInput', 'detailSlotCatInput', 'detailSlotLayerInput'].forEach(fid => {
+          const el = document.getElementById(fid);
+          if (el) el.disabled = locked;
+        });
+        document.getElementById('deleteSlotBtn').classList.toggle('hidden', locked);
+        document.getElementById('saveSlotNoteBtn').textContent = locked ? '💾 儲存待辦與備忘' : '💾 儲存修改';
         document.getElementById('postponeTempSlotBtn').classList.toggle('hidden', s.layer !== 'temp');
         document.getElementById('detailTempDoneWrap').classList.toggle('hidden', s.layer !== 'temp');
         document.getElementById('detailTempDoneInput').checked = Boolean(s.done);
@@ -4335,7 +4517,10 @@
           card.innerHTML = `
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-2">
-                <span class="text-sm font-bold ${meta.text} truncate">${escapeHtml(sl.title)}</span>
+                <span class="inline-flex items-center gap-1.5 min-w-0 text-sm font-bold ${meta.text}">
+                  ${sl.cat === 'course' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0 text-[#36516E]"><path d="M3 10L12 4l9 6"/><path d="M5 10v9"/><path d="M9 10v9"/><path d="M15 10v9"/><path d="M19 10v9"/><path d="M2 19h20"/></svg>' : ''}
+                  <span class="truncate">${escapeHtml(sl.title)}</span>
+                </span>
                 ${isTemp ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-white/80 text-slate-600">暫存</span>' : ''}
               </div>
               <div class="flex items-center justify-between gap-2 mt-0.5">
@@ -5003,13 +5188,31 @@
           showToast('已儲存時段修改 💾');
         });
         document.getElementById('deleteSlotBtn').addEventListener('click', () => {
-          state.slots = state.slots.filter(x => x.id !== currentDetailSlotId);
+          if (currentDetailSlotId) openDeleteSlotConfirm(currentDetailSlotId);
+        });
+        document.getElementById('closeDeleteSlotModalBtn').addEventListener('click', closeDeleteSlotConfirm);
+        document.getElementById('cancelDeleteSlotModalBtn').addEventListener('click', closeDeleteSlotConfirm);
+        document.getElementById('deleteSlotConfirmModal').addEventListener('click', (e) => {
+          if (e.target.id === 'deleteSlotConfirmModal') closeDeleteSlotConfirm();
+        });
+        document.getElementById('confirmDeleteSlotModalBtn').addEventListener('click', () => {
+          if (!pendingDeleteSlotId) return;
+          const target = state.slots.find(x => x.id === pendingDeleteSlotId);
+          state.slots = state.slots.filter(x => x.id !== pendingDeleteSlotId);
           saveState();
+          closeDeleteSlotConfirm();
           closeSlotDetailModal();
           renderTimetable();
           renderDashboard();
           renderDailyBriefingCard();
-          showToast('已刪除該時段');
+          showToast(`已刪除「${target ? target.title : '該時段'}」`);
+        });
+        document.getElementById('toggleFixedLockBtn').addEventListener('click', () => {
+          state.fixedTimetableLocked = !(state.fixedTimetableLocked !== false);
+          saveState();
+          renderFixedLockBtn();
+          renderTimetable();
+          showToast(state.fixedTimetableLocked ? '🔒 固定課表已鎖定，防止誤刪或誤改' : '🔓 已解鎖固定課表編輯權限');
         });
 
         // Calendar actions
@@ -5376,6 +5579,26 @@
         document.getElementById('ttSideOpenAddSlotBtn').addEventListener('click', () => openAddSlotModal());
         document.getElementById('ttSideBatchImportBtn').addEventListener('click', () => document.getElementById('openBatchImportBtn').click());
         document.getElementById('ttSideWeeklyResetBtn').addEventListener('click', () => document.getElementById('weeklyResetBtn').click());
+        const toggleTodayCard = () => {
+          const b = document.getElementById('ttSideTodayBody');
+          const a = document.getElementById('ttSideTodayArrow');
+          if (!b) return;
+          const willOpen = b.classList.contains('hidden');
+          b.classList.toggle('hidden', !willOpen);
+          if (a) a.style.transform = willOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+        };
+        document.getElementById('ttSideTodayHeader').addEventListener('click', toggleTodayCard);
+        document.getElementById('ttSideTodayHeader').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleTodayCard(); }
+        });
+        document.getElementById('ttSideTodaySyncBtn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (cloudConfig && cloudConfig.url) {
+            pullFromCloud(false);
+          }
+          renderTodayTimelineCard();
+          showToast('已重新同步並更新今日行程清單 🔄');
+        });
         document.getElementById('ttSideJumpBudgetBtn').addEventListener('click', () => switchMainTab('budget'));
         document.getElementById('ttSideOpenSettingsBtn').addEventListener('click', () => document.getElementById('openSettingsModalBtn').click());
         document.querySelectorAll('.tt-side-nutri-sub').forEach(btn => {
