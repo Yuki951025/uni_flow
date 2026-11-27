@@ -587,122 +587,46 @@
           開啟 ▸
         </button>
       </div>
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Module 1: Sleep & Circadian Rhythm + Hydration -->
-        <div class="lg:col-span-5 space-y-4">
-          <div class="bg-white rounded-2xl border border-slate-200/70 shadow-xs p-5 space-y-4">
-            <div class="flex items-center justify-between">
-              <h2 class="text-base font-bold text-slate-900">🌙 睡眠與作息節律打卡</h2>
-              <span id="sleepHoursBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#F3EFF8] text-[#5A4875]">9.0 小時</span>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label for="sleepBedInput" class="block text-xs font-semibold text-slate-600 mb-1">昨晚就寢時間</label>
-                <input id="sleepBedInput" type="time" value="22:30" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs font-bold" />
-              </div>
-              <div>
-                <label for="sleepWakeInput" class="block text-xs font-semibold text-slate-600 mb-1">今早起床時間</label>
-                <input id="sleepWakeInput" type="time" value="07:30" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs font-bold" />
-              </div>
-            </div>
-
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/70 shadow-xs p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold text-slate-900">🌙 睡眠與作息節律打卡</h2>
+            <span id="sleepHoursBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#F3EFF8] text-[#5A4875]">9.0 小時</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
             <div>
-              <div class="text-xs font-semibold text-slate-600 mb-1.5">睡眠品質評分（1–5 顆星）</div>
-              <div id="sleepStarsRow" class="flex items-center gap-1.5"></div>
+              <label for="sleepBedInput" class="block text-xs font-semibold text-slate-600 mb-1">昨晚就寢時間</label>
+              <input id="sleepBedInput" type="time" value="22:30" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs font-bold" />
             </div>
-
-            <button id="saveSleepBtn" type="button" class="w-full py-2 rounded-xl bg-[#9B89B3] hover:bg-[#8673A0] text-white text-xs font-semibold transition-colors">
-              儲存睡眠打卡（同步至圓餅圖）
-            </button>
-
-            <div id="sleepAdviceBox" class="p-3 rounded-xl bg-[#F3EFF8]/70 border border-[#9B89B3]/30 text-xs text-[#5A4875] leading-relaxed">
-              達成 7–9 小時黃金睡眠！維持 22:30 前就寢能讓隔天早八精神更穩定。
-            </div>
-
-            <!-- Weekly Sleep Trend Bar Chart -->
-            <div class="pt-2 border-t border-slate-100 space-y-2">
-              <div class="text-xs font-bold text-slate-700">每週睡眠時數趨勢（小時）</div>
-              <div class="relative h-48">
-                <canvas id="weeklySleepCanvas"></canvas>
-              </div>
+            <div>
+              <label for="sleepWakeInput" class="block text-xs font-semibold text-slate-600 mb-1">今早起床時間</label>
+              <input id="sleepWakeInput" type="time" value="07:30" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs font-bold" />
             </div>
           </div>
-
-          <!-- Hydration Tracker -->
-          <div class="bg-white rounded-2xl border border-slate-200/70 shadow-xs p-5 space-y-3">
-            <div class="flex items-center justify-between text-xs font-bold">
-              <span class="text-slate-800">💧 今日飲水量（目標 8 杯 / 2000ml）</span>
-              <span id="waterCountLabel" class="text-[#4A6B8C]">0 / 8 杯</span>
-            </div>
-            <div id="waterCupsGrid" class="grid grid-cols-8 gap-1.5"></div>
-            <div id="nutritionCheckList" class="hidden"></div>
+          <div>
+            <div class="text-xs font-semibold text-slate-600 mb-1.5">睡眠品質評分（1–5 顆星）</div>
+            <div id="sleepStarsRow" class="flex items-center gap-1.5"></div>
           </div>
+          <button id="saveSleepBtn" type="button" class="w-full py-2 rounded-xl bg-[#4A7C9B] hover:bg-[#3B6682] text-white text-xs font-semibold transition-colors">
+            儲存睡眠打卡（同步至圓餅圖）
+          </button>
+          <div id="sleepAdviceBox" class="p-3 rounded-xl bg-[#F6F7F9] text-xs text-[#64748B] leading-relaxed"></div>
         </div>
 
-        <!-- Module 2: Dorm Meal Planner + Custom Ingredients + Nutrition Progress & Seal Dietitian Card -->
-        <div class="lg:col-span-7 space-y-4">
-          <div class="bg-white rounded-2xl border border-slate-200/70 shadow-xs p-5 space-y-4">
-            <div>
-              <h2 class="text-base font-bold text-slate-900">🍱 宿舍備餐與營養達標評估系統</h2>
-              <p class="text-xs text-slate-400">可自由新增手邊食材，系統將自動計算三大營養素達標率</p>
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200/70 shadow-xs p-5 space-y-3">
+            <div class="text-xs font-bold text-slate-700">每週睡眠時數趨勢（小時）</div>
+            <div class="relative h-48">
+              <canvas id="weeklySleepCanvas"></canvas>
             </div>
-
-            <!-- Add Custom Ingredient Form -->
-            <form id="addCustomIngForm" class="p-3 rounded-xl bg-[#F8F9FA] border border-slate-200/70 flex flex-wrap gap-2">
-              <input id="customIngNameInput" type="text" required placeholder="➕ 手動輸入手邊食材（如：無糖豆漿、芭樂）" class="flex-1 min-w-[160px] px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs" />
-              <select id="customIngCatSelect" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs">
-                <option value="protein">蛋白質</option>
-                <option value="carb">碳水</option>
-                <option value="fiber">蔬果纖維</option>
-                <option value="fat">健康油脂</option>
-              </select>
-              <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-[#7A9A8B] hover:bg-[#698879] text-white text-xs font-semibold">新增食材</button>
-            </form>
-
-            <div class="space-y-2">
-              <div class="text-xs font-bold text-slate-700">現有宿舍設備</div>
-              <div id="nutriEquipList" class="flex flex-wrap gap-2"></div>
-            </div>
-
-            <div class="space-y-2">
-              <div class="text-xs font-bold text-slate-700">勾選今日食材（含自訂食材）</div>
-              <div id="nutriIngList" class="flex flex-wrap gap-2"></div>
-            </div>
-
-            <button id="generateHealthMealBtn" type="button" class="w-full py-2.5 rounded-xl bg-[#7A9A8B] hover:bg-[#698879] text-white text-sm font-semibold transition-colors">
-              ✨ 生成 15 分鐘宿舍食譜
-            </button>
-
-            <div id="nutriRecipeBox" class="hidden p-4 rounded-2xl bg-[#ECF3EF]/70 border border-[#7A9A8B]/40 space-y-2 text-xs text-slate-700"></div>
           </div>
-
-          <!-- Nutrition Target Bars & Seal Dietitian Evaluation Card -->
-          <div class="bg-white rounded-2xl border border-slate-200/70 shadow-xs p-5 space-y-4">
-            <h3 class="text-sm font-bold text-slate-900">📊 三大營養素達標評估</h3>
-            <div class="space-y-3 text-xs">
-              <div>
-                <div class="flex justify-between mb-1"><span class="font-semibold text-slate-700">優質蛋白質</span><span id="nutriProteinPct" class="font-bold text-[#4A6B8C]">0%</span></div>
-                <div class="w-full h-2.5 rounded-full bg-[#EBF1F6] overflow-hidden"><div id="nutriProteinBar" class="h-full bg-[#6B8CAE] rounded-full transition-all duration-300" style="width:0%"></div></div>
-              </div>
-              <div>
-                <div class="flex justify-between mb-1"><span class="font-semibold text-slate-700">優質碳水化合物</span><span id="nutriCarbPct" class="font-bold text-[#9A6836]">0%</span></div>
-                <div class="w-full h-2.5 rounded-full bg-[#FBF3EB] overflow-hidden"><div id="nutriCarbBar" class="h-full bg-[#D4A373] rounded-full transition-all duration-300" style="width:0%"></div></div>
-              </div>
-              <div>
-                <div class="flex justify-between mb-1"><span class="font-semibold text-slate-700">膳食纖維／蔬果</span><span id="nutriFiberPct" class="font-bold text-[#4F7060]">0%</span></div>
-                <div class="w-full h-2.5 rounded-full bg-[#ECF3EF] overflow-hidden"><div id="nutriFiberBar" class="h-full bg-[#7A9A8B] rounded-full transition-all duration-300" style="width:0%"></div></div>
-              </div>
+          <div class="bg-white rounded-2xl border border-slate-200/70 shadow-xs p-5 space-y-3">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-slate-800">💧 快速飲水紀錄</span>
+              <span id="waterCountLabel" class="text-[#4A7C9B]">0 / 8 杯</span>
             </div>
-
-            <!-- Little White Seal Dietitian Card -->
-            <div class="p-4 rounded-2xl bg-[#F8F9FA] border border-slate-200/80 flex items-start gap-3">
-              <div class="w-9 h-9 rounded-xl bg-[#ECF3EF] text-[#4F7060] flex items-center justify-center shrink-0 text-base">🦭</div>
-              <div>
-                <div class="text-xs font-bold text-slate-900 mb-0.5">小白海豹營養師評價卡</div>
-                <p id="sealDietitianText" class="text-xs text-slate-600 leading-relaxed"></p>
-              </div>
-            </div>
+            <div id="waterCupsGrid" class="grid grid-cols-8 gap-1.5"></div>
+            <button id="tabWaterQuick250Btn" type="button" class="w-full min-h-[44px] rounded-xl bg-[#EDF2F6] hover:bg-[#dfe8f0] text-[#4A7C9B] text-xs font-bold transition-colors">💧 +250ml（一杯水）</button>
           </div>
         </div>
       </div>
@@ -1121,7 +1045,7 @@
           <!-- Card A: Meals & Protein -->
           <div id="accCardMeals" data-acc="meals" class="nutri-acc-card cursor-pointer bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-2xs hover:shadow-md transition-all flex items-center justify-between gap-3">
             <div class="min-w-0">
-              <div class="text-sm font-bold text-slate-900 dark:text-white">🍽️ 今日三餐與蛋白質</div>
+              <div class="text-sm font-bold text-slate-900 dark:text-white">🍽️ 今日三餐與飲水</div>
               <div id="cardASummary" class="text-xs text-slate-500 dark:text-slate-400 mt-1">已記錄 0 餐 ｜ 蛋白質 0/75g</div>
             </div>
             <span id="accArrowMeals" class="text-slate-400 text-sm transition-transform shrink-0">▾</span>
@@ -1164,161 +1088,52 @@
         </div>
 
         <!-- Tier 3: Accordion Panels (Only 1 visible at a time) -->
-        <!-- Panel A: Meals, Protein, Schedule Context & Evaluation -->
+        <!-- Panel A: Simple 3-Meal Direct Inputs + Hydration Quick Bar -->
         <div id="accPanelMeals" class="nutri-acc-panel hidden space-y-4">
-          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/70 dark:border-slate-800 shadow-xs p-5 space-y-3.5">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 space-y-4">
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <div class="flex items-center gap-2">
-                <h2 class="text-sm font-bold text-slate-900 dark:text-white">📅 今日行程情境飲食與喝水策略</h2>
-                <span id="contextAutoDetectBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EBF1F6] text-[#36516E]">自動偵測課表</span>
-              </div>
-              <button id="contextResetAutoBtn" type="button" class="text-[11px] font-semibold text-[#6B8CAE] hover:underline">🔄 恢復自動偵測</button>
-            </div>
-            <div id="scheduleContextPills" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <button type="button" data-ctx="exam" class="ctx-mode-btn min-h-[38px] px-3 py-1.5 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs font-bold transition-colors text-left">🚨 重要考試／報告／滿堂日</button>
-              <button type="button" data-ctx="home" class="ctx-mode-btn min-h-[38px] px-3 py-1.5 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs font-bold transition-colors text-left">🏠 在家／宿舍自主讀書日</button>
-              <button type="button" data-ctx="normal" class="ctx-mode-btn min-h-[38px] px-3 py-1.5 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs font-bold transition-colors text-left">🏫 一般上課日</button>
-            </div>
-            <div id="scheduleContextAdviceCard" class="p-3.5 rounded-2xl bg-[#F8F9FA] dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 space-y-1.5 text-xs">
-              <div id="scheduleContextTitle" class="font-bold text-slate-900 dark:text-white"></div>
-              <p id="scheduleContextDietText" class="text-slate-700 dark:text-slate-200 leading-relaxed"></p>
-              <p id="scheduleContextWaterText" class="text-[#36516E] dark:text-sky-300 font-semibold leading-relaxed"></p>
-            </div>
-          </div>
-
-          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/70 dark:border-slate-800 shadow-xs p-5 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <h2 class="text-sm font-bold text-slate-900 dark:text-white">🥩 今日蛋白質目標與進度</h2>
-              <div class="flex items-center gap-1 text-xs">
-                <span class="text-slate-400">目標</span>
-                <input id="proteinGoalInput" type="number" min="30" max="250" step="5" value="75" class="w-16 px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-[#F8F9FA] dark:bg-slate-800 font-bold text-slate-800 dark:text-slate-100 text-right" />
-                <span class="text-slate-400">g</span>
-              </div>
-            </div>
-            <div class="flex items-baseline justify-between gap-2">
-              <div class="text-xl font-extrabold text-[#4338CA] dark:text-indigo-300 tabular-nums">
-                <span id="proteinGCurrent">0</span><span class="text-xs font-semibold text-slate-400"> / <span id="proteinGGoalLabel">75</span>g</span>
-              </div>
-              <span id="proteinStatusLabel" class="text-xs font-bold text-[#4338CA]">0%・還差 75g</span>
-            </div>
-            <div class="w-full h-3 rounded-full bg-[#EEF2FF] dark:bg-slate-800 overflow-hidden">
-              <div id="proteinProgressBar" class="h-full bg-[#6366F1] rounded-full transition-all duration-300" style="width: 0%"></div>
-            </div>
-          </div>
-
-          <!-- Open Food Facts Real Nutrition Database Search & Verified Local Cache -->
-          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/70 dark:border-slate-800 shadow-xs p-5 space-y-3.5">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div>
-                <h2 class="text-sm font-bold text-[#1E293B] dark:text-white">🔍 查詢公開營養資料庫（Open Food Facts）</h2>
-                <p class="text-[11px] text-[#64748B]">即時連線查詢真實食品每 100g 蛋白質與熱量，免人工猜測</p>
-              </div>
-              <a href="https://consumer.fda.gov.tw/Food/TFND.aspx?nodeID=178" target="_blank" rel="noopener noreferrer" class="min-h-[36px] inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-[#EDF2F6] hover:bg-[#dfe8f0] text-[#4A7C9B] text-[11px] font-bold transition-colors">
-                🔗 衛福部食藥署食品營養資料庫
-              </a>
-            </div>
-            <div class="flex items-center gap-2">
-              <input id="offSearchInput" type="text" placeholder="輸入食材查詢（如：藍莓、無糖豆漿、雞胸肉、希臘優格）" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6F7F9] dark:bg-slate-800 text-xs focus:outline-none" />
-              <button id="offSearchBtn" type="button" class="px-4 py-2 rounded-xl bg-[#4A7C9B] hover:bg-[#3B6682] text-white text-xs font-bold shrink-0 transition-colors">🔍 搜尋</button>
-            </div>
-            <div id="offSearchStatus" class="hidden text-xs text-[#64748B]"></div>
-            <div id="offResultsList" class="space-y-2 max-h-56 overflow-y-auto soft-scroll"></div>
-
-            <!-- Selected Food Gram Converter -->
-            <div id="offSelectedFoodBox" class="hidden p-3.5 rounded-xl bg-[#EDF3F1]/75 dark:bg-slate-800 border border-[#5F8D7E]/40 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span id="offSelectedName" class="text-xs font-bold text-[#1E293B] dark:text-white truncate"></span>
-                <span id="offSelectedBase" class="text-[11px] text-[#5F8D7E] font-semibold shrink-0"></span>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-xs text-[#64748B] shrink-0">實際份量</span>
-                  <input id="offGramsInput" type="number" min="1" max="2000" step="5" value="100" class="w-20 px-2 py-1.5 rounded-lg border border-slate-200 bg-white dark:bg-slate-900 text-xs font-bold text-right" />
-                  <span class="text-xs text-[#64748B]">g</span>
-                </div>
-                <select id="offMealTargetSelect" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white dark:bg-slate-900 text-xs font-semibold">
-                  <option value="breakfast">加入：🌅 早餐</option>
-                  <option value="lunch">加入：☀️ 午餐</option>
-                  <option value="dinner">加入：🌙 晚餐</option>
-                  <option value="snack">加入：🍎 點心</option>
-                </select>
-                <div id="offScaledPreview" class="text-xs font-bold text-[#4A7C9B] text-right">蛋白質 0g</div>
-              </div>
-              <button id="offAddFoodBtn" type="button" class="w-full min-h-[44px] rounded-xl bg-[#5F8D7E] hover:bg-[#4e7769] text-white text-xs font-bold transition-colors">
-                ➕ 換算加入今日攝取並快取至本地資料庫
-              </button>
-            </div>
-
-            <!-- Local Verified Cache -->
-            <div class="space-y-1.5 pt-1 border-t border-slate-100 dark:border-slate-800">
-              <div class="text-[11px] font-bold text-[#64748B]">📦 本地已驗證食材庫（免聯網秒選）</div>
-              <div id="verifiedFoodsCacheList" class="flex flex-wrap gap-1.5"></div>
-            </div>
-
-            <!-- Today's Logged Verified Foods -->
-            <div id="todayLoggedFoodsWrap" class="hidden space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
-              <div class="text-[11px] font-bold text-[#1E293B] dark:text-slate-200">📋 今日實測食材累計明細</div>
-              <div id="todayLoggedFoodsList" class="space-y-1.5"></div>
-            </div>
-          </div>
-
-          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/70 dark:border-slate-800 shadow-xs p-5 space-y-4">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div>
-                <h2 class="text-sm font-bold text-slate-900 dark:text-white">🍽️ 早／午／晚餐（＋點心）紀錄</h2>
-                <p class="text-[11px] text-slate-400">點選快捷食材標籤可累加份數（如 *2），自動計算蛋白質</p>
+                <h2 class="text-sm font-bold text-[#1E293B] dark:text-white">🍽️ 今日三餐與飲水紀錄</h2>
+                <span id="mealsCountBadge" class="px-2.5 py-0.5 rounded-full bg-[#EDF3F1] text-[#2F5241] text-xs font-bold">已記 0/3 餐</span>
               </div>
               <div class="flex items-center gap-1.5">
-                <button id="mealPrevDayBtn" type="button" class="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-[#F8F9FA] dark:bg-slate-800 text-xs font-semibold">◀</button>
-                <input id="mealRecordDateInput" type="date" class="px-2.5 py-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8F9FA] dark:bg-slate-800 text-xs font-bold" />
-                <button id="mealTodayBtn" type="button" class="px-2.5 py-1 rounded-lg bg-[#ECF3EF] text-[#3B594B] text-xs font-bold">今天</button>
-                <button id="mealNextDayBtn" type="button" class="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-[#F8F9FA] dark:bg-slate-800 text-xs font-semibold">▶</button>
+                <button id="mealPrevDayBtn" type="button" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-[#F6F7F9] dark:bg-slate-800 text-xs font-semibold">◀</button>
+                <input id="mealRecordDateInput" type="date" class="px-2.5 py-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6F7F9] dark:bg-slate-800 text-xs font-bold" />
+                <button id="mealTodayBtn" type="button" class="px-2.5 py-1 rounded-lg bg-[#EDF3F1] text-[#2F5241] text-xs font-bold">今天</button>
+                <button id="mealNextDayBtn" type="button" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-[#F6F7F9] dark:bg-slate-800 text-xs font-semibold">▶</button>
               </div>
             </div>
 
-            <div class="space-y-3">
-              <div class="p-3 rounded-xl bg-[#F8F9FA] dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 space-y-1.5">
-                <label for="mealBreakfastInput" class="block text-xs font-bold text-slate-700 dark:text-slate-200">🌅 早餐</label>
-                <input id="mealBreakfastInput" type="text" placeholder="輸入早餐內容（例如：無糖豆漿、水煮蛋、地瓜）" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs" />
-                <div class="meal-quick-tags flex flex-wrap gap-1 pt-0.5" data-target="mealBreakfastInput"></div>
-              </div>
-              <div class="p-3 rounded-xl bg-[#F8F9FA] dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 space-y-1.5">
-                <label for="mealLunchInput" class="block text-xs font-bold text-slate-700 dark:text-slate-200">☀️ 午餐</label>
-                <input id="mealLunchInput" type="text" placeholder="輸入午餐內容（例如：雞胸肉、燙青菜、五穀飯）" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs" />
-                <div class="meal-quick-tags flex flex-wrap gap-1 pt-0.5" data-target="mealLunchInput"></div>
-              </div>
-              <div class="p-3 rounded-xl bg-[#F8F9FA] dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 space-y-1.5">
-                <label for="mealDinnerInput" class="block text-xs font-bold text-slate-700 dark:text-slate-200">🌙 晚餐</label>
-                <input id="mealDinnerInput" type="text" placeholder="輸入晚餐內容（例如：毛豆、燕麥／洋車前子殼）" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs" />
-                <div class="meal-quick-tags flex flex-wrap gap-1 pt-0.5" data-target="mealDinnerInput"></div>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
-                <div class="sm:col-span-7">
-                  <label for="mealSnackInput" class="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">🍎 點心／飲品（選填）</label>
-                  <input id="mealSnackInput" type="text" placeholder="例如：無糖優格、芭樂" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8F9FA] dark:bg-slate-800 text-xs" />
+            <!-- Compact Water Bar inside Panel A -->
+            <div class="p-3.5 rounded-xl bg-[#F6F7F9] dark:bg-slate-800 flex items-center justify-between gap-3">
+              <div class="flex-1 space-y-1.5 min-w-0">
+                <div class="flex items-center justify-between text-xs font-bold">
+                  <span class="text-[#1E293B] dark:text-white">💧 今日飲水</span>
+                  <span id="panelAMiniWaterLabel" class="text-[#4A7C9B] tabular-nums">飲水 0 / 2000 ml</span>
                 </div>
-                <div class="sm:col-span-5">
-                  <div class="text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">飽足感自評</div>
-                  <div id="mealFullnessPills" class="flex items-center gap-1.5">
-                    <button type="button" data-fullness="剛好" class="fullness-btn flex-1 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs font-semibold">剛好</button>
-                    <button type="button" data-fullness="偏少" class="fullness-btn flex-1 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs font-semibold">偏少</button>
-                    <button type="button" data-fullness="偏撐" class="fullness-btn flex-1 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs font-semibold">偏撐</button>
-                  </div>
+                <div class="w-full h-2 rounded-full bg-white dark:bg-slate-700 overflow-hidden">
+                  <div id="panelAMiniWaterBar" class="h-full bg-[#4A7C9B] rounded-full transition-all duration-300" style="width: 0%"></div>
                 </div>
               </div>
+              <button id="panelAQuick250Btn" type="button" class="min-h-[44px] px-3.5 rounded-xl bg-[#4A7C9B] hover:bg-[#3B6682] text-white text-xs font-bold shrink-0 transition-colors">💧 +250ml</button>
             </div>
 
-            <button id="saveMealRecordBtn" type="button" class="w-full py-2.5 rounded-xl bg-[#7A9A8B] hover:bg-[#698879] text-white text-xs font-bold transition-colors">
-              💾 儲存今日三餐紀錄
-            </button>
-
-            <div id="mealWaterEvalBox" class="p-4 rounded-2xl bg-[#ECF3EF]/60 dark:bg-slate-800/80 border border-[#7A9A8B]/40 space-y-2.5">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <span class="text-xs font-bold text-slate-900 dark:text-white">📊 今日營養、運動與腸道綜合評估</span>
-                <div id="mealMacroBadges" class="flex flex-wrap gap-1.5"></div>
+            <!-- 3 Independent Direct-Input Meal Rows (Auto-Save on Blur / Enter) -->
+            <div class="space-y-2.5">
+              <div class="flex items-center gap-2.5">
+                <label for="mealBreakfastInput" class="w-20 shrink-0 text-xs font-bold text-[#1E293B] dark:text-slate-200">🌅 早餐</label>
+                <input id="mealBreakfastInput" type="text" placeholder="例如：燕麥、水煮蛋..." class="flex-1 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6F7F9] dark:bg-slate-800 text-xs focus:outline-none focus:border-[#4A7C9B]" />
               </div>
-              <p id="mealWaterEvalText" class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+              <div class="flex items-center gap-2.5">
+                <label for="mealLunchInput" class="w-20 shrink-0 text-xs font-bold text-[#1E293B] dark:text-slate-200">☀️ 午餐</label>
+                <input id="mealLunchInput" type="text" placeholder="例如：雞胸肉、青菜..." class="flex-1 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6F7F9] dark:bg-slate-800 text-xs focus:outline-none focus:border-[#4A7C9B]" />
+              </div>
+              <div class="flex items-center gap-2.5">
+                <label for="mealDinnerInput" class="w-20 shrink-0 text-xs font-bold text-[#1E293B] dark:text-slate-200">🌙 晚餐</label>
+                <input id="mealDinnerInput" type="text" placeholder="例如：毛豆、地瓜..." class="flex-1 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6F7F9] dark:bg-slate-800 text-xs focus:outline-none focus:border-[#4A7C9B]" />
+              </div>
             </div>
+            <p class="text-[11px] text-[#64748B]">打字後點選空白處或按 Enter 鍵即自動保存並同步雲端 ✨</p>
           </div>
           <button type="button" class="nutri-done-collapse-btn w-full min-h-[44px] rounded-xl bg-[#F6F7F9] hover:bg-slate-200 text-[#64748B] text-xs font-semibold">完成並收起 ▴</button>
         </div>
@@ -1376,14 +1191,163 @@
           <button type="button" class="nutri-done-collapse-btn w-full min-h-[44px] rounded-xl bg-[#F6F7F9] hover:bg-slate-200 text-[#64748B] text-xs font-semibold">完成並收起 ▴</button>
         </div>
 
-        <!-- Panel D: Gut Health & Probiotic + Fiber Advice -->
+        <!-- Panel D: Gut Health & Dynamic GI Transit Tracker -->
         <div id="accPanelGut" class="nutri-acc-panel hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/70 dark:border-slate-800 shadow-xs p-5 space-y-4">
-          <h2 class="text-sm font-bold text-slate-900 dark:text-white">🌿 腸道健康與益生菌追蹤</h2>
-          <div id="gutStatusPills" class="grid grid-cols-3 gap-2">
-            <button type="button" data-gut="✨ 順暢舒適" class="gut-status-btn py-2.5 px-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs font-semibold text-center">✨ 順暢舒適</button>
-            <button type="button" data-gut="🎈 輕微脹氣" class="gut-status-btn py-2.5 px-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs font-semibold text-center">🎈 輕微脹氣</button>
-            <button type="button" data-gut="🧱 有點卡卡" class="gut-status-btn py-2.5 px-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs font-semibold text-center">🧱 有點卡卡</button>
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white">🦠 腸道動態消化追蹤與補充時機</h2>
+            <span id="gutNowClockBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#F6F7F9] dark:bg-slate-800 text-slate-500"></span>
           </div>
+
+          <!-- 3 Key Life Context Pills (Auto-detected + Manual Override, resets daily) -->
+          <div id="gutContextBar" class="p-3 rounded-2xl bg-[#F6F7F9] dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300">📅 今日行程情境連動（自動偵測／可手動補標）</span>
+              <button type="button" id="gutContextAutoResetBtn" class="text-[10px] font-semibold text-[#4A7C9B] hover:underline">重設為自動</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div id="gutCtxCardExercise" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 space-y-1.5">
+                <button type="button" data-gut-ctx="exercise" class="gut-ctx-toggle w-full flex items-center justify-between text-left text-xs font-bold">
+                  <span>🏃 今日運動</span>
+                  <span id="gutCtxBadgeExercise" class="text-[10px] px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">未偵測</span>
+                </button>
+                <div id="gutCtxTimeWrapExercise" class="hidden flex items-center gap-1.5">
+                  <span class="text-[10px] text-slate-400">時段</span>
+                  <input id="gutCtxTimeExercise" data-gut-ctx-time="exercise" type="time" class="gut-ctx-time-input flex-1 min-h-[28px] px-1.5 py-0.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-[#F8F9FA] dark:bg-slate-800 text-[11px] font-semibold" />
+                </div>
+              </div>
+              <div id="gutCtxCardSedentary" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 space-y-1.5">
+                <button type="button" data-gut-ctx="sedentary" class="gut-ctx-toggle w-full flex items-center justify-between text-left text-xs font-bold">
+                  <span>🪑 久坐 ≥2h</span>
+                  <span id="gutCtxBadgeSedentary" class="text-[10px] px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">未偵測</span>
+                </button>
+                <div id="gutCtxTimeWrapSedentary" class="hidden flex items-center gap-1.5">
+                  <span class="text-[10px] text-slate-400">開始</span>
+                  <input id="gutCtxTimeSedentary" data-gut-ctx-time="sedentary" type="time" class="gut-ctx-time-input flex-1 min-h-[28px] px-1.5 py-0.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-[#F8F9FA] dark:bg-slate-800 text-[11px] font-semibold" />
+                </div>
+              </div>
+              <div id="gutCtxCardExam" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 space-y-1.5">
+                <button type="button" data-gut-ctx="exam" class="gut-ctx-toggle w-full flex items-center justify-between text-left text-xs font-bold">
+                  <span>🎤 報告/考試</span>
+                  <span id="gutCtxBadgeExam" class="text-[10px] px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500">未偵測</span>
+                </button>
+                <div id="gutCtxTimeWrapExam" class="hidden flex items-center gap-1.5">
+                  <span class="text-[10px] text-slate-400">時間</span>
+                  <input id="gutCtxTimeExam" data-gut-ctx-time="exam" type="time" class="gut-ctx-time-input flex-1 min-h-[28px] px-1.5 py-0.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-[#F8F9FA] dark:bg-slate-800 text-[11px] font-semibold" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Morning Bowel Movement Golden Rhythm Row -->
+          <div id="gutBmRhythmCard" class="p-3.5 rounded-2xl bg-[#F8F9FA] dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div id="gutBmHintText" class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed flex-1"></div>
+            <button type="button" id="gutBmToggleBtn" class="shrink-0 min-h-[38px] px-3.5 py-2 rounded-xl border border-[#5F8D7E] bg-white dark:bg-slate-900 text-[#2F5241] dark:text-emerald-300 text-xs font-bold transition-colors hover:bg-[#ECF3EF]">✓ 今日已順暢排便</button>
+          </div>
+
+          <!-- 3 Supplement Time Logging Rows -->
+          <div class="space-y-2.5">
+            <div class="p-3 rounded-2xl bg-[#F8F9FA] dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-xs font-bold text-slate-800 dark:text-slate-100">🌾 洋車前子</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-sup-now="psyllium" class="gut-sup-now-btn min-h-[34px] px-2.5 py-1 rounded-lg bg-[#5F8D7E] hover:bg-[#4E796B] text-white text-[11px] font-bold transition-colors">✓ 剛剛吃了</button>
+                  <input id="gutTimePsyllium" data-sup-time="psyllium" type="time" class="gut-sup-time-input min-h-[34px] px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-200" />
+                  <button type="button" data-sup-clear="psyllium" title="清除時間" class="gut-sup-clear-btn min-h-[34px] px-2 rounded-lg text-[11px] text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30">✕</button>
+                </div>
+              </div>
+              <div id="gutTransitPsyllium" class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">尚未紀錄今日食用時間。</div>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-[#F8F9FA] dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-xs font-bold text-slate-800 dark:text-slate-100">🥣 無糖優格</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-sup-now="yogurt" class="gut-sup-now-btn min-h-[34px] px-2.5 py-1 rounded-lg bg-[#4A7C9B] hover:bg-[#3B6884] text-white text-[11px] font-bold transition-colors">✓ 剛剛吃了</button>
+                  <input id="gutTimeYogurt" data-sup-time="yogurt" type="time" class="gut-sup-time-input min-h-[34px] px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-200" />
+                  <button type="button" data-sup-clear="yogurt" title="清除時間" class="gut-sup-clear-btn min-h-[34px] px-2 rounded-lg text-[11px] text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30">✕</button>
+                </div>
+              </div>
+              <div id="gutTransitYogurt" class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">尚未紀錄今日食用時間。</div>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-[#F8F9FA] dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-xs font-bold text-slate-800 dark:text-slate-100">💊 益生菌</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-sup-now="probiotic" class="gut-sup-now-btn min-h-[34px] px-2.5 py-1 rounded-lg bg-[#5F8D7E] hover:bg-[#4E796B] text-white text-[11px] font-bold transition-colors">✓ 剛剛吃了</button>
+                  <input id="gutTimeProbiotic" data-sup-time="probiotic" type="time" class="gut-sup-time-input min-h-[34px] px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-200" />
+                  <button type="button" data-sup-clear="probiotic" title="清除時間" class="gut-sup-clear-btn min-h-[34px] px-2 rounded-lg text-[11px] text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30">✕</button>
+                </div>
+              </div>
+              <div id="gutTransitProbiotic" class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">尚未紀錄今日食用時間。</div>
+            </div>
+          </div>
+
+          <!-- Daily Dietary Fiber Target % Quick-Select Row -->
+          <div id="gutFiberPctRow" class="p-3 rounded-2xl bg-[#F8F9FA] dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-100">🥬 飲食纖維量</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-fiber-pct="25" title="約 6–7g，少蔬果／外食偏精緻" class="gut-fiber-btn min-h-[32px] px-3 py-1 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 transition-colors">25%</button>
+                <button type="button" data-fiber-pct="50" title="約 12–15g，有吃到 1–2 份蔬菜或地瓜／燕麥" class="gut-fiber-btn min-h-[32px] px-3 py-1 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 transition-colors">50%</button>
+                <button type="button" data-fiber-pct="100" title="約 25–30g，足量深綠葉菜＋全穀／高纖水果達標" class="gut-fiber-btn min-h-[32px] px-3 py-1 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 transition-colors">100%</button>
+              </div>
+            </div>
+            <div id="gutFiberPctDesc" class="text-[11px] text-slate-500 dark:text-slate-400"></div>
+          </div>
+
+          <!-- Estimated Bowel Urge Arrival Window Card -->
+          <div id="gutUrgePredictCard" class="p-3.5 rounded-2xl bg-[#EEF5F9] dark:bg-slate-800/80 border border-[#4A7C9B]/30 space-y-1.5 text-xs text-slate-700 dark:text-slate-200 leading-relaxed"></div>
+
+          <!-- Tomorrow Bowel Movement Reverse Scheduler Card -->
+          <div id="gutReversePlannerCard" class="p-4 rounded-2xl bg-[#F6F7F9] dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-xs font-bold text-slate-900 dark:text-white">🎯 明日便意時間反推器（逆向排程）</span>
+              <span id="gutReverseTransitBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[#4A7C9B]">推進基準 12h</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">希望明天幾點排便？</span>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button type="button" data-target-bm="07:15" class="gut-target-bm-btn min-h-[30px] px-2.5 py-1 rounded-xl border border-slate-200 bg-white text-[11px] font-bold text-slate-700 transition-colors">07:15 早八前</button>
+                <button type="button" data-target-bm="08:00" class="gut-target-bm-btn min-h-[30px] px-2.5 py-1 rounded-xl border border-slate-200 bg-white text-[11px] font-bold text-slate-700 transition-colors">08:00 標準</button>
+                <button type="button" data-target-bm="09:30" class="gut-target-bm-btn min-h-[30px] px-2.5 py-1 rounded-xl border border-slate-200 bg-white text-[11px] font-bold text-slate-700 transition-colors">09:30 從容</button>
+                <input id="gutTargetBmTimeInput" type="time" value="07:45" class="min-h-[30px] px-2 py-0.5 rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs font-bold text-slate-700 dark:text-slate-200" />
+              </div>
+            </div>
+            <div id="gutReverseTimelineBody" class="space-y-2 text-xs text-slate-700 dark:text-slate-200 leading-relaxed"></div>
+            <button type="button" id="gutApplyReversePlanBtn" class="w-full min-h-[38px] px-3 py-2 rounded-xl bg-[#4A7C9B] hover:bg-[#3B6682] text-white text-xs font-bold transition-colors">✨ 一鍵套用今日逆向排程提醒至待辦</button>
+          </div>
+
+          <!-- Collapsible Afternoon / Evening Emergency Rescue Plan -->
+          <div id="gutEmergencyRescueBox" class="rounded-2xl bg-[#F6F7F9] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 overflow-hidden">
+            <button type="button" id="gutEmergencyToggleBtn" class="w-full px-3.5 py-2.5 flex items-center justify-between text-left text-xs font-bold text-slate-800 dark:text-slate-100 hover:bg-slate-100/70 dark:hover:bg-slate-800 transition-colors">
+              <span id="gutEmergencyHeaderTitle">⚡ 下午／晚上應急啟動方案</span>
+              <span id="gutEmergencyChevron" class="text-[11px] text-slate-400">▴</span>
+            </button>
+            <div id="gutEmergencyBody" class="px-3.5 pb-3.5 pt-1 space-y-2.5 text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
+              <div class="p-3 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-700 space-y-1.5">
+                <div class="font-bold text-[#4A7C9B] dark:text-sky-300">☀️ 下午應急啟動（14:00 – 17:30 下課空檔）</div>
+                <ol class="list-decimal pl-4 space-y-1 text-[11px] text-slate-600 dark:text-slate-300">
+                  <li><b>溫水＋洋車前子補充</b>（若今日尚未吃且距離晚餐／運動超過 90 分鐘）：喝 350ml 溫開水搭配洋車前子，增加糞便體積與含水量。</li>
+                  <li><b>久坐解除＋腹式呼吸／快走 15 分鐘</b>：下課後起身快走或順時針輕揉腹部（繞肚臍順時針畫圈 3 分鐘），刺激大腸蠕動推進。</li>
+                  <li><b>午後優格組合</b>：吃無糖優格搭配奇異果或藍莓（果膠＋有機酸溫和刺激腸道）。</li>
+                </ol>
+              </div>
+              <div class="p-3 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-700 space-y-1.5">
+                <div class="font-bold text-[#5F8D7E] dark:text-emerald-300">🌙 晚上應急啟動（19:30 – 21:30 睡前放鬆期）</div>
+                <ol class="list-decimal pl-4 space-y-1 text-[11px] text-slate-600 dark:text-slate-300">
+                  <li><b>晚餐後溫熱飲＋高纖蔬菜</b>：晚餐多攝取深綠色葉菜（地瓜葉、菠菜）與足量水分，避免高油炸物拖慢排空。</li>
+                  <li><b>睡前抱膝排氣與腹部熱敷</b>：洗澡後仰臥抱雙膝靠胸 30 秒 × 3 組，放鬆骨盆底肌並促進晚間便意。</li>
+                  <li><b>睡前 1 小時益生菌定殖</b>：搭配常溫水補充益生菌，協助夜間腸道菌叢調整，為隔天早晨鋪路。</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Optimal Supplement Timing Card -->
+          <div id="gutOptimalTimingCard" class="p-3.5 rounded-2xl bg-[#ECF3EF]/70 dark:bg-slate-800 border border-[#7A9A8B]/30 space-y-2 text-xs text-slate-700 dark:text-slate-200 leading-relaxed"></div>
+
+
           <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#ECF3EF]/70 dark:bg-slate-800 border border-[#7A9A8B]/30 cursor-pointer">
             <input id="probioticDoneCheckbox" type="checkbox" class="w-4 h-4 accent-[#7A9A8B] rounded" />
             <span class="text-xs font-bold text-[#2F5241] dark:text-emerald-300">💊 今日已吃益生菌</span>
@@ -1478,6 +1442,28 @@
               </span>
             </button>
             <button type="button" class="settings-done-collapse w-full min-h-[44px] rounded-xl bg-[#F6F7F9] text-[#64748B] text-xs font-semibold">完成並收起 ▴</button>
+          </div>
+        </div>
+
+        <!-- Read-Only 7-Day Health & Bowel Review Table (Only inside Settings Modal) -->
+        <div class="rounded-2xl border border-slate-200/80 dark:border-slate-700 bg-[#F6F7F9] dark:bg-slate-800/70 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-xs font-bold text-[#1E293B] dark:text-white">📊 最近 7 天飲水・纖維與排便紀錄唯讀回顧表</span>
+            <span id="settings7DaySummaryText" class="text-[11px] font-semibold text-[#2F5241] dark:text-emerald-300">近 7 日達標：飲水達標 0/7 天 ｜ 順暢排便 0/7 天</span>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-slate-200/80 dark:border-slate-700 bg-white dark:bg-slate-900">
+            <table class="w-full text-left border-collapse text-[11px]">
+              <thead>
+                <tr class="bg-[#F6F7F9] dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-slate-700">
+                  <th class="py-2 px-2.5 font-bold">日期</th>
+                  <th class="py-2 px-2 font-bold">💧 飲水</th>
+                  <th class="py-2 px-2 font-bold">🥬 纖維</th>
+                  <th class="py-2 px-2 font-bold">🦠 補給</th>
+                  <th class="py-2 px-2.5 font-bold">🚽 排便</th>
+                </tr>
+              </thead>
+              <tbody id="settings7DayHistoryTbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -1597,10 +1583,7 @@
       const DAILY_NUTRITION_KEY = 'campusflow_daily_nutrition_v1';
       const SNAPSHOTS_KEY = 'uniflow_auto_snapshots';
       const MEAL_QUICK_TAGS = ['燕麥／洋車前子殼', '水煮蛋', '雞胸肉', '毛豆', '無糖優格', '益生菌', '無糖豆漿', '豆腐', '地瓜', '燙青菜／葉菜', '外食便當／清湯'];
-      const VERIFIED_FOODS_KEY = 'campusflow_verified_foods_v1';
-      let verifiedFoodsCache = [];
-      let offSearchResults = [];
-      let selectedOffFood = null;
+      const DAILY_HISTORY_KEY = 'uniflow_daily_history';
       let dailyNutritionState = { waterGoalMl: 2000, proteinGoalG: 75, days: {} };
       let activeMealDateKey = '';
       let manualScheduleContext = null; // null = auto-detect; 'exam' | 'home' | 'normal'
@@ -1720,22 +1703,48 @@
       let cloudConfig = { url: '', token: '' };
       let cloudSyncTimer = null;
 
-      function loadVerifiedFoods() {
+      function archiveDayToHistory(dateKey) {
+        if (!dateKey) return;
         try {
-          const raw = localStorage.getItem(VERIFIED_FOODS_KEY);
-          const arr = raw ? JSON.parse(raw) : [];
-          verifiedFoodsCache = Array.isArray(arr) ? arr : [];
-        } catch (e) { verifiedFoodsCache = []; }
-      }
-
-      function saveVerifiedFoods() {
-        try {
-          localStorage.setItem(VERIFIED_FOODS_KEY, JSON.stringify(verifiedFoodsCache.slice(0, 40)));
+          const d = dailyNutritionState.days && dailyNutritionState.days[dateKey];
+          if (!d) return;
+          const m = d.meals || {};
+          const gs = d.gutSupplements || {};
+          const supIcons = [
+            gs.psyllium ? '🌾' : '',
+            gs.yogurt ? '🥣' : '',
+            (gs.probiotic || d.probioticDone) ? '💊' : ''
+          ].filter(Boolean).join('');
+          const hasGut = Boolean(supIcons || d.bmDone);
+          const hasAny = (m.breakfast || '').trim() || (m.lunch || '').trim() || (m.dinner || '').trim() || (Number(d.waterMl) || 0) > 0 || hasGut;
+          if (!hasAny) return;
+          const raw = localStorage.getItem(DAILY_HISTORY_KEY);
+          const hist = raw ? JSON.parse(raw) : {};
+          hist[dateKey] = {
+            date: dateKey,
+            waterMl: Number(d.waterMl) || 0,
+            fiberPct: [25, 50, 100].includes(Number(d.fiberPct)) ? Number(d.fiberPct) : 25,
+            supplements: supIcons,
+            bowelDone: d.bmDone ? (`✓ ${d.bmTime || '已排便'}`) : '—',
+            breakfast: m.breakfast || '',
+            lunch: m.lunch || '',
+            dinner: m.dinner || '',
+            gutSupplements: { psyllium: gs.psyllium || '', yogurt: gs.yogurt || '', probiotic: gs.probiotic || '' },
+            gutStatus: d.gutStatus || '',
+            bmDone: Boolean(d.bmDone),
+            bmTime: d.bmTime || '',
+            archivedAt: new Date().toISOString()
+          };
+          // Keep most recent 30 days
+          const sortedKeys = Object.keys(hist).sort((a, b) => b.localeCompare(a));
+          if (sortedKeys.length > 30) {
+            sortedKeys.slice(30).forEach(oldK => delete hist[oldK]);
+          }
+          localStorage.setItem(DAILY_HISTORY_KEY, JSON.stringify(hist));
         } catch (e) {}
       }
 
       function loadDailyNutrition() {
-        loadVerifiedFoods();
         try {
           const raw = localStorage.getItem(DAILY_NUTRITION_KEY);
           if (raw) {
@@ -1750,23 +1759,31 @@
           }
         } catch (e) {}
         const todayKey = fmtDateKey(new Date());
+        if (dailyNutritionState.lastActiveDate && dailyNutritionState.lastActiveDate !== todayKey) {
+          archiveDayToHistory(dailyNutritionState.lastActiveDate);
+        }
+        dailyNutritionState.lastActiveDate = todayKey;
         activeMealDateKey = todayKey;
         const todayData = getNutritionDay(todayKey);
         state.waterCups = Math.min(8, Math.round((Number(todayData.waterMl) || 0) / 250));
+        saveDailyNutrition();
       }
 
       let lastAutoDateKey = fmtDateKey(new Date());
       function checkDailyRollover() {
         const todayKey = fmtDateKey(new Date());
         if (todayKey !== lastAutoDateKey) {
+          archiveDayToHistory(lastAutoDateKey);
           lastAutoDateKey = todayKey;
+          dailyNutritionState.lastActiveDate = todayKey;
           activeMealDateKey = todayKey;
           const todayData = getNutritionDay(todayKey);
           state.waterCups = Math.min(8, Math.round((Number(todayData.waterMl) || 0) / 250));
+          saveDailyNutrition();
           saveState(true);
           renderAllActiveViews();
           if (state.activeTab === 'nutrition') renderNutrition();
-          showToast('早安！健康營養中心已自動為你開啟今日全新紀錄 🌿');
+          showToast('早安！昨日三餐已歸檔，今日紀錄已自動開啟新頁 🌿');
         }
       }
 
@@ -1793,151 +1810,31 @@
         if (typeof d.probioticDone !== 'boolean') d.probioticDone = false;
         if (typeof d.bodyStatus !== 'string') d.bodyStatus = '';
         if (!Array.isArray(d.loggedFoods)) d.loggedFoods = [];
+        if (!d.gutSupplements || typeof d.gutSupplements !== 'object') {
+          d.gutSupplements = { psyllium: '', yogurt: '', probiotic: '' };
+        } else {
+          if (typeof d.gutSupplements.psyllium !== 'string') d.gutSupplements.psyllium = '';
+          if (typeof d.gutSupplements.yogurt !== 'string') d.gutSupplements.yogurt = '';
+          if (typeof d.gutSupplements.probiotic !== 'string') d.gutSupplements.probiotic = '';
+        }
+        if (!d.gutContexts || typeof d.gutContexts !== 'object') {
+          d.gutContexts = {
+            exercise: { enabled: null, time: '' },
+            sedentary: { enabled: null, time: '' },
+            exam: { enabled: null, time: '' }
+          };
+        } else {
+          ['exercise', 'sedentary', 'exam'].forEach(k => {
+            if (!d.gutContexts[k] || typeof d.gutContexts[k] !== 'object') {
+              d.gutContexts[k] = { enabled: null, time: '' };
+            }
+          });
+        }
+        if (typeof d.bmDone !== 'boolean') d.bmDone = false;
+        if (typeof d.bmTime !== 'string') d.bmTime = '';
+        if (![25, 50, 100].includes(Number(d.fiberPct))) d.fiberPct = 25;
+        if (!d.targetBmTime || !/^\d{2}:\d{2}$/.test(d.targetBmTime)) d.targetBmTime = '07:45';
         return d;
-      }
-
-      function estimateProteinGrams(combinedText, dateKey) {
-        const d = getNutritionDay(dateKey || activeMealDateKey || fmtDateKey(new Date()));
-        const loggedSum = (d.loggedFoods || []).reduce((acc, f) => acc + (Number(f.proteinG) || 0), 0);
-        return Math.round(loggedSum * 10) / 10;
-      }
-
-      function renderVerifiedFoodsCacheAndLogged() {
-        const cacheBox = document.getElementById('verifiedFoodsCacheList');
-        if (cacheBox) {
-          cacheBox.innerHTML = '';
-          if (verifiedFoodsCache.length === 0) {
-            cacheBox.innerHTML = '<span class="text-[11px] text-[#64748B]">尚未快取食材，請先於上方搜尋 Open Food Facts</span>';
-          } else {
-            verifiedFoodsCache.forEach(food => {
-              const btn = document.createElement('button');
-              btn.type = 'button';
-              btn.className = 'px-2.5 py-1 rounded-full bg-[#F6F7F9] hover:bg-[#EDF2F6] border border-slate-200 text-[11px] font-semibold text-[#1E293B] transition-colors';
-              btn.textContent = `${food.name} (${food.protein100g}g/100g)`;
-              btn.addEventListener('click', () => selectOffFoodForGrams(food));
-              cacheBox.appendChild(btn);
-            });
-          }
-        }
-
-        const d = getNutritionDay(activeMealDateKey);
-        const loggedWrap = document.getElementById('todayLoggedFoodsWrap');
-        const loggedList = document.getElementById('todayLoggedFoodsList');
-        if (loggedWrap && loggedList) {
-          const items = d.loggedFoods || [];
-          loggedWrap.classList.toggle('hidden', items.length === 0);
-          loggedList.innerHTML = '';
-          items.forEach(item => {
-            const row = document.createElement('div');
-            row.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#F6F7F9] dark:bg-slate-800 text-xs';
-            row.innerHTML = `
-              <div class="min-w-0 flex-1">
-                <span class="font-bold text-[#1E293B] dark:text-white truncate">${escapeHtml(item.name)}</span>
-                <span class="text-[#64748B] ml-1.5">${item.grams}g → <strong class="text-[#4A7C9B]">蛋白質 ${item.proteinG}g</strong>・${item.kcal} kcal</span>
-              </div>
-            `;
-            const del = document.createElement('button');
-            del.type = 'button';
-            del.className = 'px-2 py-1 text-slate-400 hover:text-rose-600 text-xs font-bold shrink-0';
-            del.textContent = '✕';
-            del.addEventListener('click', () => {
-              d.loggedFoods = d.loggedFoods.filter(x => x.id !== item.id);
-              saveDailyNutrition();
-              renderDailyHydrationAndMeals();
-            });
-            row.appendChild(del);
-            loggedList.appendChild(row);
-          });
-        }
-      }
-
-      function updateOffScaledPreview() {
-        const preview = document.getElementById('offScaledPreview');
-        const gramsInp = document.getElementById('offGramsInput');
-        if (!preview || !gramsInp || !selectedOffFood) return;
-        const g = Math.max(1, Number(gramsInp.value) || 100);
-        const p = +((selectedOffFood.protein100g * g) / 100).toFixed(1);
-        const k = Math.round((selectedOffFood.kcal100g * g) / 100);
-        preview.textContent = `蛋白質 ${p}g・${k} kcal`;
-      }
-
-      function selectOffFoodForGrams(food) {
-        selectedOffFood = food;
-        const box = document.getElementById('offSelectedFoodBox');
-        const nameEl = document.getElementById('offSelectedName');
-        const baseEl = document.getElementById('offSelectedBase');
-        const gramsInp = document.getElementById('offGramsInput');
-        if (!box || !nameEl || !baseEl || !gramsInp) return;
-        nameEl.textContent = food.name;
-        baseEl.textContent = `每 100g：蛋白質 ${food.protein100g}g / ${food.kcal100g} kcal`;
-        gramsInp.value = 100;
-        box.classList.remove('hidden');
-        updateOffScaledPreview();
-      }
-
-      async function searchOpenFoodFacts(query) {
-        const kw = String(query || '').trim();
-        if (!kw) return;
-        const statusEl = document.getElementById('offSearchStatus');
-        const listEl = document.getElementById('offResultsList');
-        if (!statusEl || !listEl) return;
-        statusEl.classList.remove('hidden');
-        statusEl.textContent = `🔍 正在連線 Open Food Facts 查詢「${kw}」...`;
-        listEl.innerHTML = '';
-
-        const parseProducts = (data) => {
-          const prods = Array.isArray(data && data.products) ? data.products : [];
-          return prods
-            .filter(p => (p.product_name || p.product_name_zh || p.generic_name) && p.nutriments && p.nutriments['proteins_100g'] !== undefined)
-            .slice(0, 5)
-            .map((p, idx) => ({
-              id: 'off_' + (p.code || Date.now() + '_' + idx),
-              name: String(p.product_name_zh || p.product_name || p.generic_name).trim(),
-              protein100g: +(Number(p.nutriments['proteins_100g']) || 0).toFixed(1),
-              kcal100g: Math.round(Number(p.nutriments['energy-kcal_100g']) || 0),
-              fiber100g: +(Number(p.nutriments['fiber_100g']) || 0).toFixed(1),
-              source: 'Open Food Facts 資料庫'
-            }));
-        };
-
-        try {
-          let results = [];
-          try {
-            const twUrl = `https://tw.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(kw)}&search_simple=1&action=process&json=1&page_size=6`;
-            const resTw = await fetch(twUrl);
-            if (resTw.ok) results = parseProducts(await resTw.json());
-          } catch (e) {}
-
-          if (results.length === 0) {
-            const worldUrl = `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(kw)}&search_simple=1&action=process&json=1&page_size=6`;
-            const resW = await fetch(worldUrl);
-            if (resW.ok) results = parseProducts(await resW.json());
-          }
-
-          offSearchResults = results;
-          if (results.length === 0) {
-            statusEl.textContent = `在 Open Food Facts 找不到「${kw}」的完整蛋白質數據，建議換個關鍵字或點擊上方食藥署資料庫核對。`;
-            return;
-          }
-
-          statusEl.textContent = `找到 ${results.length} 筆真實資料庫紀錄（點擊任一筆進行克數換算）：`;
-          results.forEach(item => {
-            const card = document.createElement('button');
-            card.type = 'button';
-            card.className = 'w-full text-left p-3 rounded-xl bg-[#F6F7F9] hover:bg-[#EDF2F6] border border-slate-200/80 flex items-center justify-between gap-2 transition-colors';
-            card.innerHTML = `
-              <div class="min-w-0 flex-1">
-                <div class="text-xs font-bold text-[#1E293B] truncate">${escapeHtml(item.name)}</div>
-                <div class="text-[11px] text-[#64748B] mt-0.5">每 100g：蛋白質 <strong class="text-[#4A7C9B]">${item.protein100g}g</strong> ／ 熱量 ${item.kcal100g} kcal${item.fiber100g > 0 ? ` ／ 纖維 ${item.fiber100g}g` : ''}</div>
-              </div>
-              <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[10px] font-semibold text-[#5F8D7E] shrink-0">${item.source}</span>
-            `;
-            card.addEventListener('click', () => selectOffFoodForGrams(item));
-            listEl.appendChild(card);
-          });
-        } catch (err) {
-          statusEl.textContent = '目前無法連線至 Open Food Facts 資料庫（請確認網路狀態，或直接從下方本地已驗證食材庫挑選）。';
-        }
       }
 
       function getWeeklyExerciseStats() {
@@ -2042,9 +1939,24 @@
         const combined = `${m.breakfast || ''} ${m.lunch || ''} ${m.dinner || ''} ${m.snack || ''}`;
         const hasAnyMeal = combined.trim().length > 0;
 
-        const proteinG = estimateProteinGrams(combined, dateKey);
-        const proteinGap = Math.max(0, proteinGoal - proteinG);
+        const proteinG = 0; const carbG = 0; const fatG = 0; const fiberG = 0; const microTags = []; const totalKcal = 0;
+        const carbGoal = 200;
+        const fatGoal = 55;
+        const fiberGoal = 25;
+        const produceGoal = 3;
+        const produceMatches = combined.match(/葉菜|青菜|蔬菜|藍莓|芭樂|蘋果|水果|沙拉|花椰菜|菇|木耳|奇異果|番茄/g);
+        const produceCount = Math.min(5, (produceMatches ? produceMatches.length : 0) + (fiberG >= 15 ? 1 : 0));
+
+        const proteinGap = 0;
         const proteinPct = Math.round((proteinG / proteinGoal) * 100);
+        const sixDoneCount = [
+          proteinG >= proteinGoal,
+          carbG >= carbGoal * 0.7 || /地瓜|燕麥|飯|麵|吐司/.test(combined),
+          fatG >= fatGoal * 0.6 || /蛋|豆漿|優格|魚|肉|堅果|油/.test(combined),
+          fiberG >= fiberGoal * 0.6 || /葉菜|青菜|燕麥|洋車前子|地瓜/.test(combined),
+          produceCount >= produceGoal,
+          waterMl >= goal
+        ].filter(Boolean).length;
 
         const hasProtein = proteinG > 0 || /蛋|雞胸|毛豆|豆漿|豆腐|魚|肉|牛奶|優格|乳清|起司/.test(combined);
         const hasFiber = /葉菜|青菜|蔬菜|燕麥|洋車前子|地瓜|芭樂|蘋果|菇|木耳|花椰菜|水果|沙拉|高纖/.test(combined);
@@ -2079,6 +1991,7 @@
         }
         return {
           waterMl, goal, proteinG, proteinGoal, proteinGap, proteinPct,
+          carbG, carbGoal, fatG, fatGoal, fiberG, fiberGoal, produceCount, produceGoal, totalKcal, sixDoneCount, microTags,
           hasProtein, hasFiber, hasCarb, hasHighFiberTrigger,
           gutStatus: d.gutStatus, probioticDone: d.probioticDone,
           exStats, hasAnyMeal, meals: m, summary: tips.join(' ')
@@ -2106,6 +2019,790 @@
         });
       }
 
+
+      function formatMinToHHMM(totalMins) {
+        const wrapped = ((totalMins % 1440) + 1440) % 1440;
+        const hh = String(Math.floor(wrapped / 60)).padStart(2, '0');
+        const mm = String(wrapped % 60).padStart(2, '0');
+        return `${hh}:${mm}`;
+      }
+
+      function formatElapsedLabel(mins) {
+        if (mins < 60) return `已過 ${mins} 分鐘`;
+        const h = Math.floor(mins / 60);
+        const m = mins % 60;
+        return m > 0 ? `已過 ${h} 小時 ${m} 分` : `已過 ${h} 小時`;
+      }
+
+      function getGutTransitStatus(kind, timeStr, isToday, nowMins) {
+        if (!timeStr || !/^\d{2}:\d{2}$/.test(timeStr)) {
+          return { html: '<span class="text-slate-400">尚未紀錄今日食用時間。</span>', elapsed: null, organShort: '' };
+        }
+        if (!isToday) {
+          return { html: `<span class="text-slate-500">已紀錄食用時間：<b>${escapeHtml(timeStr)}</b>（歷史日期）</span>`, elapsed: null, organShort: '' };
+        }
+        const loggedMins = timeToMin(timeStr);
+        const elapsed = nowMins - loggedMins;
+        if (elapsed < 0) {
+          return { html: `<span class="text-slate-500">預計 <b>${escapeHtml(timeStr)}</b> 補充（尚未到達設定時間）。</span>`, elapsed, organShort: '待補充' };
+        }
+        const elapsedBadge = `<span class="inline-block px-2 py-0.5 rounded-full bg-white/80 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-[10px] font-bold text-slate-600 dark:text-slate-300">${formatElapsedLabel(elapsed)}</span>`;
+
+        if (kind === 'psyllium') {
+          let organShort = '胃部';
+          let title = '📍 已到達：胃部（吸水膨脹期）';
+          let desc = '正在形成高黏度凝膠層，此時不可同時吃益生菌或藥物。';
+          let boxCls = 'mt-1.5 p-2.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-700/50 space-y-1';
+          let titleCls = 'font-bold text-amber-800 dark:text-amber-200';
+          if (elapsed >= 45 && elapsed < 150) {
+            organShort = '小腸';
+            title = '📍 已到達：小腸（推進移動期）';
+            desc = '已離開胃部進入小腸前中段，吸附風險逐步解除。';
+            boxCls = 'mt-1.5 p-2.5 rounded-xl bg-[#EEF5F9] dark:bg-sky-950/30 border border-[#4A7C9B]/30 space-y-1';
+            titleCls = 'font-bold text-[#2C526B] dark:text-sky-300';
+          } else if (elapsed >= 150 && elapsed < 360) {
+            organShort = '大腸';
+            title = '📍 已到達：大腸（結腸推進期）';
+            desc = '正式進入大腸開始吸收水分、增加糞便體積並作為益生元。';
+            boxCls = 'mt-1.5 p-2.5 rounded-xl bg-[#ECF3EF]/80 dark:bg-emerald-950/30 border border-[#5F8D7E]/30 space-y-1';
+            titleCls = 'font-bold text-[#2F5241] dark:text-emerald-300';
+          } else if (elapsed >= 360) {
+            organShort = '大腸末端／乙狀結腸';
+            title = '📍 已到達：大腸末端／乙狀結腸（預備排空期）';
+            desc = '接近直腸準備產生便意。';
+            boxCls = 'mt-1.5 p-2.5 rounded-xl bg-[#ECF3EF] dark:bg-emerald-950/40 border border-[#5F8D7E]/40 space-y-1';
+            titleCls = 'font-bold text-[#2F5241] dark:text-emerald-300';
+          }
+          return {
+            elapsed,
+            organShort,
+            html: `<div class="${boxCls}"><div class="flex items-center justify-between gap-2 flex-wrap"><span class="${titleCls}">${title}</span>${elapsedBadge}</div><div class="text-[11px] text-slate-600 dark:text-slate-300">${desc}</div></div>`
+          };
+        }
+
+        // yogurt or probiotic
+        let organShort = '胃部';
+        let title = '📍 已到達：胃部（耐酸通過期）';
+        let desc = '正在通過胃酸環境，避免飲用超過 40°C 熱飲。';
+        let boxCls = 'mt-1.5 p-2.5 rounded-xl bg-[#EEF5F9] dark:bg-sky-950/30 border border-[#4A7C9B]/30 space-y-1';
+        let titleCls = 'font-bold text-[#2C526B] dark:text-sky-300';
+        if (elapsed >= 40 && elapsed < 180) {
+          organShort = '小腸';
+          title = '📍 已到達：小腸（活菌釋放期）';
+          desc = '活菌進入小腸環境準備發揮作用。';
+          boxCls = 'mt-1.5 p-2.5 rounded-xl bg-[#ECF3EF]/80 dark:bg-emerald-950/30 border border-[#5F8D7E]/30 space-y-1';
+          titleCls = 'font-bold text-[#2F5241] dark:text-emerald-300';
+        } else if (elapsed >= 180) {
+          organShort = '大腸';
+          title = '📍 已到達：大腸（定殖互動期）';
+          desc = '與膳食纖維益生元會合，協助維持菌相平衡。';
+          boxCls = 'mt-1.5 p-2.5 rounded-xl bg-[#ECF3EF] dark:bg-emerald-950/40 border border-[#5F8D7E]/40 space-y-1';
+          titleCls = 'font-bold text-[#2F5241] dark:text-emerald-300';
+        }
+        return {
+          elapsed,
+          organShort,
+          html: `<div class="${boxCls}"><div class="flex items-center justify-between gap-2 flex-wrap"><span class="${titleCls}">${title}</span>${elapsedBadge}</div><div class="text-[11px] text-slate-600 dark:text-slate-300">${desc}</div></div>`
+        };
+      }
+
+      function detectGutScheduleContexts(dateKey) {
+        const targetKey = dateKey || fmtDateKey(new Date());
+        const targetDate = new Date(`${targetKey}T12:00:00`);
+        const dayIdx = Number.isNaN(targetDate.getTime()) ? new Date().getDay() : targetDate.getDay();
+        const d = getNutritionDay(targetKey);
+        const manual = d.gutContexts || {};
+
+        const daySlots = (state.slots || [])
+          .filter(s => Number(s.day) === dayIdx)
+          .slice()
+          .sort((a, b) => timeToMin(a.start) - timeToMin(b.start));
+        const dayCal = (state.calendarEvents || []).filter(e => e.date === targetKey && !e.done);
+        const dayTodos = (state.todos || []).filter(t => !t.done && (!t.dueDate || t.dueDate === targetKey));
+
+        // 1. Auto-detect Exercise
+        const exRe = /運動|健身|跑步|重訓|體育|慢跑|瑜珈|游泳|羽球|籃球/;
+        let autoEx = null;
+        for (const s of daySlots) {
+          const tasksTxt = Array.isArray(s.tasks) ? s.tasks.map(t => t.text).join(' ') : '';
+          if (s.cat === 'health' || exRe.test(`${s.title || ''} ${s.note || ''} ${tasksTxt}`)) {
+            autoEx = { start: s.start || '17:00', end: s.end || formatMinToHHMM(timeToMin(s.start || '17:00') + 60), title: s.title || '運動時段', source: '課表' };
+            break;
+          }
+        }
+        if (!autoEx) {
+          for (const e of dayCal) {
+            if (exRe.test(e.title || '')) {
+              const st = e.time && /^\d{2}:\d{2}$/.test(e.time) ? e.time : '17:00';
+              autoEx = { start: st, end: formatMinToHHMM(timeToMin(st) + 60), title: e.title || '運動行程', source: '行事曆' };
+              break;
+            }
+          }
+        }
+        if (!autoEx) {
+          for (const t of dayTodos) {
+            if (exRe.test(t.text || '')) {
+              autoEx = { start: '17:00', end: '18:00', title: t.text, source: '待辦' };
+              break;
+            }
+          }
+        }
+
+        // 2. Auto-detect Sedentary >= 2 hours (contiguous or <= 15m gap course/study blocks)
+        const sedRe = /上課|自習|讀書|講座|實驗|課程/;
+        const sedCandidates = daySlots.filter(s => s.cat === 'course' || s.cat === 'study' || sedRe.test(`${s.title || ''} ${s.note || ''}`));
+        let autoSed = null;
+        if (sedCandidates.length) {
+          let curStart = timeToMin(sedCandidates[0].start);
+          let curEnd = timeToMin(sedCandidates[0].end);
+          let curTitle = sedCandidates[0].title || '連續課程';
+          for (let i = 1; i < sedCandidates.length; i++) {
+            const st = timeToMin(sedCandidates[i].start);
+            const en = timeToMin(sedCandidates[i].end);
+            if (st - curEnd <= 15) {
+              curEnd = Math.max(curEnd, en);
+            } else {
+              if (curEnd - curStart >= 120) {
+                autoSed = { start: formatMinToHHMM(curStart), end: formatMinToHHMM(curEnd), mins: curEnd - curStart, title: curTitle };
+                break;
+              }
+              curStart = st;
+              curEnd = en;
+              curTitle = sedCandidates[i].title || '連續課程';
+            }
+          }
+          if (!autoSed && curEnd - curStart >= 120) {
+            autoSed = { start: formatMinToHHMM(curStart), end: formatMinToHHMM(curEnd), mins: curEnd - curStart, title: curTitle };
+          }
+        }
+
+        // 3. Auto-detect High-stress Presentation / Exam
+        const examRe = /報告|發表|考試|期中|期末|檢定|簡報|口試/;
+        let autoExam = null;
+        for (const s of daySlots) {
+          const tasksTxt = Array.isArray(s.tasks) ? s.tasks.map(t => t.text).join(' ') : '';
+          if (examRe.test(`${s.title || ''} ${s.note || ''} ${tasksTxt}`)) {
+            autoExam = { start: s.start || '10:00', end: s.end || formatMinToHHMM(timeToMin(s.start || '10:00') + 90), title: s.title || '報告／考試', source: '課表' };
+            break;
+          }
+        }
+        if (!autoExam) {
+          for (const e of dayCal) {
+            if (e.type === 'exam' || examRe.test(e.title || '')) {
+              const st = e.time && /^\d{2}:\d{2}$/.test(e.time) ? e.time : '10:00';
+              autoExam = { start: st, end: formatMinToHHMM(timeToMin(st) + 90), title: e.title || '報告／考試', source: '行事曆' };
+              break;
+            }
+          }
+        }
+        if (!autoExam) {
+          for (const t of dayTodos) {
+            if (examRe.test(t.text || '')) {
+              autoExam = { start: '10:00', end: '11:30', title: t.text, source: '待辦' };
+              break;
+            }
+          }
+        }
+
+        function resolveCtx(key, autoObj, defaultTime, defaultDur) {
+          const m = manual[key] || { enabled: null, time: '' };
+          const active = m.enabled === true ? true : (m.enabled === false ? false : Boolean(autoObj));
+          const start = (m.time && /^\d{2}:\d{2}$/.test(m.time)) ? m.time : (autoObj ? autoObj.start : defaultTime);
+          const dur = autoObj ? Math.max(30, timeToMin(autoObj.end) - timeToMin(autoObj.start)) : defaultDur;
+          const end = (m.time && /^\d{2}:\d{2}$/.test(m.time))
+            ? formatMinToHHMM(timeToMin(m.time) + dur)
+            : (autoObj ? autoObj.end : formatMinToHHMM(timeToMin(start) + defaultDur));
+          return {
+            active,
+            isAuto: m.enabled === null && Boolean(autoObj),
+            isManual: m.enabled !== null || Boolean(m.time),
+            start,
+            end,
+            mins: dur,
+            title: autoObj ? autoObj.title : ''
+          };
+        }
+
+        return {
+          exercise: resolveCtx('exercise', autoEx, '17:00', 60),
+          sedentary: resolveCtx('sedentary', autoSed, '09:00', 120),
+          exam: resolveCtx('exam', autoExam, '10:00', 90)
+        };
+      }
+
+      function renderGutTransitTracker() {
+        const d = getNutritionDay(activeMealDateKey);
+        const gs = d.gutSupplements || { psyllium: '', yogurt: '', probiotic: '' };
+        const now = new Date();
+        const nowMins = now.getHours() * 60 + now.getMinutes();
+        const todayKey = fmtDateKey(now);
+        const isToday = (activeMealDateKey === todayKey);
+
+        const clockBadge = document.getElementById('gutNowClockBadge');
+        if (clockBadge) {
+          clockBadge.textContent = `目前 ${formatMinToHHMM(nowMins)}`;
+        }
+
+        // Update Morning Bowel Movement Golden Rhythm & Emergency Rescue Plan
+        const bmCard = document.getElementById('gutBmRhythmCard');
+        const bmHint = document.getElementById('gutBmHintText');
+        const bmBtn = document.getElementById('gutBmToggleBtn');
+        const rescueBox = document.getElementById('gutEmergencyRescueBox');
+        const rescueTitle = document.getElementById('gutEmergencyHeaderTitle');
+        const rescueBody = document.getElementById('gutEmergencyBody');
+        const rescueChev = document.getElementById('gutEmergencyChevron');
+
+        const targetDateObj = new Date(`${activeMealDateKey}T12:00:00`);
+        const dayIdxForBm = Number.isNaN(targetDateObj.getTime()) ? now.getDay() : targetDateObj.getDay();
+        const daySlotsForBm = (state.slots || []).filter(s => Number(s.day) === dayIdxForBm);
+        const hasEarly8 = daySlotsForBm.some(s => s.start && s.start <= '08:15');
+        const examKeywordReBm = /報告|發表|考試|期中|期末|檢定|簡報|口試/;
+        const hasMorningExam = daySlotsForBm.some(s => s.start && s.start < '11:00' && examKeywordReBm.test(`${s.title || ''} ${s.note || ''}`))
+          || (state.calendarEvents || []).some(e => e.date === activeMealDateKey && !e.done && (!e.time || e.time < '11:00') && (e.type === 'exam' || examKeywordReBm.test(e.title || '')));
+
+        if (bmHint && bmBtn && bmCard) {
+          if (d.bmDone) {
+            bmCard.className = 'p-3.5 rounded-2xl bg-[#ECF3EF]/70 dark:bg-emerald-950/30 border border-[#7A9A8B]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5';
+            bmHint.innerHTML = `<span class="font-bold text-[#2F5241] dark:text-emerald-300">✨ 今日已完成順暢排便！</span><span class="text-slate-600 dark:text-slate-300">（記錄時間：${escapeHtml(d.bmTime || '已完成')}）腸道節奏維持得很好，下方應急方案已自動收合。</span>`;
+            bmBtn.className = 'shrink-0 min-h-[38px] px-3.5 py-2 rounded-xl bg-[#5F8D7E] text-white text-xs font-bold transition-colors hover:bg-[#4E796B]';
+            bmBtn.textContent = `✓ ${d.bmTime ? d.bmTime + ' ' : ''}已排便`;
+          } else if (isToday && nowMins >= 630) {
+            // After 10:30 and not done -> highlight warning
+            bmCard.className = 'p-3.5 rounded-2xl bg-amber-50/90 dark:bg-amber-950/30 border border-amber-300/80 dark:border-amber-700/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5';
+            bmHint.innerHTML = `<span class="font-bold text-amber-800 dark:text-amber-200">⚡ 早晨錯過排便？</span><span class="text-amber-900/90 dark:text-amber-100">下方已為您準備『下午／晚上應急啟動方案』，趁下課空檔溫和啟動腸道蠕動。</span>`;
+            bmBtn.className = 'shrink-0 min-h-[38px] px-3.5 py-2 rounded-xl border border-[#5F8D7E] bg-white dark:bg-slate-900 text-[#2F5241] dark:text-emerald-300 text-xs font-bold transition-colors hover:bg-[#ECF3EF]';
+            bmBtn.textContent = '✓ 今日已順暢排便';
+          } else {
+            // 06:00 - 10:30 (or before 10:30)
+            bmCard.className = 'p-3.5 rounded-2xl bg-[#EEF5F9] dark:bg-slate-800/80 border border-[#4A7C9B]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5';
+            const extraBusy = (hasEarly8 || hasMorningExam)
+              ? `<div class="mt-1 text-[11px] font-bold text-[#4A7C9B] dark:text-sky-300">⏰ 早晨行程緊湊，起床請先喝溫水啟動胃結腸反射。</div>`
+              : '';
+            bmHint.innerHTML = `<div><b>🌅 早晨黃金排便窗口</b>（起床空腹喝 300ml 溫水＋早餐後預留 10 分鐘蹲廁所）</div>${extraBusy}`;
+            bmBtn.className = 'shrink-0 min-h-[38px] px-3.5 py-2 rounded-xl border border-[#5F8D7E] bg-white dark:bg-slate-900 text-[#2F5241] dark:text-emerald-300 text-xs font-bold transition-colors hover:bg-[#ECF3EF]';
+            bmBtn.textContent = '✓ 今日已順暢排便';
+          }
+        }
+
+        if (rescueBox && rescueBody && rescueTitle && rescueChev) {
+          const manualOpen = rescueBox.getAttribute('data-manual-open');
+          const shouldExpand = manualOpen !== null ? (manualOpen === 'true') : !d.bmDone;
+          rescueBody.classList.toggle('hidden', !shouldExpand);
+          rescueChev.textContent = shouldExpand ? '▴' : '▾';
+          rescueTitle.textContent = d.bmDone
+            ? '⚡ 下午／晚上應急啟動方案（今日已排便，點擊可展開）'
+            : '⚡ 下午／晚上應急啟動方案（早晨錯過排便補救對策）';
+        }
+
+        // Update 3 Context Pills UI
+        const ctx = detectGutScheduleContexts(activeMealDateKey);
+        const ctxMeta = [
+          { key: 'exercise', cardId: 'gutCtxCardExercise', badgeId: 'gutCtxBadgeExercise', wrapId: 'gutCtxTimeWrapExercise', inpId: 'gutCtxTimeExercise', activeCls: 'p-2 rounded-xl border border-[#5F8D7E] bg-[#ECF3EF]/70 dark:bg-emerald-950/30 space-y-1.5', badgeCls: 'text-[10px] px-1.5 py-0.5 rounded-full bg-[#5F8D7E] text-white font-bold' },
+          { key: 'sedentary', cardId: 'gutCtxCardSedentary', badgeId: 'gutCtxBadgeSedentary', wrapId: 'gutCtxTimeWrapSedentary', inpId: 'gutCtxTimeSedentary', activeCls: 'p-2 rounded-xl border border-[#4A7C9B] bg-[#EEF5F9] dark:bg-sky-950/30 space-y-1.5', badgeCls: 'text-[10px] px-1.5 py-0.5 rounded-full bg-[#4A7C9B] text-white font-bold' },
+          { key: 'exam', cardId: 'gutCtxCardExam', badgeId: 'gutCtxBadgeExam', wrapId: 'gutCtxTimeWrapExam', inpId: 'gutCtxTimeExam', activeCls: 'p-2 rounded-xl border border-amber-400 bg-amber-50/90 dark:bg-amber-950/30 space-y-1.5', badgeCls: 'text-[10px] px-1.5 py-0.5 rounded-full bg-amber-500 text-white font-bold' }
+        ];
+        ctxMeta.forEach(m => {
+          const c = ctx[m.key];
+          const cardEl = document.getElementById(m.cardId);
+          const badgeEl = document.getElementById(m.badgeId);
+          const wrapEl = document.getElementById(m.wrapId);
+          const inpEl = document.getElementById(m.inpId);
+          if (cardEl) {
+            cardEl.className = c.active
+              ? m.activeCls
+              : 'p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 space-y-1.5';
+          }
+          if (badgeEl) {
+            badgeEl.className = c.active ? m.badgeCls : 'text-[10px] px-1.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500';
+            badgeEl.textContent = c.active ? (c.isAuto ? `自動 ${c.start}` : `已啟用 ${c.start}`) : '未偵測';
+          }
+          if (wrapEl) wrapEl.classList.toggle('hidden', !c.active);
+          if (inpEl && document.activeElement !== inpEl) inpEl.value = c.start;
+        });
+
+        // Update Supplement Time Inputs & GI Transit Status
+        const pInp = document.getElementById('gutTimePsyllium');
+        const yInp = document.getElementById('gutTimeYogurt');
+        const bInp = document.getElementById('gutTimeProbiotic');
+        if (pInp && document.activeElement !== pInp) pInp.value = gs.psyllium || '';
+        if (yInp && document.activeElement !== yInp) yInp.value = gs.yogurt || '';
+        if (bInp && document.activeElement !== bInp) bInp.value = gs.probiotic || '';
+
+        const pBox = document.getElementById('gutTransitPsyllium');
+        const yBox = document.getElementById('gutTransitYogurt');
+        const bBox = document.getElementById('gutTransitProbiotic');
+        const pStatus = getGutTransitStatus('psyllium', gs.psyllium, isToday, nowMins);
+        const yStatus = getGutTransitStatus('yogurt', gs.yogurt, isToday, nowMins);
+        const bStatus = getGutTransitStatus('probiotic', gs.probiotic, isToday, nowMins);
+        if (pBox) pBox.innerHTML = pStatus.html;
+        if (yBox) yBox.innerHTML = yStatus.html;
+        if (bBox) bBox.innerHTML = bStatus.html;
+
+        // Compute Schedule-Integrated Optimal Timing Plan
+        // Render Daily Fiber % Buttons
+        const fiberPct = [25, 50, 100].includes(Number(d.fiberPct)) ? Number(d.fiberPct) : 25;
+        document.querySelectorAll('.gut-target-bm-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const t = btn.getAttribute('data-target-bm') || '07:45';
+            const d = getNutritionDay(activeMealDateKey);
+            d.targetBmTime = t;
+            saveDailyNutrition();
+            renderDailyHydrationAndMeals();
+          });
+        });
+        const targetBmInpEl = document.getElementById('gutTargetBmTimeInput');
+        if (targetBmInpEl) {
+          targetBmInpEl.addEventListener('change', (e) => {
+            const d = getNutritionDay(activeMealDateKey);
+            d.targetBmTime = e.target.value || '07:45';
+            saveDailyNutrition();
+            renderDailyHydrationAndMeals();
+          });
+        }
+        const applyReverseBtn = document.getElementById('gutApplyReversePlanBtn');
+        if (applyReverseBtn) {
+          applyReverseBtn.addEventListener('click', () => {
+            const plan = window.__latestReverseGutPlan;
+            if (!plan) return;
+            const todayKey = fmtDateKey(new Date());
+            const items = [];
+            if (!plan.psyDone) items.push(`🌾 ${plan.psyTimeStr} 吃洋車前子＋350ml溫水`);
+            if (!plan.yogDone) items.push(`🥣 ${plan.yogTimeStr} 吃無糖優格`);
+            if (!plan.probDone) items.push(`💊 ${plan.probTimeStr} 睡前吃益生菌`);
+            if (items.length === 0) {
+              showToast(`今日三項腸道補給皆已完成，明早 ${plan.wakeTriggerStr} 喝 300ml 溫水即可 🌅`);
+              return;
+            }
+            if (!Array.isArray(state.todos)) state.todos = [];
+            items.forEach((txt, idx) => {
+              if (!state.todos.some(t => t.text === txt && t.dueDate === todayKey)) {
+                state.todos.push({
+                  id: `todo_gut_${Date.now()}_${idx}`,
+                  text: txt,
+                  cat: 'health',
+                  est: 5,
+                  done: false,
+                  dueDate: todayKey
+                });
+              }
+            });
+            saveState();
+            if (typeof renderTodos === 'function') renderTodos();
+            if (typeof renderDashboard === 'function') renderDashboard();
+            showToast(`已套用 ${items.length} 項逆向排程至今日待辦（目標明早 ${plan.targetBmTime} 排空）🎯`);
+          });
+        }
+        document.querySelectorAll('.gut-fiber-btn').forEach(btn => {
+          const val = Number(btn.getAttribute('data-fiber-pct'));
+          const active = (val === fiberPct);
+          btn.className = active
+            ? 'gut-fiber-btn min-h-[32px] px-3 py-1 rounded-xl border border-[#5F8D7E] bg-[#5F8D7E] text-white text-xs font-bold transition-colors'
+            : 'gut-fiber-btn min-h-[32px] px-3 py-1 rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-xs font-bold text-slate-600 dark:text-slate-300 transition-colors hover:bg-slate-100';
+        });
+        const fiberDescEl = document.getElementById('gutFiberPctDesc');
+        if (fiberDescEl) {
+          const descMap = {
+            25: '25%（約 6–7g，少蔬果／外食偏精緻）— 預設基準',
+            50: '50%（約 12–15g，有吃到 1–2 份蔬菜或地瓜／燕麥）',
+            100: '100%（約 25–30g，足量深綠葉菜＋全穀／高纖水果達標）'
+          };
+          fiberDescEl.textContent = descMap[fiberPct] || descMap[25];
+        }
+
+
+        const waterMl = Number(d.waterMl) || 0;
+        const hasPsyllium = Boolean(gs.psyllium && /^\d{2}:\d{2}$/.test(gs.psyllium));
+        const pMins = hasPsyllium ? timeToMin(gs.psyllium) : null;
+        const safeAfterPsyllium = hasPsyllium ? formatMinToHHMM(pMins + 60) : '';
+        const inAdsorptionLockout = hasPsyllium && isToday && pStatus.elapsed !== null && pStatus.elapsed >= 0 && pStatus.elapsed < 60;
+
+        // Estimated Bowel Urge Arrival Window Prediction Engine
+        const urgeCard = document.getElementById('gutUrgePredictCard');
+        if (urgeCard) {
+          let baseStartMins = nowMins;
+          let baseSourceLabel = '以目前時間為基準';
+          const mealsObj = d.meals || {};
+          if (hasPsyllium) {
+            baseStartMins = pMins;
+            baseSourceLabel = `已吃洋車前子（${gs.psyllium}）`;
+          } else if ((mealsObj.breakfast || '').trim()) {
+            baseStartMins = 8 * 60;
+            baseSourceLabel = '以今日早餐（08:00）為基準';
+          } else if ((mealsObj.lunch || '').trim()) {
+            baseStartMins = 12 * 60 + 30;
+            baseSourceLabel = '以今日午餐（12:30）為基準';
+          } else if ((mealsObj.dinner || '').trim()) {
+            baseStartMins = 18 * 60 + 30;
+            baseSourceLabel = '以今日晚餐（18:30）為基準';
+          }
+
+
+          let minTransit = 840; // 14h
+          let maxTransit = 1080; // 18h
+          if (fiberPct === 100 && waterMl >= 1500) {
+            minTransit = 480; // 8h
+            maxTransit = 600; // 10h
+          } else if (fiberPct === 50 && waterMl >= 1000) {
+            minTransit = 660; // 11h
+            maxTransit = 780; // 13h
+          } else {
+            minTransit = 840; // 14h
+            maxTransit = 1080; // 18h
+          }
+
+          let adjMins = 0;
+          let waterNoteHtml = '';
+          const factors = [`${fiberPct}% 纖維`];
+          if (waterMl >= 1750) {
+            adjMins -= 45;
+            factors.push(`飲水充足 ${waterMl}ml 潤滑加速 (-45m)`);
+          } else if (waterMl >= 1000) {
+            factors.push(`飲水 ${waterMl}ml`);
+            const remainMl = Math.max(0, 2000 - waterMl);
+            if (remainMl > 0) {
+              waterNoteHtml = `<div class="text-[11px] text-[#4A7C9B] dark:text-sky-300">💧 目前飲水 ${waterMl}ml，再補 ${remainMl}ml 可加速推進。</div>`;
+            }
+          } else {
+            adjMins += 105; // +1.75h (1.5 - 2 hours delay)
+            factors.push(`飲水僅 ${waterMl}ml 偏少 (+1.5–2h)`);
+            waterNoteHtml = `<div class="p-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300/80 text-amber-800 dark:text-amber-200 text-[11px] font-bold">💧 飲水僅 ${waterMl}ml 偏少，纖維推進變慢，請盡快補水以免乾硬。</div>`;
+          }
+
+          const hasMicrobiome = Boolean((gs.yogurt && /^\d{2}:\d{2}$/.test(gs.yogurt)) || (gs.probiotic && /^\d{2}:\d{2}$/.test(gs.probiotic)) || d.probioticDone);
+          if (hasMicrobiome) {
+            adjMins -= 60;
+            factors.push('優格／益生菌短鏈脂肪酸推進 (-1h)');
+          }
+          if (ctx.exercise.active) {
+            adjMins -= 45;
+            factors.push('運動腹壓與腸道血流加速 (-45m)');
+          }
+          if (ctx.sedentary.active) {
+            adjMins += 60;
+            factors.push('連續久坐 ≥2h 推進減緩 (+1h)');
+          }
+
+          const winStart = baseStartMins + Math.max(240, minTransit + adjMins);
+          const winEnd = baseStartMins + Math.max(300, maxTransit + adjMins);
+
+          // Sleep window (22:30 - 07:30 -> 1350..1890, plus early 0..450) overlap check
+          let sleepOverlapHtml = '';
+          const ovNightS = Math.max(winStart, 1350);
+          const ovNightE = Math.min(winEnd, 1890);
+          const ovEarlyS = Math.max(winStart, 0);
+          const ovEarlyE = Math.min(winEnd, 450);
+          let ovStr = '';
+          if (ovNightS < ovNightE) {
+            ovStr = `${formatMinToHHMM(ovNightS)} – ${formatMinToHHMM(ovNightE)}`;
+          } else if (ovEarlyS < ovEarlyE) {
+            ovStr = `${formatMinToHHMM(ovEarlyS)} – ${formatMinToHHMM(ovEarlyE)}`;
+          }
+          if (ovStr) {
+            sleepOverlapHtml = `
+              <div class="mt-2 p-3 rounded-xl bg-[#F4EFEA] dark:bg-slate-900/90 border border-[#D4B483]/70 space-y-1.5 text-[11px] text-slate-700 dark:text-slate-200 leading-relaxed">
+                <div class="font-bold text-amber-800 dark:text-amber-200">🌙 睡眠防干擾提醒：預估便意可能落在睡覺時間（${ovStr}）</div>
+                <ol class="list-decimal pl-4 space-y-1">
+                  <li><b>睡前提早排空（建議 21:45 – 22:15）</b>：睡前 30 分鐘可先喝 150ml 溫水並順時針輕揉腹部 2 分鐘，於 22:15 前嘗試去廁所提早排空，避免半夜被便意喚醒或影響入睡前安靜放鬆。</li>
+                  <li><b>若睡前無便意 → 交棒給隔日早晨 07:30</b>：夜間睡眠時腸道蠕動會自然放緩（胃結腸反射休眠），大便會暫存於乙狀結腸；請安心睡覺，明早 07:30 起床後立刻空腹喝 300ml 溫開水，即可利用早晨胃結腸反射順利排空。</li>
+                </ol>
+              </div>
+            `;
+          }
+
+          let windowStr = '';
+          if (winEnd < 1440) {
+            windowStr = `今日 ${formatMinToHHMM(winStart)} – ${formatMinToHHMM(winEnd)}`;
+          } else if (winStart < 1440) {
+            windowStr = `今日 ${formatMinToHHMM(winStart)} – 隔日 ${formatMinToHHMM(winEnd)}`;
+          } else {
+            const nextS = winStart % 1440;
+            const nextE = winEnd % 1440;
+            const wakeHint = (nextS >= 330 && nextS <= 570) ? ' 起床喝溫水後' : '';
+            windowStr = `隔日 ${formatMinToHHMM(nextS)} – ${formatMinToHHMM(nextE)}${wakeHint}`;
+          }
+
+          // Check overlap with class/exam slots (today if <1440, tomorrow if >=1440)
+          const checkOverlapDay = (dayOffset, rangeS, rangeE) => {
+            const checkDate = new Date(`${activeMealDateKey}T12:00:00`);
+            checkDate.setDate(checkDate.getDate() + dayOffset);
+            const cDayIdx = checkDate.getDay();
+            const cDateKey = fmtDateKey(checkDate);
+            const conflictRe = /報告|發表|考試|期中|期末|檢定|簡報|口試/;
+            const slotsOnDay = (state.slots || []).filter(s => Number(s.day) === cDayIdx && (s.cat === 'course' || conflictRe.test(`${s.title || ''} ${s.note || ''}`)));
+            for (const s of slotsOnDay) {
+              const sM = timeToMin(s.start);
+              const eM = timeToMin(s.end);
+              if (rangeS < eM && rangeE > sM) return s.title || '課程／報告';
+            }
+            const calOnDay = (state.calendarEvents || []).filter(e => e.date === cDateKey && !e.done && (e.type === 'exam' || conflictRe.test(e.title || '')));
+            for (const e of calOnDay) {
+              if (e.time && /^\d{2}:\d{2}$/.test(e.time)) {
+                const sM = timeToMin(e.time);
+                if (rangeS < sM + 90 && rangeE > sM) return e.title || '報告／考試';
+              }
+            }
+            return null;
+          };
+
+          let conflictTitle = null;
+          if (winStart < 1440) {
+            conflictTitle = checkOverlapDay(0, winStart, Math.min(1440, winEnd));
+          }
+          if (!conflictTitle && winEnd >= 1440) {
+            conflictTitle = checkOverlapDay(1, Math.max(0, winStart - 1440), winEnd - 1440);
+          }
+
+          const conflictHtml = conflictTitle
+            ? `<div class="p-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300/80 text-amber-800 dark:text-amber-200 text-[11px] font-bold">⚠️ 預估便意接近「${escapeHtml(conflictTitle)}」上課／報告時段，建議課前 15 分鐘先去廁所或先喝溫水提早排空。</div>`
+            : '';
+
+          urgeCard.innerHTML = `
+            <div class="font-bold text-[#2C526B] dark:text-sky-300">🔮 預估便意窗口：<span class="text-slate-900 dark:text-white">${windowStr}</span></div>
+            <div class="text-[11px] text-slate-600 dark:text-slate-300">${baseSourceLabel}，搭配 ${factors.join('、')}。</div>
+            ${waterNoteHtml}
+            ${conflictHtml}
+            ${sleepOverlapHtml}
+          `;
+
+          // Sync outer Tier-2 Accordion Card D summary (#cardDSummary)
+          const cardDSummaryEl = document.getElementById('cardDSummary');
+          if (cardDSummaryEl) {
+            const shortWin = windowStr.replace(/（.*?）/g, '').replace(' 起床喝溫水後', '').trim();
+            if (hasPsyllium && pStatus.organShort) {
+              cardDSummaryEl.textContent = `🌾 已到達：${pStatus.organShort} ｜ 預估便意 ${shortWin}`;
+            } else if (hasPsyllium) {
+              cardDSummaryEl.textContent = `🌾 洋車前子 ${gs.psyllium} ｜ 預估便意 ${shortWin}`;
+            } else {
+              cardDSummaryEl.textContent = `尚未攝取纖維補給 ｜ 預估便意 ${shortWin}`;
+            }
+          }
+        }
+
+        // Render Tomorrow BM Reverse Scheduler Card
+        const targetBmTime = (d.targetBmTime && /^\d{2}:\d{2}$/.test(d.targetBmTime)) ? d.targetBmTime : '07:45';
+        const targetBmInp = document.getElementById('gutTargetBmTimeInput');
+        if (targetBmInp && document.activeElement !== targetBmInp) targetBmInp.value = targetBmTime;
+        document.querySelectorAll('.gut-target-bm-btn').forEach(btn => {
+          const val = btn.getAttribute('data-target-bm');
+          const active = (val === targetBmTime);
+          btn.className = active
+            ? 'gut-target-bm-btn min-h-[30px] px-2.5 py-1 rounded-xl border border-[#4A7C9B] bg-[#4A7C9B] text-white text-[11px] font-bold transition-colors'
+            : 'gut-target-bm-btn min-h-[30px] px-2.5 py-1 rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 text-[11px] font-bold text-slate-600 dark:text-slate-300 transition-colors hover:bg-slate-100';
+        });
+
+        let hTransitHrs = 12.0;
+        if (fiberPct === 100) hTransitHrs -= 1.5;
+        else if (fiberPct === 25) hTransitHrs += 1.5;
+        if (waterMl >= 1750) hTransitHrs -= 0.5;
+        if (ctx.exercise.active) hTransitHrs -= 0.5;
+        if (ctx.sedentary.active) hTransitHrs += 1.0;
+        hTransitHrs = Math.max(8.0, Math.min(16.0, hTransitHrs));
+
+        const transitBadgeEl = document.getElementById('gutReverseTransitBadge');
+        if (transitBadgeEl) {
+          transitBadgeEl.textContent = `所需推進 ${hTransitHrs % 1 === 0 ? hTransitHrs : hTransitHrs.toFixed(1)}h`;
+        }
+
+        const targetMinsTomorrow = 1440 + timeToMin(targetBmTime);
+        const rawPsyMins = targetMinsTomorrow - Math.round(hTransitHrs * 60);
+        // Calibrate into today's 16:30 (990) - 19:30 (1170) window
+        let recPsyMins = Math.max(990, Math.min(1170, rawPsyMins >= 1440 ? 1170 : rawPsyMins));
+        const avoidReasons = [];
+
+        if (ctx.exercise.active) {
+          const wS = timeToMin(ctx.exercise.start);
+          const wE = timeToMin(ctx.exercise.end);
+          if (recPsyMins >= wS - 90 && recPsyMins <= wE) {
+            const afterW = wE + 30;
+            const beforeW = wS - 105;
+            if (afterW <= 1230) {
+              recPsyMins = afterW;
+            } else if (beforeW >= 960) {
+              recPsyMins = beforeW;
+            }
+            avoidReasons.push(`已自動避開 ${ctx.exercise.start} 運動時段（避開運動前 90 分鐘胃部晃動）`);
+          }
+        }
+        if (ctx.exam.active) {
+          const exS = timeToMin(ctx.exam.start);
+          const exE = timeToMin(ctx.exam.end);
+          if (recPsyMins >= exS - 150 && recPsyMins <= exE) {
+            const afterEx = exE + 15;
+            const beforeEx = exS - 165;
+            if (afterEx <= 1230) {
+              recPsyMins = afterEx;
+            } else if (beforeEx >= 960) {
+              recPsyMins = beforeEx;
+            }
+            avoidReasons.push(`已自動避開 ${ctx.exam.start} 報告／考試時段（考前 2.5 小時保護期）`);
+          }
+        }
+
+        const psyDone = hasPsyllium;
+        const effectivePsyMins = psyDone ? pMins : recPsyMins;
+        const psyTimeStr = formatMinToHHMM(effectivePsyMins);
+
+        const yogDone = Boolean(gs.yogurt && /^\d{2}:\d{2}$/.test(gs.yogurt));
+        let recYogMins = Math.max(effectivePsyMins + 60, 1170); // >= 1h after psyllium or dinner 19:30
+        if (ctx.exercise.active) {
+          const postExYog = timeToMin(ctx.exercise.end) + 45;
+          if (postExYog >= effectivePsyMins + 60 && postExYog <= 1260) {
+            recYogMins = postExYog;
+          }
+        }
+        recYogMins = Math.min(1260, recYogMins);
+        const yogTimeStr = yogDone ? gs.yogurt : formatMinToHHMM(recYogMins);
+
+        const probDone = Boolean((gs.probiotic && /^\d{2}:\d{2}$/.test(gs.probiotic)) || d.probioticDone);
+        const recProbMins = Math.max(1305, effectivePsyMins + 120); // >= 21:45 and >= 2h after psyllium
+        const probTimeStr = probDone ? (gs.probiotic || '21:45') : formatMinToHHMM(Math.min(1335, recProbMins));
+        const wakeTriggerStr = formatMinToHHMM(timeToMin(targetBmTime) - 20);
+
+        const revBody = document.getElementById('gutReverseTimelineBody');
+        if (revBody) {
+          const avoidHtml = avoidReasons.length
+            ? `<div class="p-2 rounded-xl bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200 text-amber-800 dark:text-amber-200 text-[11px] font-semibold">🛡️ ${avoidReasons.join('；')}</div>`
+            : '';
+          revBody.innerHTML = `
+            ${avoidHtml}
+            <div class="space-y-1.5">
+              <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700 flex items-center justify-between gap-2">
+                <div><span class="font-bold text-[#5F8D7E]">1️⃣ ${psyTimeStr}</span> 吃洋車前子＋350ml 溫水</div>
+                ${psyDone ? '<span class="px-2 py-0.5 rounded-full bg-[#ECF3EF] text-[#2F5241] text-[10px] font-bold shrink-0">✓ 已完成</span>' : '<span class="text-[10px] text-slate-400 shrink-0">睡前停在乙狀結腸</span>'}
+              </div>
+              <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700 flex items-center justify-between gap-2">
+                <div><span class="font-bold text-[#4A7C9B]">2️⃣ ${yogTimeStr}</span> 晚餐／運動後吃無糖優格</div>
+                ${yogDone ? '<span class="px-2 py-0.5 rounded-full bg-[#ECF3EF] text-[#2F5241] text-[10px] font-bold shrink-0">✓ 已完成</span>' : '<span class="text-[10px] text-slate-400 shrink-0">間隔 ≥1h 護菌發酵</span>'}
+              </div>
+              <div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700 flex items-center justify-between gap-2">
+                <div><span class="font-bold text-[#5F8D7E]">3️⃣ ${probTimeStr}</span> 睡前 45 分鐘配常溫水吃益生菌</div>
+                ${probDone ? '<span class="px-2 py-0.5 rounded-full bg-[#ECF3EF] text-[#2F5241] text-[10px] font-bold shrink-0">✓ 已完成</span>' : '<span class="text-[10px] text-slate-400 shrink-0">夜間蠕動慢安穩定殖</span>'}
+              </div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[#EEF5F9] dark:bg-sky-950/30 border border-[#4A7C9B]/30 text-[11px] text-[#2C526B] dark:text-sky-200">
+              <b>🌅 隔日早晨最終觸發點：</b>明早 <b>${wakeTriggerStr}</b> 起床空腹喝 300ml 溫開水，啟動胃結腸反射即可在目標時間（<b>${targetBmTime}</b>）順利排空。
+            </div>
+          `;
+        }
+        window.__latestReverseGutPlan = { psyTimeStr, yogTimeStr, probTimeStr, wakeTriggerStr, targetBmTime, psyDone, yogDone, probDone };
+
+        const card = document.getElementById('gutOptimalTimingCard');
+        if (!card) return;
+
+        const alerts = [];
+        let examLockStart = null;
+        let examLockEnd = null;
+        if (ctx.exam.active) {
+          const exS = timeToMin(ctx.exam.start);
+          const exE = timeToMin(ctx.exam.end);
+          examLockStart = exS - 150; // T_exam - 2.5h
+          examLockEnd = exE;
+          const inExamLockNow = isToday && nowMins >= examLockStart && nowMins <= examLockEnd;
+          alerts.push(
+            `<div class="p-2.5 rounded-xl ${inExamLockNow ? 'bg-amber-100/90 dark:bg-amber-900/50 border border-amber-300 text-amber-900 dark:text-amber-100' : 'bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 text-amber-800 dark:text-amber-200'} text-[11px] leading-relaxed">
+              <b>🛡️ 腸道零風險保護期（${formatMinToHHMM(examLockStart)} – ${formatMinToHHMM(examLockEnd)}）：</b>偵測到報告／考試（${escapeHtml(ctx.exam.title || ctx.exam.start)}）。交感神經興奮易使腸道敏感，嚴禁於此時段內初次或大量吞服洋車前子，避免考場產氣或急便。
+            </div>`
+          );
+        }
+
+        if (inAdsorptionLockout) {
+          alerts.push(
+            `<div class="p-2.5 rounded-xl bg-amber-100/90 dark:bg-amber-900/50 border border-amber-300 text-amber-900 dark:text-amber-200 text-[11px] font-bold leading-relaxed">
+              🚫 吸附隔離禁區（${escapeHtml(gs.psyllium)} – ${safeAfterPsyllium}）：⏳ 洋車前子剛吃下（目前在胃部），請等到 <b>${safeAfterPsyllium}</b>（滿 1 小時）後再吃益生菌或優格，避免活菌被纖維吸附帶走。
+            </div>`
+          );
+        }
+
+        // Helper: check if a candidate minute falls in exam lockout or exercise pre-90m lockout
+        const isForbiddenForPsyllium = (m) => {
+          if (ctx.exam.active && m >= examLockStart && m <= examLockEnd) return true;
+          if (ctx.exercise.active) {
+            const wS = timeToMin(ctx.exercise.start);
+            if (m >= wS - 90 && m <= timeToMin(ctx.exercise.end)) return true;
+          }
+          return false;
+        };
+
+        // 1. Recommend Psyllium Time
+        let recPsyTime = '11:40（午餐前 20 分鐘）';
+        let recPsyReason = '餐前搭配 300ml 溫水形成水溶性凝膠，延緩血糖波動並增加飽足感。';
+        if (hasPsyllium) {
+          recPsyTime = `今日已於 ${escapeHtml(gs.psyllium)} 補充`;
+          recPsyReason = '系統已依此時段即時追蹤消化位置（胃部 → 小腸 → 大腸）並自動鎖定 1 小時吸附隔離禁區。';
+        } else if (ctx.exam.active && ctx.exercise.active) {
+          const exEnd = timeToMin(ctx.exam.end);
+          const wEnd = timeToMin(ctx.exercise.end);
+          const postBoth = Math.max(exEnd + 15, wEnd + 30);
+          recPsyTime = `${formatMinToHHMM(postBoth)}（報告與運動皆結束後）`;
+          recPsyReason = `避開考前 2.5 小時腸道保護期（${formatMinToHHMM(examLockStart)}–${formatMinToHHMM(examLockEnd)}）及運動前 90 分鐘胃部晃動區，於晚餐前搭配 350ml 溫水最安全。`;
+        } else if (ctx.exam.active) {
+          const afterExam = timeToMin(ctx.exam.end) + 15;
+          recPsyTime = `${formatMinToHHMM(afterExam)}（報告／考試結束後）`;
+          recPsyReason = `刻意避開「${formatMinToHHMM(examLockStart)} – ${formatMinToHHMM(examLockEnd)}」腸道零風險保護期，防止考場產氣或便意，改至壓力解除後安心補充。`;
+        } else if (ctx.sedentary.active && !isForbiddenForPsyllium(timeToMin(ctx.sedentary.start) - 25)) {
+          const preSed = timeToMin(ctx.sedentary.start) - 25;
+          const breakTime = timeToMin(ctx.sedentary.end);
+          recPsyTime = `${formatMinToHHMM(preSed)}（久坐開始前 20–30 分鐘）`;
+          recPsyReason = `搭配 350ml 溫水可延長久坐課程（${ctx.sedentary.start}–${ctx.sedentary.end}）飽足感與穩定血糖不嗜睡；記得於 ${formatMinToHHMM(breakTime)} 下課起身走動飲水啟動大腸蠕動。`;
+        } else if (ctx.exercise.active) {
+          const wS = timeToMin(ctx.exercise.start);
+          const wE = timeToMin(ctx.exercise.end);
+          recPsyTime = `${formatMinToHHMM(wE + 40)}（運動後 30–60 分鐘／晚餐前）或 ${formatMinToHHMM(wS - 120)} 前`;
+          recPsyReason = `洋車前子在胃部吸水膨脹停留 45–60 分鐘，務必避開運動前 90 分鐘（${formatMinToHHMM(wS - 90)}–${ctx.exercise.start}），避免跑步／重訓時胃部沉重晃動與脹氣。`;
+        }
+
+        // 2. Recommend Yogurt Time
+        let recYogTime = hasPsyllium ? `${safeAfterPsyllium} 後或午餐飯後 30 分鐘內` : '12:30（午餐飯後 30 分鐘內）';
+        let recYogReason = '搭配藍莓、奇異果或少量燕麥可提供花青素與水溶性益生元，胃酸經食物緩衝後活菌存活率更高。';
+        if (ctx.exercise.active) {
+          const wE = timeToMin(ctx.exercise.end);
+          const candidate = hasPsyllium ? Math.max(wE + 30, pMins + 60) : (wE + 30);
+          recYogTime = `${formatMinToHHMM(candidate)}（運動後 30–60 分鐘黃金修復窗）`;
+          recYogReason = '利用運動後胰島素敏感度高與血流恢復的時機吃無糖優格（可搭藍莓或少量燕麥），同步補充優質蛋白質與益生菌修復肌肉與腸道。';
+        } else if (ctx.exam.active) {
+          const exS = timeToMin(ctx.exam.start);
+          const candidate = exS - 60;
+          if (!hasPsyllium || candidate >= pMins + 60) {
+            recYogTime = `${formatMinToHHMM(candidate)}（報告／考試前 1 小時，少量食用）`;
+            recYogReason = '少量無糖優格可透過腸腦軸穩定緊張情緒與胃酸環境，且不造成腸胃產氣或負擔。';
+          }
+        }
+
+        // 3. Recommend Probiotic Time
+        let recProbTime = hasPsyllium ? `${safeAfterPsyllium} 後或睡前 22:00 空腹` : '22:00（睡前空腹搭配常溫水）';
+        let recProbReason = '夜間腸道蠕動較緩、胃酸濃度較低，且白天攝取的膳食纖維已抵達大腸，活菌最容易定殖發揮作用。';
+        if (ctx.exam.active && !ctx.exercise.active) {
+          recProbTime = hasPsyllium ? `${safeAfterPsyllium} 後或睡前 22:00` : '前一晚／當晚睡前 22:00';
+          recProbReason = '透過腸腦軸事先穩定腸道菌相與自律神經，避免高壓時段胃腸敏感不適。';
+        }
+
+        card.className = (inAdsorptionLockout || (ctx.exam.active && isToday && nowMins >= examLockStart && nowMins <= examLockEnd))
+          ? 'p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-300/80 dark:border-amber-700/60 space-y-2.5 text-xs text-slate-800 dark:text-slate-100 leading-relaxed'
+          : 'p-4 rounded-2xl bg-[#ECF3EF]/70 dark:bg-slate-800 border border-[#7A9A8B]/30 space-y-2.5 text-xs text-slate-700 dark:text-slate-200 leading-relaxed';
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-[#2F5241] dark:text-emerald-300">⏰ 今日最佳食用時間表</span>
+            <span class="text-[10px] font-semibold text-slate-500">${ctx.exercise.active || ctx.sedentary.active || ctx.exam.active ? '已結合今日行程情境' : '標準節律模式'}</span>
+          </div>
+          ${alerts.join('')}
+          <div class="space-y-2">
+            <div class="p-2.5 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-700">
+              <div class="font-bold text-slate-900 dark:text-white">🌾 洋車前子：<span class="text-[#5F8D7E] dark:text-emerald-300">${recPsyTime}</span></div>
+              <div class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">${recPsyReason}</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-700">
+              <div class="font-bold text-slate-900 dark:text-white">🥣 無糖優格：<span class="text-[#4A7C9B] dark:text-sky-300">${recYogTime}</span></div>
+              <div class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">${recYogReason}</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-700">
+              <div class="font-bold text-slate-900 dark:text-white">💊 益生菌：<span class="text-[#5F8D7E] dark:text-emerald-300">${recProbTime}</span></div>
+              <div class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">${recProbReason}</div>
+            </div>
+          </div>
+        `;
+      }
+
       function renderDailyHydrationAndMeals() {
         if (!activeMealDateKey) activeMealDateKey = fmtDateKey(new Date());
         const d = getNutritionDay(activeMealDateKey);
@@ -2117,39 +2814,6 @@
 
         const ev = evaluateMealsAndWater(activeMealDateKey);
 
-        // -1. Schedule Context Diet & Hydration Strategy Card
-        const ctxInfo = detectScheduleContext();
-        const ctxBadge = document.getElementById('contextAutoDetectBadge');
-        if (ctxBadge) ctxBadge.textContent = ctxInfo.badge;
-        const ctxTitle = document.getElementById('scheduleContextTitle');
-        const ctxDiet = document.getElementById('scheduleContextDietText');
-        const ctxWater = document.getElementById('scheduleContextWaterText');
-        if (ctxTitle) ctxTitle.textContent = ctxInfo.title;
-        if (ctxDiet) ctxDiet.textContent = ctxInfo.diet;
-        if (ctxWater) ctxWater.textContent = ctxInfo.water;
-        const ctxCard = document.getElementById('scheduleContextAdviceCard');
-        if (ctxCard) {
-          ctxCard.className = ctxInfo.mode === 'exam'
-            ? 'p-4 rounded-2xl bg-amber-50/80 dark:bg-slate-800/80 border border-amber-200 dark:border-amber-700/50 space-y-2 text-xs'
-            : ctxInfo.mode === 'home'
-            ? 'p-4 rounded-2xl bg-[#ECF3EF]/70 dark:bg-slate-800/80 border border-[#7A9A8B]/40 space-y-2 text-xs'
-            : 'p-4 rounded-2xl bg-[#F8F9FA] dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 space-y-2 text-xs';
-        }
-        document.querySelectorAll('.ctx-mode-btn').forEach(btn => {
-          const active = btn.getAttribute('data-ctx') === ctxInfo.mode;
-          btn.className = active
-            ? 'ctx-mode-btn min-h-[40px] px-3 py-2 rounded-xl border border-[#6B8CAE] bg-[#EBF1F6] text-[#36516E] text-xs font-bold transition-colors text-left'
-            : 'ctx-mode-btn min-h-[40px] px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-slate-600 text-xs font-bold transition-colors text-left';
-        });
-        document.querySelectorAll('.meal-quick-tag-btn').forEach(btn => {
-          const tag = btn.getAttribute('data-tag');
-          const isAvoid = ctxInfo.mode === 'exam' && EXAM_AVOID_TAGS.includes(tag);
-          btn.textContent = isAvoid ? `⚠️ ${tag}（考前暫避）` : `+ ${tag}`;
-          btn.className = isAvoid
-            ? 'meal-quick-tag-btn px-2 py-1 rounded-full bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700 text-[10px] font-bold text-amber-800 dark:text-amber-300 transition-colors'
-            : 'meal-quick-tag-btn px-2 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-600 hover:border-[#7A9A8B] text-[10px] font-semibold text-slate-600 dark:text-slate-300 transition-colors';
-        });
-
         // 0. Body Status & Exercise Intensity Card
         const bodyEv = evaluateBodyAndExercise(activeMealDateKey);
         const exBadge = document.getElementById('todayScheduleExBadge');
@@ -2158,17 +2822,7 @@
             ? `今日課表有排運動（${bodyEv.todayExSlots.length} 堂）`
             : '今日課表無運動時段';
         }
-        document.querySelectorAll('.ctx-mode-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            manualScheduleContext = btn.getAttribute('data-ctx');
-            renderDailyHydrationAndMeals();
-          });
-        });
-        document.getElementById('contextResetAutoBtn').addEventListener('click', () => {
-          manualScheduleContext = null;
-          renderDailyHydrationAndMeals();
-          showToast('已恢復依今日課表自動偵測情境 🔄');
-        });
+
         document.querySelectorAll('.body-status-btn').forEach(btn => {
           const active = btn.getAttribute('data-body-status') === (d.bodyStatus || '');
           btn.className = active
@@ -2182,28 +2836,21 @@
         if (bText) bText.textContent = bodyEv.advice;
         if (convBtn) convBtn.classList.toggle('hidden', !bodyEv.showConvertBtn);
 
-        // 1. Protein card
-        const pGoalInp = document.getElementById('proteinGoalInput');
-        if (pGoalInp) pGoalInp.value = proteinGoal;
-        const pCur = document.getElementById('proteinGCurrent');
-        if (pCur) pCur.textContent = ev.proteinG;
-        const pGoalLbl = document.getElementById('proteinGGoalLabel');
-        if (pGoalLbl) pGoalLbl.textContent = proteinGoal;
-        const pStatus = document.getElementById('proteinStatusLabel');
-        const pBar = document.getElementById('proteinProgressBar');
-        if (pStatus && pBar) {
-          const pClamped = Math.min(100, ev.proteinPct);
-          pBar.style.width = `${pClamped}%`;
-          if (ev.proteinG >= proteinGoal) {
-            pBar.className = 'h-full bg-[#7A9A8B] rounded-full transition-all duration-300';
-            pStatus.textContent = `${ev.proteinPct}%・💪 今日蛋白質達標！`;
-            pStatus.className = 'text-[11px] font-bold text-[#3B594B]';
-          } else {
-            pBar.className = 'h-full bg-[#6366F1] rounded-full transition-all duration-300';
-            pStatus.textContent = `${ev.proteinPct}%・還差 ${ev.proteinGap}g`;
-            pStatus.className = 'text-[11px] font-bold text-[#4338CA]';
-          }
-        }
+        // 1. Simple 3-Meal & Water Sync
+        const loggedMealsCount = [d.meals.breakfast, d.meals.lunch, d.meals.dinner].filter(x => (x || '').trim().length > 0).length;
+        const mBadge = document.getElementById('mealsCountBadge');
+        if (mBadge) mBadge.textContent = `已記 ${loggedMealsCount}/3 餐`;
+        const pAMiniLbl = document.getElementById('panelAMiniWaterLabel');
+        const pAMiniBar = document.getElementById('panelAMiniWaterBar');
+        if (pAMiniLbl) pAMiniLbl.textContent = `飲水 ${waterMl} / ${goal} ml`;
+        if (pAMiniBar) pAMiniBar.style.width = `${pct}%`;
+
+        const bInp = document.getElementById('mealBreakfastInput');
+        const lInp = document.getElementById('mealLunchInput');
+        const dInp = document.getElementById('mealDinnerInput');
+        if (bInp) bInp.value = d.meals.breakfast || '';
+        if (lInp) lInp.value = d.meals.lunch || '';
+        if (dInp) dInp.value = d.meals.dinner || '';
 
         // 2. Hydration card
         const goalInp = document.getElementById('waterGoalInput');
@@ -2250,14 +2897,7 @@
         // Meal inputs & fullness
         const dateInp = document.getElementById('mealRecordDateInput');
         if (dateInp) dateInp.value = activeMealDateKey;
-        const bInp = document.getElementById('mealBreakfastInput');
-        const lInp = document.getElementById('mealLunchInput');
-        const dnInp = document.getElementById('mealDinnerInput');
-        const sInp = document.getElementById('mealSnackInput');
-        if (bInp) bInp.value = d.meals.breakfast || '';
-        if (lInp) lInp.value = d.meals.lunch || '';
-        if (dnInp) dnInp.value = d.meals.dinner || '';
-        if (sInp) sInp.value = d.meals.snack || '';
+
 
         document.querySelectorAll('.fullness-btn').forEach(btn => {
           const active = btn.getAttribute('data-fullness') === (d.meals.fullness || '');
@@ -2267,29 +2907,21 @@
         });
 
         // Evaluation badges & text
-        const badges = document.getElementById('mealMacroBadges');
-        if (badges) {
-          const mkBadge = (ok, label) => `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${ok ? 'bg-[#ECF3EF] text-[#2F5241]' : 'bg-slate-100 text-slate-400'}">${ok ? '✓' : '○'} ${label}</span>`;
-          badges.innerHTML = mkBadge(ev.hasProtein, `蛋白質 ${ev.proteinG}g`) + mkBadge(ev.hasFiber, '膳食纖維/蔬菜') + mkBadge(ev.hasCarb, '複合澱粉');
-        }
-        renderVerifiedFoodsCacheAndLogged();
-        const evalTxt = document.getElementById('mealWaterEvalText');
-        if (evalTxt) evalTxt.textContent = ev.summary;
+
 
         // Tier 1 Plain-Text Summary Bar
         const tier1Txt = document.getElementById('tier1PlainSummary');
         if (tier1Txt) {
-          tier1Txt.textContent = `蛋白質 ${ev.proteinG}/${proteinGoal}g ｜ 飲水 ${waterMl}/${goal}ml ｜ 運動 ${ev.exStats.count}次`;
+          tier1Txt.textContent = `飲水 ${waterMl}/${goal}ml ｜ 已記 ${loggedMealsCount}/3 餐`;
         }
         const sideNutriTxt = document.getElementById('ttSideNutritionText');
         if (sideNutriTxt) {
-          sideNutriTxt.textContent = `蛋白質 ${ev.proteinG}/${proteinGoal}g ｜ 飲水 ${waterMl}/${goal}ml ｜ 運動 ${ev.exStats.count}次`;
+          sideNutriTxt.textContent = `飲水 ${waterMl}/${goal}ml ｜ 已記 ${loggedMealsCount}/3 餐`;
         }
 
         // Tier 2: 2x2 Minimalist Overview Cards
-        const loggedMealsCount = [d.meals.breakfast, d.meals.lunch, d.meals.dinner].filter(x => (x || '').trim().length > 0).length;
         const cardA = document.getElementById('cardASummary');
-        if (cardA) cardA.textContent = `已記錄 ${loggedMealsCount} 餐 ｜ 蛋白質 ${ev.proteinG}/${proteinGoal}g`;
+        if (cardA) cardA.textContent = `飲水 ${waterMl}/${goal}ml ｜ 已記 ${loggedMealsCount}/3 餐`;
         const cardB = document.getElementById('cardBSummary');
         const cardBBar = document.getElementById('cardBBar');
         if (cardB) cardB.textContent = `${waterMl} / ${goal} ml (${pct}%)${waterMl >= goal ? ' 🎉' : ''}`;
@@ -2307,6 +2939,8 @@
           const pTxt = d.probioticDone ? '已補充' : '未補充';
           cardD.textContent = `腸道：${gTxt} ｜ 益生菌：${pTxt}`;
         }
+
+        if (typeof renderGutTransitTracker === 'function') renderGutTransitTracker();
 
         // Gut detail advice box (Panel D)
         const gutAdv = document.getElementById('gutDetailAdviceBox');
@@ -2415,6 +3049,89 @@
         }, 6000);
       }
 
+      function renderSettings7DayHistoryTable() {
+        const tbody = document.getElementById('settings7DayHistoryTbody');
+        const summaryEl = document.getElementById('settings7DaySummaryText');
+        if (!tbody) return;
+        let hist = {};
+        try {
+          const raw = localStorage.getItem(DAILY_HISTORY_KEY);
+          if (raw) hist = JSON.parse(raw) || {};
+        } catch (e) {}
+
+        const rows = [];
+        const todayKey = fmtDateKey(new Date());
+        const td = getNutritionDay(todayKey);
+        const tgs = td.gutSupplements || {};
+        const tSup = [tgs.psyllium ? '🌾' : '', tgs.yogurt ? '🥣' : '', (tgs.probiotic || td.probioticDone) ? '💊' : ''].filter(Boolean).join('');
+        const tMeals = td.meals || {};
+        const hasTodayProgress = (Number(td.waterMl) || 0) > 0 || Number(td.fiberPct) !== 25 || Boolean(tSup) || Boolean(td.bmDone)
+          || Boolean((tMeals.breakfast || '').trim() || (tMeals.lunch || '').trim() || (tMeals.dinner || '').trim());
+
+        if (hasTodayProgress) {
+          rows.push({
+            dateLabel: '今日 (即時)',
+            waterMl: Number(td.waterMl) || 0,
+            fiberPct: [25, 50, 100].includes(Number(td.fiberPct)) ? Number(td.fiberPct) : 25,
+            supplements: tSup,
+            bmDone: Boolean(td.bmDone),
+            bmTime: td.bmTime || ''
+          });
+        }
+
+        const histKeys = Object.keys(hist).filter(k => k !== todayKey).sort((a, b) => b.localeCompare(a));
+        for (const k of histKeys) {
+          if (rows.length >= 7) break;
+          const item = hist[k] || {};
+          const parts = k.split('-');
+          const mmdd = parts.length === 3 ? `${parts[1]}/${parts[2]}` : k;
+          const igs = item.gutSupplements || {};
+          const sup = typeof item.supplements === 'string'
+            ? item.supplements
+            : [igs.psyllium ? '🌾' : '', igs.yogurt ? '🥣' : '', igs.probiotic ? '💊' : ''].filter(Boolean).join('');
+          rows.push({
+            dateLabel: mmdd,
+            waterMl: Number(item.waterMl) || 0,
+            fiberPct: [25, 50, 100].includes(Number(item.fiberPct)) ? Number(item.fiberPct) : 25,
+            supplements: sup,
+            bmDone: Boolean(item.bmDone || (item.bowelDone && item.bowelDone !== '—')),
+            bmTime: item.bmTime || (item.bowelDone && item.bowelDone !== '—' ? item.bowelDone.replace(/^✓\s*/, '') : '')
+          });
+        }
+
+        const waterGoal = Math.max(500, Number(dailyNutritionState.waterGoalMl) || 2000);
+        const waterOkCount = rows.filter(r => r.waterMl >= waterGoal).length;
+        const bmOkCount = rows.filter(r => r.bmDone).length;
+        if (summaryEl) {
+          summaryEl.textContent = `近 7 日達標：飲水達標 ${waterOkCount}/7 天 ｜ 順暢排便 ${bmOkCount}/7 天`;
+        }
+
+        if (rows.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" class="py-3.5 px-3 text-center text-slate-400">尚無跨日歸檔紀錄，系統將於每日午夜自動結算並累積顯示於此。</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = rows.map(r => {
+          const waterOk = r.waterMl >= waterGoal;
+          const waterHtml = waterOk
+            ? `<span class="font-bold text-[#2F5241] dark:text-emerald-300">${r.waterMl}ml ✓</span>`
+            : `<span class="text-slate-600 dark:text-slate-300">${r.waterMl}ml</span>`;
+          const supHtml = r.supplements ? escapeHtml(r.supplements) : '<span class="text-slate-400">—</span>';
+          const bmHtml = r.bmDone
+            ? `<span class="font-bold text-[#2F5241] dark:text-emerald-300">✓ ${escapeHtml(r.bmTime || '已排便')}</span>`
+            : `<span class="text-slate-400">未紀錄</span>`;
+          return `
+            <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+              <td class="py-2 px-2.5 font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap">${escapeHtml(r.dateLabel)}</td>
+              <td class="py-2 px-2 tabular-nums whitespace-nowrap">${waterHtml}</td>
+              <td class="py-2 px-2 tabular-nums text-slate-600 dark:text-slate-300">${r.fiberPct}%</td>
+              <td class="py-2 px-2 whitespace-nowrap">${supHtml}</td>
+              <td class="py-2 px-2.5 whitespace-nowrap">${bmHtml}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
       function renderAutoSnapshotsList() {
         const list = document.getElementById('autoSnapshotsList');
         const badge = document.getElementById('snapshotsCountBadge');
@@ -2466,6 +3183,7 @@
               dailyNutritionState = Object.assign({}, dailyNutritionState, snap.payload.dailyNutrition);
               saveDailyNutrition();
             }
+
             renderAllActiveViews();
             if (state.activeTab === 'nutrition') renderNutrition();
             showToast(`已成功還原至 ${snap.timeLabel} 的歷史快照！`);
@@ -2757,20 +3475,23 @@
         legendBox.appendChild(freeItem);
 
         const ctx = document.getElementById('dashPieCanvas').getContext('2d');
-        if (dashPieChart) {
-          dashPieChart.destroy();
-          dashPieChart = null;
-        }
         if (window.Chart) {
-          dashPieChart = new window.Chart(ctx, {
-            type: 'doughnut',
-            data: { labels, datasets: [{ data: dataVals, backgroundColor: colors, borderWidth: 2, borderColor: '#ffffff' }] },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } }
-            }
-          });
+          if (dashPieChart) {
+            dashPieChart.data.labels = labels;
+            dashPieChart.data.datasets[0].data = dataVals;
+            dashPieChart.data.datasets[0].backgroundColor = colors;
+            dashPieChart.update('none');
+          } else {
+            dashPieChart = new window.Chart(ctx, {
+              type: 'doughnut',
+              data: { labels, datasets: [{ data: dataVals, backgroundColor: colors, borderWidth: 2, borderColor: '#ffffff' }] },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } }
+              }
+            });
+          }
         }
 
         renderTop3Tasks();
@@ -3631,116 +4352,34 @@
         }
       }
 
-      function renderNutritionEval() {
-        const catMap = { ...ING_CAT_MAP };
-        (state.customIngredients || []).forEach(ci => {
-          catMap[ci.name] = ci.cat;
-        });
-
-        let pCnt = 0, cCnt = 0, fCnt = 0;
-        (state.selectedIngs || []).forEach(name => {
-          const c = catMap[name];
-          if (c === 'protein') pCnt++;
-          else if (c === 'carb') cCnt++;
-          else if (c === 'fiber') fCnt++;
-        });
-
-        const pPct = Math.min(100, pCnt * 45);
-        const cPct = Math.min(100, cCnt * 50);
-        const fPct = Math.min(100, fCnt * 50);
-
-        document.getElementById('nutriProteinPct').textContent = `${pPct}%`;
-        document.getElementById('nutriProteinBar').style.width = `${pPct}%`;
-        document.getElementById('nutriCarbPct').textContent = `${cPct}%`;
-        document.getElementById('nutriCarbBar').style.width = `${cPct}%`;
-        document.getElementById('nutriFiberPct').textContent = `${fPct}%`;
-        document.getElementById('nutriFiberBar').style.width = `${fPct}%`;
-
-        let msg = '';
-        if (pPct >= 80 && cPct >= 50 && fPct >= 50) {
-          msg = `蛋白質達標率 ${pPct}%、碳水 ${cPct}%、纖維 ${fPct}%，三大營養素超級均衡！海豹營養師給你一個讚 👍`;
-        } else if (pPct >= 80 && fPct < 50) {
-          msg = `蛋白質達標率 ${pPct}% 表現很棒！膳食纖維稍微偏低，下一餐加一份燙青菜或芭樂就完美平衡囉 🥦`;
-        } else if (pPct < 50) {
-          msg = `目前蛋白質只有 ${pPct}%，記得搭配水煮蛋、雞胸肉或無糖豆漿，才不會下午容易餓喔 💪`;
-        } else if (cPct < 50) {
-          msg = `蛋白質 ${pPct}% 不錯喔！可以再搭半顆地瓜或一碗燕麥補充優質碳水，大腦才有能量讀書！`;
-        } else {
-          msg = `目前營養進度：蛋白質 ${pPct}%、碳水 ${cPct}%、纖維 ${fPct}%，再多勾選幾樣手邊食材看看搭配建議吧！`;
-        }
-        document.getElementById('sealDietitianText').textContent = msg;
-      }
-
       function renderNutrition() {
-        renderSleepModule();
-
-        document.getElementById('waterCountLabel').textContent = `${state.waterCups} / 8 杯`;
         const wGrid = document.getElementById('waterCupsGrid');
-        wGrid.innerHTML = '';
-        for (let i = 1; i <= 8; i++) {
-          const filled = i <= state.waterCups;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = `h-9 rounded-xl border text-xs font-bold transition-all ${filled ? 'bg-[#EBF1F6] border-[#6B8CAE] text-[#36516E]' : 'bg-[#F8F9FA] border-slate-200 text-slate-400'}`;
-          btn.textContent = '💧';
-          btn.addEventListener('click', () => {
-            state.waterCups = i === state.waterCups ? i - 1 : i;
-            saveState();
-            renderNutrition();
-          });
-          wGrid.appendChild(btn);
+        if (wGrid) {
+          wGrid.innerHTML = '';
+          const wcLbl = document.getElementById('waterCountLabel');
+          if (wcLbl) wcLbl.textContent = `${state.waterCups} / 8 杯`;
+          for (let i = 1; i <= 8; i++) {
+            const filled = i <= state.waterCups;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `h-9 rounded-xl border text-xs font-bold transition-all ${filled ? 'bg-[#EDF2F6] border-[#4A7C9B] text-[#4A7C9B]' : 'bg-[#F6F7F9] border-slate-200 text-slate-400'}`;
+            btn.textContent = '💧';
+            btn.addEventListener('click', () => {
+              state.waterCups = i === state.waterCups ? i - 1 : i;
+              const d = getNutritionDay(activeMealDateKey || fmtDateKey(new Date()));
+              d.waterMl = state.waterCups * 250;
+              saveDailyNutrition();
+              saveState();
+              renderNutrition();
+              renderDailyBriefingCard();
+            });
+            wGrid.appendChild(btn);
+          }
         }
-
-        const eqBox = document.getElementById('nutriEquipList');
-        eqBox.innerHTML = '';
-        EQUIP_LIST.forEach(eq => {
-          const active = state.selectedEquip.includes(eq);
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = active ? 'px-3 py-1.5 rounded-full text-xs font-semibold bg-[#7A9A8B] text-white' : 'px-3 py-1.5 rounded-full text-xs font-medium bg-[#F8F9FA] border border-slate-200 text-slate-600';
-          btn.textContent = eq;
-          btn.addEventListener('click', () => {
-            if (active) state.selectedEquip = state.selectedEquip.filter(x => x !== eq);
-            else state.selectedEquip.push(eq);
-            saveState();
-            renderNutrition();
-          });
-          eqBox.appendChild(btn);
-        });
-
-        const allIngs = [...ING_LIST, ...(state.customIngredients || []).map(x => x.name)];
-        const ingBox = document.getElementById('nutriIngList');
-        ingBox.innerHTML = '';
-        allIngs.forEach(ing => {
-          const active = state.selectedIngs.includes(ing);
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = active ? 'px-3 py-1.5 rounded-full text-xs font-semibold bg-[#D4A373] text-white' : 'px-3 py-1.5 rounded-full text-xs font-medium bg-[#F8F9FA] border border-slate-200 text-slate-600';
-          btn.textContent = ing;
-          btn.addEventListener('click', () => {
-            if (active) state.selectedIngs = state.selectedIngs.filter(x => x !== ing);
-            else state.selectedIngs.push(ing);
-            saveState();
-            renderNutrition();
-          });
-          ingBox.appendChild(btn);
-        });
-
-        renderNutritionEval();
+        renderDailyHydrationAndMeals();
+        renderSleepModule();
       }
 
-      function generateHealthMeal() {
-        const equips = state.selectedEquip.length ? state.selectedEquip.join(' / ') : '電鍋';
-        const ings = state.selectedIngs.length ? state.selectedIngs : ['雞胸肉', '青菜', '水煮蛋'];
-        const box = document.getElementById('nutriRecipeBox');
-        box.classList.remove('hidden');
-        box.innerHTML = `
-          <div class="text-sm font-bold text-[#3B594B]">【${escapeHtml(equips)}】15 分鐘高蛋白均衡餐（${escapeHtml(ings.slice(0, 4).join('＋'))}）</div>
-          <p class="leading-relaxed">1. 將 ${escapeHtml(ings.slice(0, 3).join('、'))} 切好放入內鍋，灑少許海鹽、黑胡椒與一小匙橄欖油。<br>2. 以 ${escapeHtml(equips)} 加熱約 10–12 分鐘即可完成。<br><strong>營養重點：</strong>優質蛋白搭配高纖蔬菜，維持飽足感又不造成下午昏沉。</p>
-        `;
-      }
-
-      // Smart Reminder & Pomodoro
       function playChime() {
         try {
           const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -4795,7 +5434,7 @@
           const todaySlots = (state.slots || []).filter(s => Number(s.day) === now.getDay()).sort((a, b) => timeToMin(a.start) - timeToMin(b.start));
           const nextSlot = todaySlots.find(s => timeToMin(s.end) > nowM);
           const nextTxt = nextSlot ? `下一堂 ${nextSlot.start}「${nextSlot.title}」` : '今日課表已完成';
-          const tempTxt = liveWeather && liveWeather.temp !== null ? `臺南 ${Math.round(liveWeather.temp)}°C` : '臺南';
+          const tempTxt = (typeof tainanWeather !== 'undefined' && tainanWeather && tainanWeather.temp !== null) ? `臺南 ${Math.round(tainanWeather.temp)}°C` : '臺南';
           oneLine.textContent = `☀️ 今日 ${todaySlots.length} 堂課（${nextTxt}）｜蛋白質 ${evNow.proteinG}/${evNow.proteinGoal}g｜飲水 ${evNow.waterMl}/${evNow.goal}ml｜${tempTxt}`;
         }
 
@@ -5660,7 +6299,7 @@
         });
 
         // Nutrition actions
-        document.getElementById('generateHealthMealBtn').addEventListener('click', generateHealthMeal);
+
 
 
 
@@ -6061,11 +6700,7 @@
           saveDailyNutrition();
           renderDailyHydrationAndMeals();
         });
-        document.getElementById('proteinGoalInput').addEventListener('change', (e) => {
-          dailyNutritionState.proteinGoalG = Math.max(30, Math.min(250, Number(e.target.value) || 75));
-          saveDailyNutrition();
-          renderDailyHydrationAndMeals();
-        });
+
         document.querySelectorAll('.body-status-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             const d = getNutritionDay(activeMealDateKey);
@@ -6112,9 +6747,128 @@
             renderDailyHydrationAndMeals();
           });
         });
+        document.querySelectorAll('.gut-fiber-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const pct = Number(btn.getAttribute('data-fiber-pct')) || 25;
+            const d = getNutritionDay(activeMealDateKey);
+            d.fiberPct = pct;
+            saveDailyNutrition();
+            renderDailyHydrationAndMeals();
+          });
+        });
+        const bmToggleBtn = document.getElementById('gutBmToggleBtn');
+        if (bmToggleBtn) {
+          bmToggleBtn.addEventListener('click', () => {
+            const d = getNutritionDay(activeMealDateKey);
+            const rescueBox = document.getElementById('gutEmergencyRescueBox');
+            if (d.bmDone) {
+              d.bmDone = false;
+              d.bmTime = '';
+              if (rescueBox) rescueBox.removeAttribute('data-manual-open');
+              showToast('已取消今日排便打卡，應急方案已為您展開');
+            } else {
+              const now = new Date();
+              const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+              d.bmDone = true;
+              d.bmTime = hhmm;
+              if (rescueBox) rescueBox.removeAttribute('data-manual-open');
+              showToast(`✓ ${hhmm} 已完成順暢排便打卡！`);
+            }
+            saveDailyNutrition();
+            renderDailyHydrationAndMeals();
+          });
+        }
+        const emergencyToggleBtn = document.getElementById('gutEmergencyToggleBtn');
+        if (emergencyToggleBtn) {
+          emergencyToggleBtn.addEventListener('click', () => {
+            const rescueBox = document.getElementById('gutEmergencyRescueBox');
+            const rescueBody = document.getElementById('gutEmergencyBody');
+            if (!rescueBox || !rescueBody) return;
+            const willOpen = rescueBody.classList.contains('hidden');
+            rescueBox.setAttribute('data-manual-open', willOpen ? 'true' : 'false');
+            renderGutTransitTracker();
+          });
+        }
+        document.querySelectorAll('.gut-ctx-toggle').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-gut-ctx');
+            const d = getNutritionDay(activeMealDateKey);
+            const cur = detectGutScheduleContexts(activeMealDateKey)[key];
+            d.gutContexts[key].enabled = !cur.active;
+            if (!cur.active && !d.gutContexts[key].time) {
+              d.gutContexts[key].time = cur.start;
+            }
+            saveDailyNutrition();
+            renderDailyHydrationAndMeals();
+          });
+        });
+        document.querySelectorAll('.gut-ctx-time-input').forEach(inp => {
+          inp.addEventListener('change', (e) => {
+            const key = inp.getAttribute('data-gut-ctx-time');
+            const d = getNutritionDay(activeMealDateKey);
+            d.gutContexts[key].enabled = true;
+            d.gutContexts[key].time = e.target.value || '';
+            saveDailyNutrition();
+            renderDailyHydrationAndMeals();
+          });
+        });
+        const resetCtxBtn = document.getElementById('gutContextAutoResetBtn');
+        if (resetCtxBtn) {
+          resetCtxBtn.addEventListener('click', () => {
+            const d = getNutritionDay(activeMealDateKey);
+            d.gutContexts = {
+              exercise: { enabled: null, time: '' },
+              sedentary: { enabled: null, time: '' },
+              exam: { enabled: null, time: '' }
+            };
+            saveDailyNutrition();
+            renderDailyHydrationAndMeals();
+            showToast('已重設為自動偵測今日課表與行事曆情境');
+          });
+        }
+        document.querySelectorAll('.gut-sup-now-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-sup-now');
+            const d = getNutritionDay(activeMealDateKey);
+            const now = new Date();
+            const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            d.gutSupplements[key] = hhmm;
+            if (key === 'probiotic') d.probioticDone = true;
+            saveDailyNutrition();
+            renderDailyHydrationAndMeals();
+            const names = { psyllium: '洋車前子', yogurt: '無糖優格', probiotic: '益生菌' };
+            showToast(`已打卡 ${names[key] || key} 時間：${hhmm}`);
+          });
+        });
+        document.querySelectorAll('.gut-sup-time-input').forEach(inp => {
+          inp.addEventListener('change', (e) => {
+            const key = inp.getAttribute('data-sup-time');
+            const d = getNutritionDay(activeMealDateKey);
+            d.gutSupplements[key] = e.target.value || '';
+            if (key === 'probiotic') d.probioticDone = Boolean(e.target.value);
+            saveDailyNutrition();
+            renderDailyHydrationAndMeals();
+          });
+        });
+        document.querySelectorAll('.gut-sup-clear-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-sup-clear');
+            const d = getNutritionDay(activeMealDateKey);
+            d.gutSupplements[key] = '';
+            if (key === 'probiotic') d.probioticDone = false;
+            saveDailyNutrition();
+            renderDailyHydrationAndMeals();
+          });
+        });
         document.getElementById('probioticDoneCheckbox').addEventListener('change', (e) => {
           const d = getNutritionDay(activeMealDateKey);
           d.probioticDone = e.target.checked;
+          if (e.target.checked && !d.gutSupplements.probiotic) {
+            const now = new Date();
+            d.gutSupplements.probiotic = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+          } else if (!e.target.checked) {
+            d.gutSupplements.probiotic = '';
+          }
           saveDailyNutrition();
           renderDailyHydrationAndMeals();
         });
@@ -6137,61 +6891,38 @@
             renderDailyHydrationAndMeals();
           }
         });
-        document.querySelectorAll('.fullness-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
+        document.getElementById('tabWaterQuick250Btn').addEventListener('click', () => adjustWaterMl(250));
+        document.getElementById('panelAQuick250Btn').addEventListener('click', () => {
+          adjustWaterMl(250);
+          showToast('已記錄喝水 +250ml 💧');
+        });
+        [
+          { id: 'mealBreakfastInput', key: 'breakfast', label: '🌅 早餐' },
+          { id: 'mealLunchInput', key: 'lunch', label: '☀️ 午餐' },
+          { id: 'mealDinnerInput', key: 'dinner', label: '🌙 晚餐' }
+        ].forEach(cfg => {
+          const el = document.getElementById(cfg.id);
+          if (!el) return;
+          const saveMealField = (showFeedback) => {
             const d = getNutritionDay(activeMealDateKey);
-            d.meals.fullness = btn.getAttribute('data-fullness');
+            const val = el.value.trim();
+            if (d.meals[cfg.key] === val) return;
+            d.meals[cfg.key] = val;
             saveDailyNutrition();
             renderDailyHydrationAndMeals();
+            renderDashboard();
+            renderDailyBriefingCard();
+            saveState();
+            if (showFeedback) showToast(`已自動保存 ${cfg.label} 紀錄 ✨`);
+          };
+          el.addEventListener('blur', () => saveMealField(false));
+          el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              saveMealField(true);
+              el.blur();
+            }
           });
-        });
-        document.getElementById('offSearchBtn').addEventListener('click', () => {
-          searchOpenFoodFacts(document.getElementById('offSearchInput').value);
-        });
-        document.getElementById('offSearchInput').addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            searchOpenFoodFacts(e.target.value);
-          }
-        });
-        document.getElementById('offGramsInput').addEventListener('input', updateOffScaledPreview);
-        document.getElementById('offAddFoodBtn').addEventListener('click', () => {
-          if (!selectedOffFood) return;
-          const grams = Math.max(1, Number(document.getElementById('offGramsInput').value) || 100);
-          const mealSlot = document.getElementById('offMealTargetSelect').value || 'lunch';
-          const proteinG = +((selectedOffFood.protein100g * grams) / 100).toFixed(1);
-          const kcal = Math.round((selectedOffFood.kcal100g * grams) / 100);
-
-          const d = getNutritionDay(activeMealDateKey);
-          d.loggedFoods.push({
-            id: 'lf_' + Date.now(),
-            name: selectedOffFood.name,
-            grams,
-            proteinG,
-            kcal,
-            mealSlot
-          });
-          const label = `${selectedOffFood.name}(${grams}g)`;
-          const curMealTxt = (d.meals[mealSlot] || '').trim();
-          d.meals[mealSlot] = curMealTxt ? `${curMealTxt}、${label}` : label;
-
-          if (!verifiedFoodsCache.some(f => f.name === selectedOffFood.name)) {
-            verifiedFoodsCache.unshift(selectedOffFood);
-            saveVerifiedFoods();
-          }
-          saveDailyNutrition();
-          renderDailyHydrationAndMeals();
-          showToast(`已加入「${selectedOffFood.name} ${grams}g」（蛋白質 +${proteinG}g）並存入本地資料庫！`);
-        });
-        document.getElementById('saveMealRecordBtn').addEventListener('click', () => {
-          const d = getNutritionDay(activeMealDateKey);
-          d.meals.breakfast = document.getElementById('mealBreakfastInput').value.trim();
-          d.meals.lunch = document.getElementById('mealLunchInput').value.trim();
-          d.meals.dinner = document.getElementById('mealDinnerInput').value.trim();
-          d.meals.snack = document.getElementById('mealSnackInput').value.trim();
-          saveDailyNutrition();
-          renderDailyHydrationAndMeals();
-          showToast('已儲存三餐飲食紀錄並更新營養評估 🍽️');
         });
 
         document.getElementById('jsonBackupBtn').addEventListener('click', () => {
@@ -6313,6 +7044,7 @@
         });
         document.getElementById('openSettingsModalBtn').addEventListener('click', () => {
           renderAutoSnapshotsList();
+          renderSettings7DayHistoryTable();
           const m = document.getElementById('settingsBackupModal');
           if (m) { m.classList.remove('hidden'); m.classList.add('flex'); if (window.lucide) window.lucide.createIcons(); }
         });
@@ -6401,23 +7133,6 @@
           renderDashboard();
           showToast(`已打卡今日睡眠 ${hrs} 小時，並同步更新至圓餅圖！`);
         });
-        document.getElementById('addCustomIngForm').addEventListener('submit', (e) => {
-          e.preventDefault();
-          const name = document.getElementById('customIngNameInput').value.trim();
-          const cat = document.getElementById('customIngCatSelect').value;
-          if (!name) return;
-          if (!Array.isArray(state.customIngredients)) state.customIngredients = [];
-          if (!state.customIngredients.some(x => x.name === name) && !ING_LIST.includes(name)) {
-            state.customIngredients.push({ name, cat });
-          }
-          if (!state.selectedIngs.includes(name)) state.selectedIngs.push(name);
-          document.getElementById('customIngNameInput').value = '';
-          saveState();
-          renderNutrition();
-          showToast(`已新增食材「${name}」並自動勾選`);
-        });
-
-
         document.getElementById('toggleTimetableLayoutBtn').addEventListener('click', () => {
           mobileForceFullGrid = !mobileForceFullGrid;
           const mob = document.getElementById('mobileTimetableView');
@@ -6493,7 +7208,7 @@
       updatePomoUI();
       renderAiChat();
       if (window.lucide) window.lucide.createIcons();
-      setInterval(() => { updateSealAppearance(); checkReminderClock(); updateTimetableNowLine(); checkDailyRollover(); if (Date.now() - lastStretchTs >= 45 * 60000) triggerSedentaryWaterReminder(); }, 30000);
+      setInterval(() => { updateSealAppearance(); checkReminderClock(); updateTimetableNowLine(); checkDailyRollover(); if (typeof renderGutTransitTracker === 'function') renderGutTransitTracker(); if (Date.now() - lastStretchTs >= 45 * 60000) triggerSedentaryWaterReminder(); }, 30000);
     })();
   </script>
 </body>
