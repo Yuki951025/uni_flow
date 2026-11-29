@@ -162,7 +162,7 @@
           <span>✅ 待辦清單</span>
           <span id="todosPendingBadge" class="hidden ml-1.5 px-1.5 py-0.5 rounded-full bg-[#7D9482] text-white text-[10px] font-bold tabular-nums">0</span>
         </button>
-        <button type="button" data-nav="nutrition" class="nav-tab-btn shrink-0 min-h-[40px] px-4 py-1.5 rounded-full text-xs font-semibold transition-all">🌿 健康管理</button>
+        <button type="button" data-nav="nutrition" class="nav-tab-btn shrink-0 min-h-[40px] px-4 py-1.5 rounded-full text-xs font-semibold transition-all">🌿 健康與腸胃管理</button>
         <button type="button" data-nav="focus" class="nav-tab-btn shrink-0 min-h-[40px] px-4 py-1.5 rounded-full text-xs font-semibold transition-all">⏱️ 專注計時器</button>
         <button type="button" data-nav="settings" class="nav-tab-btn relative shrink-0 min-h-[40px] px-4 py-1.5 rounded-full text-xs font-semibold transition-all">
           <span>⚙️ 設定與歷史分析</span>
@@ -3936,16 +3936,24 @@
         if (delBtnEl) delBtnEl.classList.toggle('hidden', hist.length === 0);
       }
 
+      function resolveLocalDateTimeTs(dateKey, timeStr) {
+        if (!timeStr || !/^\d{1,2}:\d{2}$/.test(String(timeStr).trim())) return null;
+        const dk = (dateKey && /^\d{4}-\d{2}-\d{2}$/.test(dateKey)) ? dateKey : fmtDateKey(new Date());
+        const [y, m, d] = dk.split('-').map(Number);
+        const [hh, mm] = String(timeStr).trim().split(':').map(Number);
+        const dt = new Date(y, m - 1, d, hh, mm, 0, 0);
+        return Number.isNaN(dt.getTime()) ? null : dt.getTime();
+      }
+
       function resolveIntakeTimestamp(dateKey, timeStr, existingTs) {
         if (typeof existingTs === 'number' && existingTs > 0) return existingTs;
-        if (!timeStr || !/^\d{2}:\d{2}$/.test(timeStr)) return null;
-        const dt = new Date(`${dateKey || fmtDateKey(new Date())}T${timeStr}:00`);
-        if (Number.isNaN(dt.getTime())) return null;
-        if (dateKey === fmtDateKey(new Date()) && dt.getTime() > Date.now()) {
+        const ts = resolveLocalDateTimeTs(dateKey, timeStr);
+        if (!ts) return null;
+        if (dateKey === fmtDateKey(new Date()) && ts > Date.now()) {
           // If entered time is later than now without explicit tomorrow flag, treat as yesterday
-          dt.setTime(dt.getTime() - 86400000);
+          return ts - 86400000;
         }
-        return dt.getTime();
+        return ts;
       }
 
       function getIntakeDayTag(ts, timeStr) {
@@ -6009,9 +6017,9 @@
             feastCard.classList.add('hidden');
           }
         }
-        if (bInp) bInp.value = d.meals.breakfast || '';
-        if (lInp) lInp.value = d.meals.lunch || '';
-        if (dInp) dInp.value = d.meals.dinner || '';
+        if (bInp && document.activeElement !== bInp) bInp.value = d.meals.breakfast || '';
+        if (lInp && document.activeElement !== lInp) lInp.value = d.meals.lunch || '';
+        if (dInp && document.activeElement !== dInp) dInp.value = d.meals.dinner || '';
         const fmtTsInput = (tsVal) => {
           if (typeof tsVal !== 'number' || tsVal <= 0) return '';
           const dt = new Date(tsVal);
@@ -11384,18 +11392,27 @@
           renderDailyHydrationAndMeals();
         });
         document.querySelectorAll('.meal-time-input').forEach(inp => {
-          inp.addEventListener('change', (e) => {
+          const handleMealTimeSave = (e) => {
             const key = inp.getAttribute('data-meal-time');
             const d = getNutritionDay(activeMealDateKey);
+            if (!d.meals) d.meals = { breakfast: '', lunch: '', dinner: '', snack: '', fullness: '' };
             if (!d.mealTs) d.mealTs = { breakfast: null, lunch: null, dinner: null };
-            d.mealTs[key] = e.target.value ? resolveIntakeTimestamp(activeMealDateKey, e.target.value, null) : null;
+            const textIdMap = { breakfast: 'mealBreakfastInput', lunch: 'mealLunchInput', dinner: 'mealDinnerInput' };
+            const textEl = document.getElementById(textIdMap[key]);
+            if (textEl && textEl.value.trim()) d.meals[key] = textEl.value.trim();
+            const rawTime = (e.target && e.target.value) ? e.target.value.trim() : '';
+            const nextTs = rawTime ? resolveLocalDateTimeTs(activeMealDateKey, rawTime) : null;
+            d.mealTs[key] = nextTs;
             const mLblMap = { breakfast: '🌅 早餐', lunch: '☀️ 午餐', dinner: '🌙 晚餐' };
-            if ((d.meals && d.meals[key] || '').trim() || !e.target.value) {
-              upsertDigestionQueueItem(activeMealDateKey, key, mLblMap[key] || key, d.mealTs[key]);
-            }
+            upsertDigestionQueueItem(activeMealDateKey, key, mLblMap[key] || key, nextTs);
+            try { localStorage.setItem('uniflow_updated_at', String(Date.now())); } catch (err) {}
             saveDailyNutrition();
             renderDailyHydrationAndMeals();
-          });
+            if (typeof renderGutTransitTracker === 'function') renderGutTransitTracker();
+            saveState();
+          };
+          inp.addEventListener('change', handleMealTimeSave);
+          inp.addEventListener('input', handleMealTimeSave);
         });
         document.getElementById('mealRecordDateInput').addEventListener('change', (e) => {
           if (e.target.value) {
@@ -11440,39 +11457,63 @@
           showToast('已記錄喝水 +250ml 💧');
         });
         [
-          { id: 'mealBreakfastInput', key: 'breakfast', label: '🌅 早餐' },
-          { id: 'mealLunchInput', key: 'lunch', label: '☀️ 午餐' },
-          { id: 'mealDinnerInput', key: 'dinner', label: '🌙 晚餐' }
+          { id: 'mealBreakfastInput', timeId: 'mealTimeBreakfast', key: 'breakfast', label: '🌅 早餐' },
+          { id: 'mealLunchInput', timeId: 'mealTimeLunch', key: 'lunch', label: '☀️ 午餐' },
+          { id: 'mealDinnerInput', timeId: 'mealTimeDinner', key: 'dinner', label: '🌙 晚餐' }
         ].forEach(cfg => {
           const el = document.getElementById(cfg.id);
           if (!el) return;
+          let mealInputTimer = null;
           el.addEventListener('focus', () => {
             lastFocusedMealKey = cfg.key;
             updateQuickMealTargetLabel();
           });
-          const saveMealField = (showFeedback) => {
+          const saveMealField = (showFeedback, forceSync) => {
             const d = getNutritionDay(activeMealDateKey);
-            const val = el.value.trim();
-            if (d.meals[cfg.key] === val) return;
-            d.meals[cfg.key] = val;
+            if (!d.meals) d.meals = { breakfast: '', lunch: '', dinner: '', snack: '', fullness: '' };
             if (!d.mealTs) d.mealTs = { breakfast: null, lunch: null, dinner: null };
-            if (val && !d.mealTs[cfg.key]) d.mealTs[cfg.key] = Date.now();
-            if (!val) d.mealTs[cfg.key] = null;
+            const val = el.value.trim();
+            const timeEl = document.getElementById(cfg.timeId);
+            const timeVal = timeEl ? timeEl.value.trim() : '';
+            if (!forceSync && d.meals[cfg.key] === val && ((val && d.mealTs[cfg.key]) || (!val && !d.mealTs[cfg.key]))) return;
+            d.meals[cfg.key] = val;
+            if (val) {
+              if (!d.mealTs[cfg.key]) {
+                d.mealTs[cfg.key] = (timeVal ? resolveLocalDateTimeTs(activeMealDateKey, timeVal) : null) || Date.now();
+              }
+              if (timeEl && !timeVal) {
+                const dt = new Date(d.mealTs[cfg.key]);
+                timeEl.value = `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
+              }
+            } else {
+              d.mealTs[cfg.key] = null;
+              if (timeEl && document.activeElement !== timeEl) timeEl.value = '';
+            }
             upsertDigestionQueueItem(activeMealDateKey, cfg.key, cfg.label, d.mealTs[cfg.key]);
             autoUpgradeFiberFromMeals(d);
             try { localStorage.setItem('uniflow_updated_at', String(Date.now())); } catch (e) {}
             saveDailyNutrition();
             renderDailyHydrationAndMeals();
+            if (typeof renderGutTransitTracker === 'function') renderGutTransitTracker();
             renderDashboard();
             renderDailyBriefingCard();
             saveState();
             if (showFeedback) showToast(`已自動保存 ${cfg.label} 紀錄 ✨`);
           };
-          el.addEventListener('blur', () => saveMealField(false));
+          el.addEventListener('input', () => {
+            clearTimeout(mealInputTimer);
+            mealInputTimer = setTimeout(() => saveMealField(false, true), 220);
+          });
+          el.addEventListener('change', () => saveMealField(false, true));
+          el.addEventListener('blur', () => {
+            clearTimeout(mealInputTimer);
+            saveMealField(false, true);
+          });
           el.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') {
               e.preventDefault();
-              saveMealField(true);
+              clearTimeout(mealInputTimer);
+              saveMealField(true, true);
               el.blur();
             }
           });
