@@ -870,23 +870,26 @@
             <div class="space-y-2.5">
               <div class="flex items-center gap-2">
                 <label for="mealBreakfastInput" class="w-16 shrink-0 text-xs font-bold text-[#1E293B] dark:text-slate-200">🌅 早餐</label>
-                <input id="mealBreakfastInput" type="text" placeholder="例如：燕麥、水煮蛋..." class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6F7F9] dark:bg-slate-800 text-xs focus:outline-none focus:border-[#4A7C9B]" />
-                <input id="mealTimeBreakfast" data-meal-time="breakfast" type="time" title="早餐進食時間" class="meal-time-input w-24 shrink-0 px-2 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6F7F9] dark:bg-slate-800 text-[11px] font-semibold" />
+                <input id="mealBreakfastInput" name="breakfast-text" type="text" placeholder="例如：燕麥、水煮蛋..." class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6F7F9] dark:bg-slate-800 text-xs focus:outline-none focus:border-[#4A7C9B]" />
+                <select id="mealTimeBreakfast" name="breakfast-time" data-meal-time="breakfast" title="早餐進食時間（24小時制）" class="meal-time-input w-24 shrink-0 px-2 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6F7F9] dark:bg-slate-800 text-[11px] font-semibold"><option value="">--:--</option><option value="06:00">06:00</option><option value="06:30">06:30</option><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00">08:00</option><option value="08:30">08:30</option><option value="09:00">09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00">19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option><option value="23:00">23:00</option><option value="23:30">23:30</option></select>
               </div>
               <div class="flex items-center gap-2">
                 <label for="mealLunchInput" class="w-16 shrink-0 text-xs font-bold text-[#1E293B] dark:text-slate-200">☀️ 午餐</label>
-                <input id="mealLunchInput" type="text" placeholder="例如：雞胸肉、青菜..." class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6F7F9] dark:bg-slate-800 text-xs focus:outline-none focus:border-[#4A7C9B]" />
-                <input id="mealTimeLunch" data-meal-time="lunch" type="time" title="午餐進食時間" class="meal-time-input w-24 shrink-0 px-2 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6F7F9] dark:bg-slate-800 text-[11px] font-semibold" />
+                <input id="mealLunchInput" name="lunch-text" type="text" placeholder="例如：雞胸肉、青菜..." class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6F7F9] dark:bg-slate-800 text-xs focus:outline-none focus:border-[#4A7C9B]" />
+                <select id="mealTimeLunch" name="lunch-time" data-meal-time="lunch" title="午餐進食時間（24小時制）" class="meal-time-input w-24 shrink-0 px-2 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6F7F9] dark:bg-slate-800 text-[11px] font-semibold"><option value="">--:--</option><option value="06:00">06:00</option><option value="06:30">06:30</option><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00">08:00</option><option value="08:30">08:30</option><option value="09:00">09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00">19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option><option value="23:00">23:00</option><option value="23:30">23:30</option></select>
               </div>
               <div class="flex items-center gap-2">
                 <label for="mealDinnerInput" class="w-16 shrink-0 text-xs font-bold text-[#1E293B] dark:text-slate-200">🌙 晚餐</label>
-                <input id="mealDinnerInput" type="text" placeholder="例如：毛豆、地瓜..." class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6F7F9] dark:bg-slate-800 text-xs focus:outline-none focus:border-[#4A7C9B]" />
-                <input id="mealTimeDinner" data-meal-time="dinner" type="time" title="晚餐進食時間" class="meal-time-input w-24 shrink-0 px-2 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6F7F9] dark:bg-slate-800 text-[11px] font-semibold" />
+                <input id="mealDinnerInput" name="dinner-text" type="text" placeholder="例如：毛豆、地瓜..." class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6F7F9] dark:bg-slate-800 text-xs focus:outline-none focus:border-[#4A7C9B]" />
+                <select id="mealTimeDinner" name="dinner-time" data-meal-time="dinner" title="晚餐進食時間（24小時制）" class="meal-time-input w-24 shrink-0 px-2 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6F7F9] dark:bg-slate-800 text-[11px] font-semibold"><option value="">--:--</option><option value="06:00">06:00</option><option value="06:30">06:30</option><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00">08:00</option><option value="08:30">08:30</option><option value="09:00">09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00">19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option><option value="23:00">23:00</option><option value="23:30">23:30</option></select>
               </div>
             </div>
             <!-- Whole-Food Quick-Fill Pill Bar -->
             <div id="mealWholeFoodBar" class="pt-1 flex items-center gap-1.5 flex-wrap">
-              <span class="text-[11px] font-bold text-[#4A7C9B] dark:text-sky-300 shrink-0">快填至[<span id="mealQuickTargetLabel">午餐</span>]：</span>
+              <span class="text-[11px] font-bold text-[#4A7C9B] dark:text-sky-300 shrink-0">快填至[<span id="mealQuickTargetLabel">早餐</span>]：</span>
+              <button type="button" data-quick-meal-pick="breakfast" class="quick-meal-pick-btn px-2 py-0.5 rounded-full bg-[#EDF2EE] text-[10px] font-bold text-[#2F5241]">🌅早</button>
+              <button type="button" data-quick-meal-pick="lunch" class="quick-meal-pick-btn px-2 py-0.5 rounded-full bg-[#F3EFEA] text-[10px] font-semibold text-[#6B655E]">☀️午</button>
+              <button type="button" data-quick-meal-pick="dinner" class="quick-meal-pick-btn px-2 py-0.5 rounded-full bg-[#F3EFEA] text-[10px] font-semibold text-[#6B655E]">🌙晚</button>
               <button type="button" data-whole-food="麥片" class="meal-whole-food-btn px-2.5 py-1 rounded-full bg-[#F6F7F9] hover:bg-[#ECF3EF] dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 transition-colors">🥣 麥片</button>
               <button type="button" data-whole-food="水煮蛋" class="meal-whole-food-btn px-2.5 py-1 rounded-full bg-[#F6F7F9] hover:bg-[#ECF3EF] dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 transition-colors">🥚 水煮蛋</button>
               <button type="button" data-whole-food="無糖豆漿" class="meal-whole-food-btn px-2.5 py-1 rounded-full bg-[#F6F7F9] hover:bg-[#ECF3EF] dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 transition-colors">🥛 無糖豆漿</button>
@@ -5913,18 +5916,26 @@
         if (lastFocusedMealKey === 'breakfast' || lastFocusedMealKey === 'lunch' || lastFocusedMealKey === 'dinner') {
           return lastFocusedMealKey;
         }
-        const now = new Date();
-        const mins = now.getHours() * 60 + now.getMinutes();
-        if (mins < 10 * 60 + 30) return 'breakfast';
-        if (mins < 16 * 60 + 30) return 'lunch';
+        const d = (typeof getNutritionDay === 'function') ? getNutritionDay(activeMealDateKey) : null;
+        const m = (d && d.meals) ? d.meals : {};
+        if (!(m.breakfast || '').trim()) return 'breakfast';
+        if (!(m.lunch || '').trim()) return 'lunch';
         return 'dinner';
       }
 
       function updateQuickMealTargetLabel() {
+        const curTarget = getActiveQuickMealTarget();
         const lbl = document.getElementById('mealQuickTargetLabel');
-        if (!lbl) return;
-        const map = { breakfast: '早餐', lunch: '午餐', dinner: '晚餐' };
-        lbl.textContent = map[getActiveQuickMealTarget()] || '午餐';
+        if (lbl) {
+          const map = { breakfast: '早餐', lunch: '午餐', dinner: '晚餐' };
+          lbl.textContent = map[curTarget] || '早餐';
+        }
+        document.querySelectorAll('.quick-meal-pick-btn').forEach(b => {
+          const act = b.getAttribute('data-quick-meal-pick') === curTarget;
+          b.className = act
+            ? 'quick-meal-pick-btn px-2 py-0.5 rounded-full bg-[#EDF2EE] text-[10px] font-bold text-[#2F5241]'
+            : 'quick-meal-pick-btn px-2 py-0.5 rounded-full bg-[#F3EFEA] text-[10px] font-semibold text-[#6B655E]';
+        });
       }
 
       function autoUpgradeFiberFromMeals(d) {
@@ -6028,9 +6039,19 @@
         const mtB = document.getElementById('mealTimeBreakfast');
         const mtL = document.getElementById('mealTimeLunch');
         const mtD = document.getElementById('mealTimeDinner');
-        if (mtB && document.activeElement !== mtB) mtB.value = fmtTsInput(d.mealTs && d.mealTs.breakfast);
-        if (mtL && document.activeElement !== mtL) mtL.value = fmtTsInput(d.mealTs && d.mealTs.lunch);
-        if (mtD && document.activeElement !== mtD) mtD.value = fmtTsInput(d.mealTs && d.mealTs.dinner);
+        const setSelectTimeValue = (sel, hhmm) => {
+          if (!sel || document.activeElement === sel) return;
+          if (hhmm && ![...sel.options].some(o => o.value === hhmm)) {
+            const opt = document.createElement('option');
+            opt.value = hhmm;
+            opt.textContent = hhmm;
+            sel.appendChild(opt);
+          }
+          sel.value = hhmm || '';
+        };
+        setSelectTimeValue(mtB, fmtTsInput(d.mealTs && d.mealTs.breakfast));
+        setSelectTimeValue(mtL, fmtTsInput(d.mealTs && d.mealTs.lunch));
+        setSelectTimeValue(mtD, fmtTsInput(d.mealTs && d.mealTs.dinner));
 
         // 2. Hydration card
         const goalInp = document.getElementById('waterGoalInput');
@@ -10634,7 +10655,8 @@
             renderNutriAccordionUI();
           });
         });
-        document.getElementById('cardBQuick250Btn').addEventListener('click', (e) => {
+        const _cb250Btn = document.getElementById('cardBQuick250Btn');
+        if (_cb250Btn) _cb250Btn.addEventListener('click', (e) => {
           e.stopPropagation();
           adjustWaterMl(250);
           showToast('已記錄喝水 +250ml 💧');
@@ -11046,7 +11068,7 @@
         const minPomoStart = document.getElementById('minPomoStartBtn');
         if (minPomoStart) minPomoStart.addEventListener('click', () => document.getElementById('pomoStartPauseBtn').click());
         const minPomoTb = document.getElementById('minPomoToiletBtn');
-        if (minPomoTb) minPomoTb.addEventListener('click', () => document.getElementById('pomoToiletBreakBtn').click());
+        if (minPomoTb) minPomoTb.addEventListener('click', () => { const b = document.getElementById('pomoToiletBreakBtn'); if (b) b.click(); });
         const minW250 = document.getElementById('minWaterAdd250Btn');
         if (minW250) minW250.addEventListener('click', () => adjustWaterMl(250));
         const minW100 = document.getElementById('minWaterAdd100Btn');
@@ -11420,6 +11442,12 @@
             renderDailyHydrationAndMeals();
           }
         });
+        document.querySelectorAll('.quick-meal-pick-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            lastFocusedMealKey = btn.getAttribute('data-quick-meal-pick') || 'breakfast';
+            updateQuickMealTargetLabel();
+          });
+        });
         document.querySelectorAll('.meal-whole-food-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             const food = btn.getAttribute('data-whole-food');
@@ -11483,7 +11511,14 @@
               }
               if (timeEl && !timeVal) {
                 const dt = new Date(d.mealTs[cfg.key]);
-                timeEl.value = `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
+                const hhmm = `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
+                if (timeEl.tagName === 'SELECT' && ![...timeEl.options].some(o => o.value === hhmm)) {
+                  const opt = document.createElement('option');
+                  opt.value = hhmm;
+                  opt.textContent = hhmm;
+                  timeEl.appendChild(opt);
+                }
+                timeEl.value = hhmm;
               }
             } else {
               d.mealTs[cfg.key] = null;
@@ -11493,8 +11528,14 @@
             autoUpgradeFiberFromMeals(d);
             try { localStorage.setItem('uniflow_updated_at', String(Date.now())); } catch (e) {}
             saveDailyNutrition();
-            renderDailyHydrationAndMeals();
-            if (typeof renderGutTransitTracker === 'function') renderGutTransitTracker();
+            const cntNow = [d.meals.breakfast, d.meals.lunch, d.meals.dinner].filter(x => (x || '').trim().length > 0).length;
+            const mBadge = document.getElementById('mealsCountBadge');
+            if (mBadge) mBadge.textContent = `已記 ${cntNow}/3 餐`;
+            if (document.activeElement !== el) {
+              renderDailyHydrationAndMeals();
+            } else if (typeof renderGutTransitTracker === 'function') {
+              renderGutTransitTracker();
+            }
             renderDashboard();
             renderDailyBriefingCard();
             saveState();
