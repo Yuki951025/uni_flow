@@ -11,7 +11,7 @@
   </script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <style>
     /* [STYLE-1] 日系手帳莫蘭迪色票變數 */
     :root {
@@ -122,8 +122,12 @@
 
     @media print {
       @page {
-        size: landscape;
+        size: A4 landscape;
         margin: 8mm;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
       header, #mainNavTabs, #floatingSealWrap, #aiChatFloatBtn, #aiChatPanel,
       #toast, #syncSavedMicroTip, #undoToastBar, #smartReminderBanner,
@@ -161,9 +165,19 @@
       body.printing-weekly-timetable #desktopTimetableGrid > div {
         overflow: visible !important;
       }
+      body.printing-weekly-timetable #desktopTimetableGrid {
+        border: 1px solid #C8BFB4 !important;
+        zoom: 0.78;
+      }
       body.printing-weekly-timetable #desktopTimetableGrid .min-w-\[1260px\] {
         min-width: 0 !important;
         width: 100% !important;
+      }
+      body.printing-weekly-timetable .chk-empty,
+      body.printing-weekly-timetable .chk-empty * {
+        display: none !important;
+        border: none !important;
+        background: transparent !important;
       }
       body.printing-weekly-timetable #ttWeekPlanCheckStatsCard {
         display: block !important;
@@ -2103,9 +2117,9 @@
         });
       }
 
-      function exportPlanCheckToXlsx() {
-        if (typeof XLSX === 'undefined') {
-          showToast('Excel 匯出套件載入中，請稍候再試');
+      async function exportPlanCheckToXlsx() {
+        if (typeof ExcelJS === 'undefined') {
+          showToast('ExcelJS 匯出套件載入中，請稍候再試');
           return;
         }
         const now = new Date();
@@ -2117,48 +2131,42 @@
           .filter(s => Number(s.day) === todayIdx)
           .sort((a, b) => timeToMin(a.start) - timeToMin(b.start));
 
-        const rows = daySlots.map(s => {
+        const wb = new ExcelJS.Workbook();
+        const ws = wb.addWorksheet('今日_Plan_vs_Check');
+        ws.columns = [
+          { width: 15 }, { width: 26 }, { width: 14 }, { width: 26 }, { width: 14 }
+        ];
+        const hdr = ws.addRow(['時段', 'Plan 原定計畫', 'Plan 類別', 'Check 實際執行', '狀態']);
+        hdr.eachCell(c => {
+          c.font = { bold: true, color: { argb: 'FF4A4642' } };
+          c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF3EFEA' } };
+          c.alignment = { vertical: 'middle', horizontal: 'center' };
+          c.border = { top: { style: 'thin', color: { argb: 'FF8C857E' } }, bottom: { style: 'thin', color: { argb: 'FF8C857E' } }, left: { style: 'thin', color: { argb: 'FFC8BFB4' } }, right: { style: 'thin', color: { argb: 'FFC8BFB4' } } };
+        });
+
+        daySlots.forEach(s => {
           const ch = dayChecks[s.id];
-          return {
-            '日期': todayKey,
-            '時段': `${s.start} - ${s.end}`,
-            'Plan 原定計畫': s.title,
-            'Plan 類別': inferSlotCategoryName(s),
-            'Plan 時數(h)': slotDurationHours(s),
-            'Check 實際執行': ch && ch.done ? (ch.actualTitle || `✓ ${s.title}`) : '尚未記錄',
-            'Check 類別': ch && ch.done ? (ch.category || inferSlotCategoryName(s)) : '',
-            'Check 實際時數(h)': ch && ch.done ? (Number(ch.hours) || 0) : 0,
-            '狀態': ch && ch.done ? '✓ 已完成' : '未完成'
-          };
-        });
-        Object.entries(dayChecks).forEach(([cid, ch]) => {
-          if (ch && ch.isAdhoc && ch.done) {
-            rows.push({
-              '日期': todayKey,
-              '時段': '臨時新增',
-              'Plan 原定計畫': '—',
-              'Plan 類別': '—',
-              'Plan 時數(h)': 0,
-              'Check 實際執行': ch.actualTitle,
-              'Check 類別': ch.category || '其他',
-              'Check 實際時數(h)': Number(ch.hours) || 0
-            });
-          }
+          const chkText = (ch && ch.done) ? (ch.isChanged ? `${ch.actualTitle}` : '✓') : '';
+          const r = ws.addRow([`${s.start}–${s.end}`, s.title, inferSlotCategoryName(s), chkText, (ch && ch.done) ? '已完成' : '未記錄']);
+          r.eachCell((c, colNum) => {
+            c.alignment = { vertical: 'middle', horizontal: colNum === 4 || colNum === 5 ? 'center' : 'left', wrapText: true };
+            c.border = { bottom: { style: 'dotted', color: { argb: 'FFD8D0C5' } }, left: { style: 'thin', color: { argb: 'FFEAE4DC' } }, right: { style: 'thin', color: { argb: 'FFEAE4DC' } } };
+            if (colNum === 4 && ch && ch.done) {
+              c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: ch.isChanged ? 'FFF7EFE6' : 'FFEDF2EE' } };
+              c.font = { bold: true, color: { argb: ch.isChanged ? 'FF6B4C24' : 'FF2F5241' } };
+            }
+          });
         });
 
-        const dayManual = (pc.manualCategoryHours && pc.manualCategoryHours[todayKey]) ? pc.manualCategoryHours[todayKey] : {};
-        const catRows = pc.customCategories.map(cat => {
-          const pH = daySlots.filter(s => inferSlotCategoryName(s) === cat).reduce((sum, s) => sum + slotDurationHours(s), 0);
-          const autoA = Object.values(dayChecks).filter(ch => ch && ch.done && (ch.category || '其他') === cat).reduce((sum, ch) => sum + (Number(ch.hours) || 0), 0);
-          const aH = typeof dayManual[cat] === 'number' ? dayManual[cat] : autoA;
-          return { '類別': cat, '原定時數(h)': pH, '實際時數(h)': aH };
-        });
-
-        const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Plan_vs_Check');
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(catRows), '類別時數統計');
-        XLSX.writeFile(wb, `CampusFlow_Plan_vs_Check_${todayKey}.xlsx`);
-        showToast('已匯出 Excel (.xlsx) 課表與時數統計 📊');
+        const buf = await wb.xlsx.writeBuffer();
+        const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `CampusFlow_Plan_vs_Check_${todayKey}.xlsx`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('已匯出 Excel (.xlsx) 📊');
       }
 
       const TODOS_KEY = 'uniflow_todos';
@@ -5821,9 +5829,9 @@
         });
       }
 
-      function exportWeeklyPlanCheckToXlsx() {
-        if (typeof XLSX === 'undefined') {
-          showToast('Excel 匯出套件載入中，請稍候再試');
+      async function exportWeeklyPlanCheckToXlsx() {
+        if (typeof ExcelJS === 'undefined') {
+          showToast('ExcelJS 匯出套件載入中，請稍候再試');
           return;
         }
         const weekKey = getCurrentWeekKey();
@@ -5831,49 +5839,205 @@
         const days = [1, 2, 3, 4, 5, 6, 0];
         const allSlots = getEffectiveWeekSlots();
 
-        const rows = [];
-        for (let m = 7 * 60; m < 22 * 60 + 30; m += 30) {
-          const hh = String(Math.floor(m / 60)).padStart(2, '0');
-          const mm = String(m % 60).padStart(2, '0');
-          const endM = m + 30;
-          const eh = String(Math.floor(endM / 60)).padStart(2, '0');
-          const em = String(endM % 60).padStart(2, '0');
-          const row = { '時段': `${hh}:${mm}-${eh}:${em}` };
-
-          days.forEach(d => {
-            const dk = getDateKeyForWeekDay(d);
-            const dayName = DAY_LABELS[d];
-            const dayChecks = (pc.checksByDate && pc.checksByDate[dk]) ? pc.checksByDate[dk] : {};
-            const slot = allSlots.find(s => Number(s.day) === d && timeToMin(s.start) <= m && timeToMin(s.end) > m);
-            const planStr = slot ? `${slot.title}${slot.layer === 'temp' ? ' [暫存]' : ''}` : '';
-            let checkStr = '';
-            if (slot && dayChecks[slot.id] && dayChecks[slot.id].done) {
-              const ch = dayChecks[slot.id];
-              const cs = ch.customStart || ch.start || slot.start;
-              const ce = ch.customEnd || ch.end || slot.end;
-              const chTime = (cs && ce && (cs !== slot.start || ce !== slot.end)) ? ` (${cs}–${ce})` : '';
-              checkStr = ch.isChanged ? `${ch.actualTitle}${chTime}` : '✓';
-            } else {
-              const adhoc = Object.values(dayChecks).find(ch => {
-                if (!ch || !ch.isAdhoc || !ch.done) return false;
-                const cs = ch.customStart || ch.start;
-                const ce = ch.customEnd || ch.end;
-                return cs && ce && timeToMin(cs) < (m + 30) && timeToMin(ce) > m;
-              });
-              if (adhoc) {
-                const cs = adhoc.customStart || adhoc.start;
-                const ce = adhoc.customEnd || adhoc.end;
-                checkStr = `${adhoc.actualTitle} (${cs}–${ce})`;
-              }
+        let minStart = 7 * 60;
+        let maxEnd = 22 * 60 + 30;
+        allSlots.forEach(s => {
+          if (s.start && s.end) {
+            minStart = Math.min(minStart, timeToMin(s.start));
+            maxEnd = Math.max(maxEnd, timeToMin(s.end));
+          }
+        });
+        days.forEach(d => {
+          const dk = getDateKeyForWeekDay(d);
+          const dc = (pc.checksByDate && pc.checksByDate[dk]) ? pc.checksByDate[dk] : {};
+          Object.values(dc).forEach(ch => {
+            if (!ch || !ch.done) return;
+            const cs = ch.customStart || ch.start;
+            const ce = ch.customEnd || ch.end;
+            if (cs && ce) {
+              minStart = Math.min(minStart, timeToMin(cs));
+              maxEnd = Math.max(maxEnd, timeToMin(ce));
             }
-            row[`${dayName} Plan`] = planStr;
-            row[`${dayName} Check`] = checkStr;
           });
-          rows.push(row);
+        });
+        const startBound = Math.max(0, Math.floor(minStart / 30) * 30);
+        const endBound = Math.min(24 * 60, Math.ceil(maxEnd / 30) * 30);
+
+        const wb = new ExcelJS.Workbook();
+        const ws = wb.addWorksheet('雙軌週課表_Plan_Check', {
+          pageSetup: { paperSize: 9, orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 1 }
+        });
+
+        ws.getColumn(1).width = 12;
+        for (let c = 2; c <= 15; c++) ws.getColumn(c).width = 16;
+
+        // Row 1: Day headers (A1:A2 merged, B1:C1 .. N1:O1 merged)
+        ws.getCell(1, 1).value = '時間';
+        ws.mergeCells(1, 1, 2, 1);
+        days.forEach((d, idx) => {
+          const colP = 2 + idx * 2;
+          const colC = colP + 1;
+          ws.mergeCells(1, colP, 1, colC);
+          ws.getCell(1, colP).value = `${DAY_LABELS[d]} (${getDateLabelForWeekDay(d)})`;
+          ws.getCell(2, colP).value = 'plan';
+          ws.getCell(2, colC).value = 'check';
+        });
+
+        const darkSolid = { style: 'thin', color: { argb: 'FF8C857E' } };
+        const lightSolid = { style: 'thin', color: { argb: 'FFC8BFB4' } };
+        const dottedLine = { style: 'dotted', color: { argb: 'FFD8D0C5' } };
+
+        for (let r = 1; r <= 2; r++) {
+          ws.getRow(r).height = 22;
+          for (let c = 1; c <= 15; c++) {
+            const cell = ws.getCell(r, c);
+            const isCheckHdr = r === 2 && c > 1 && c % 2 === 1;
+            const isDayRight = c === 1 || (c > 1 && c % 2 === 1);
+            cell.font = { bold: true, size: 10, color: { argb: isCheckHdr ? 'FF2F5241' : 'FF4A4642' } };
+            cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: isCheckHdr ? 'FFEDF2EE' : 'FFF3EFEA' } };
+            cell.alignment = { vertical: 'middle', horizontal: 'center' };
+            cell.border = {
+              top: darkSolid,
+              bottom: r === 2 ? darkSolid : lightSolid,
+              left: (c === 1 || c % 2 === 0) ? darkSolid : lightSolid,
+              right: isDayRight ? darkSolid : lightSolid
+            };
+          }
         }
 
+        // Time rows (30-min steps)
+        const totalSlots = Math.floor((endBound - startBound) / 30);
+        const firstDataRow = 3;
+        for (let i = 0; i < totalSlots; i++) {
+          const m = startBound + i * 30;
+          const r = firstDataRow + i;
+          const hh = String(Math.floor(m / 60)).padStart(2, '0');
+          const mm = String(m % 60).padStart(2, '0');
+          const eh = String(Math.floor((m + 30) / 60)).padStart(2, '0');
+          const em = String((m + 30) % 60).padStart(2, '0');
+          ws.getRow(r).height = 20;
+          ws.getCell(r, 1).value = (mm === '00') ? `${hh}:00` : ':30';
+          for (let c = 1; c <= 15; c++) {
+            const cell = ws.getCell(r, c);
+            const isDayRight = c === 1 || (c > 1 && c % 2 === 1);
+            cell.font = { bold: (c === 1 && mm === '00'), size: 9, color: { argb: c === 1 ? (mm === '00' ? 'FF8C857E' : 'FFB0A89F') : 'FF4A4642' } };
+            cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
+            cell.border = {
+              top: dottedLine,
+              bottom: (i === totalSlots - 1) ? darkSolid : dottedLine,
+              left: (c === 1 || c % 2 === 0) ? darkSolid : lightSolid,
+              right: isDayRight ? darkSolid : lightSolid
+            };
+          }
+        }
+
+        const minToRowIdx = (minVal, isEnd = false) => {
+          const offset = (minVal - startBound) / 30;
+          const idx = isEnd ? Math.ceil(offset) - 1 : Math.floor(offset);
+          return Math.max(firstDataRow, Math.min(firstDataRow + totalSlots - 1, firstDataRow + idx));
+        };
+
+        const getPlanStyle = (s) => {
+          if (s.layer === 'temp') return { bg: 'FFFAF8F5', fg: 'FF4A4642', dashed: true };
+          if (s.cat === 'sport' || /早餐|午餐|晚餐|午休|休息/.test(s.title)) return { bg: 'FFEDF2EE', fg: 'FF2F5241', dashed: false };
+          if (s.cat === 'course') return { bg: 'FFEBF1F6', fg: 'FF36516E', dashed: false };
+          if (s.cat === 'study' || s.cat === 'metime' || s.cat === 'me') return { bg: 'FFF2EEF8', fg: 'FF4A3F5C', dashed: false };
+          return { bg: 'FFF7EFE6', fg: 'FF6B4C24', dashed: false };
+        };
+
+        const mergedKeys = new Set();
+        const safeMergeAndFill = (r1, r2, col, text, bgArgb, fgArgb, isDashed = false, fontSize = 9) => {
+          const topR = Math.min(r1, r2);
+          const botR = Math.max(r1, r2);
+          for (let rr = topR; rr <= botR; rr++) {
+            if (mergedKeys.has(`${rr}_${col}`)) return;
+          }
+          for (let rr = topR; rr <= botR; rr++) mergedKeys.add(`${rr}_${col}`);
+          if (botR > topR) ws.mergeCells(topR, col, botR, col);
+          const cell = ws.getCell(topR, col);
+          cell.value = text;
+          cell.font = { bold: true, size: fontSize, color: { argb: fgArgb } };
+          cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: bgArgb } };
+          cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
+          if (isDashed) {
+            for (let rr = topR; rr <= botR; rr++) {
+              const b = ws.getCell(rr, col).border || {};
+              ws.getCell(rr, col).border = {
+                ...b,
+                top: rr === topR ? { style: 'dashed', color: { argb: 'FF9CA3AF' } } : b.top,
+                bottom: rr === botR ? { style: 'dashed', color: { argb: 'FF9CA3AF' } } : b.bottom
+              };
+            }
+          }
+        };
+
+        // Populate Plan & Check blocks
+        days.forEach((d, idx) => {
+          const colP = 2 + idx * 2;
+          const colC = colP + 1;
+          const dk = getDateKeyForWeekDay(d);
+          const dayChecks = (pc.checksByDate && pc.checksByDate[dk]) ? pc.checksByDate[dk] : {};
+          const daySlots = allSlots.filter(s => Number(s.day) === d).sort((a, b) => timeToMin(a.start) - timeToMin(b.start));
+
+          daySlots.forEach(s => {
+            const sM = timeToMin(s.start);
+            const eM = timeToMin(s.end);
+            if (eM <= sM) return;
+            const r1 = minToRowIdx(sM, false);
+            const r2 = minToRowIdx(eM, true);
+            const st = getPlanStyle(s);
+            safeMergeAndFill(r1, r2, colP, `${s.title}
+${s.start}–${s.end}${s.layer === 'temp' ? ' [暫存]' : ''}`, st.bg, st.fg, st.dashed, 9);
+
+            const ch = dayChecks[s.id];
+            if (ch && ch.done) {
+              if (!ch.isChanged) {
+                safeMergeAndFill(r1, r2, colC, '✓', 'FF7D9482', 'FFFFFFFF', false, 12);
+              } else {
+                const cs = ch.customStart || ch.start || s.start;
+                const ce = ch.customEnd || ch.end || s.end;
+                const cr1 = minToRowIdx(timeToMin(cs), false);
+                const cr2 = minToRowIdx(timeToMin(ce), true);
+                safeMergeAndFill(cr1, cr2, colC, `${ch.actualTitle}
+${cs}–${ce}`, 'FFF7EFE6', 'FF6B4C24', false, 9);
+              }
+            }
+          });
+
+          Object.values(dayChecks).forEach(ch => {
+            if (!ch || !ch.isAdhoc || !ch.done) return;
+            const cs = ch.customStart || ch.start;
+            const ce = ch.customEnd || ch.end;
+            if (!cs || !ce || timeToMin(ce) <= timeToMin(cs)) return;
+            const cr1 = minToRowIdx(timeToMin(cs), false);
+            const cr2 = minToRowIdx(timeToMin(ce), true);
+            safeMergeAndFill(cr1, cr2, colC, `${ch.actualTitle}
+${cs}–${ce}`, 'FFF7EFE6', 'FF6B4C24', false, 9);
+          });
+        });
+
+        // Bottom Category Hours Summary (2 blank rows below)
+        const statRowStart = firstDataRow + totalSlots + 2;
+        ws.mergeCells(statRowStart, 1, statRowStart, 4);
+        const statTitle = ws.getCell(statRowStart, 1);
+        statTitle.value = '📊 本週類別時數統計（原定 vs. 實際）';
+        statTitle.font = { bold: true, size: 11, color: { argb: 'FF4A4642' } };
+        statTitle.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF3EFEA' } };
+        statTitle.alignment = { vertical: 'middle', horizontal: 'left' };
+
+        const hdrRow = statRowStart + 1;
+        ['類別名稱', '原定小時 (h)', '實際小時 (h)', '達成率'].forEach((t, i) => {
+          const c = ws.getCell(hdrRow, i + 1);
+          c.value = t;
+          c.font = { bold: true, size: 10, color: { argb: 'FF4A4642' } };
+          c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFAF8F5' } };
+          c.alignment = { vertical: 'middle', horizontal: 'center' };
+          c.border = { top: darkSolid, bottom: darkSolid, left: lightSolid, right: lightSolid };
+        });
+
         const weekManual = (pc.manualWeeklyCategoryHours && pc.manualWeeklyCategoryHours[weekKey]) ? pc.manualWeeklyCategoryHours[weekKey] : {};
-        const catRows = (pc.customCategories || []).map(cat => {
+        (pc.customCategories || []).forEach((cat, idx) => {
+          const rr = hdrRow + 1 + idx;
           const pH = allSlots.filter(s => inferSlotCategoryName(s) === cat).reduce((sum, s) => sum + slotDurationHours(s), 0);
           let autoA = 0;
           days.forEach(d => {
@@ -5883,14 +6047,25 @@
           });
           const aH = typeof weekManual[cat] === 'number' ? weekManual[cat] : autoA;
           const pct = pH > 0 ? `${Math.round((aH / pH) * 100)}%` : '—';
-          return { '類別': cat, '原定時數(h)': pH, '實際時數(h)': aH, '達成率': pct };
+          [cat, Number(pH.toFixed(1)), Number(aH.toFixed(2)), pct].forEach((val, ci) => {
+            const cell = ws.getCell(rr, ci + 1);
+            cell.value = val;
+            cell.font = { bold: ci === 2, size: 10, color: { argb: ci === 2 ? 'FF2F5241' : 'FF4A4642' } };
+            if (ci === 2) cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFEDF2EE' } };
+            cell.alignment = { vertical: 'middle', horizontal: ci === 0 ? 'left' : 'center' };
+            cell.border = { top: dottedLine, bottom: lightSolid, left: lightSolid, right: lightSolid };
+          });
         });
 
-        const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), '雙軌週課表_Plan_vs_Check');
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(catRows), '本週類別時數統計');
-        XLSX.writeFile(wb, `CampusFlow_雙軌週課表_${weekKey}.xlsx`);
-        showToast('已匯出雙軌週課表 Excel (.xlsx) 📊');
+        const buf = await wb.xlsx.writeBuffer();
+        const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `CampusFlow_雙軌週課表_${weekKey}.xlsx`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('已匯出雙軌色塊 Excel (.xlsx) 📊');
       }
 
       function exportWeeklyPlanCheckToPdf() {
@@ -6095,7 +6270,7 @@
                 ? (isChanged
                     ? 'bg-[#F7EFE6] border border-[#C89D6C] text-[#6B4C24]'
                     : 'bg-[#EDF2EE]/85 border border-[#7D9482] text-[#2F5241]')
-                : 'bg-transparent hover:bg-white/80 border border-dashed border-[#D8D0C5]/70 hover:border-[#7D9482]'
+                : 'chk-empty bg-transparent hover:bg-white/80 border border-dashed border-[#D8D0C5]/70 hover:border-[#7D9482]'
             }`;
             const cStart = (ch && (ch.customStart || ch.start)) || s.start;
             const cEnd = (ch && (ch.customEnd || ch.end)) || s.end;
@@ -11024,4 +11199,4 @@
   </div>
 </body>
 </html>
-```
+```=〔
