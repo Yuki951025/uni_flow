@@ -121,13 +121,17 @@
     .seal-zzz { animation: floatZzz 2.2s ease-in-out infinite; }
 
     @media print {
+      @page {
+        size: landscape;
+        margin: 8mm;
+      }
       header, #mainNavTabs, #floatingSealWrap, #aiChatFloatBtn, #aiChatPanel,
       #toast, #syncSavedMicroTip, #undoToastBar, #smartReminderBanner,
       #dashPureStatusBar, #dashboardLiveNextStrip, #ttSideTodayCard, #dashFocusTodosCard,
-      #bedtimeRitualCard, .no-print, button {
+      #bedtimeRitualCard, #ttRightSidebar, #mobileTimetableView, .no-print, button {
         display: none !important;
       }
-      body, #mainAppView, #tabDashboard, #dashTodayTimelineCard {
+      body, #mainAppView, #tabDashboard, #dashTodayTimelineCard, #tabTimetable, #ttDualColGrid {
         background: #FFFFFF !important;
         padding: 0 !important;
         margin: 0 !important;
@@ -135,10 +139,36 @@
         border: none !important;
         max-width: 100% !important;
         width: 100% !important;
+        display: block !important;
       }
       #dashTodayTimelineGrid {
         max-height: none !important;
         overflow: visible !important;
+      }
+      body.printing-weekly-timetable #tabDashboard,
+      body.printing-weekly-timetable #tabNutrition,
+      body.printing-weekly-timetable #tabTodos,
+      body.printing-weekly-timetable #tabFocus,
+      body.printing-weekly-timetable #tabBudget,
+      body.printing-weekly-timetable #tabSettings {
+        display: none !important;
+      }
+      body.printing-weekly-timetable #tabTimetable,
+      body.printing-weekly-timetable #desktopTimetableGrid {
+        display: block !important;
+        overflow: visible !important;
+      }
+      body.printing-weekly-timetable #desktopTimetableGrid > div {
+        overflow: visible !important;
+      }
+      body.printing-weekly-timetable #desktopTimetableGrid .min-w-\[1260px\] {
+        min-width: 0 !important;
+        width: 100% !important;
+      }
+      body.printing-weekly-timetable #ttWeekPlanCheckStatsCard {
+        display: block !important;
+        margin-top: 8px !important;
+        break-inside: avoid;
       }
     }
   </style>
@@ -403,15 +433,18 @@
           </form>
         </div>
 
-        <!-- Dual-Column Header -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-0 rounded-2xl border border-[#EAE4DC] dark:border-slate-700 overflow-hidden bg-[#FAF8F5]/60 dark:bg-slate-800/40">
-          <div class="px-3.5 py-2 bg-[#F3EFEA] dark:bg-slate-800 text-xs font-bold text-[#4A4642] dark:text-slate-200 flex items-center justify-between">
-            <span>📋 Plan（原定計畫）</span>
-            <span class="text-[10px] text-[#8C857E]">07:00 – 22:30</span>
-          </div>
-          <div class="px-3.5 py-2 bg-[#EDF2EE]/80 dark:bg-slate-800/90 text-xs font-bold text-[#2F5241] dark:text-emerald-200 border-t md:border-t-0 md:border-l border-dashed border-[#D8D0C5] dark:border-slate-700 flex items-center justify-between">
-            <span>✅ Check（實際執行）</span>
-            <span class="text-[10px] text-[#7D9482]">點擊勾選・挑膠囊・臨時補登</span>
+        <!-- Day Title + 50% / 50% Plan | Check Dual-Column Header -->
+        <div class="rounded-t-2xl border border-b-0 border-[#EAE4DC] dark:border-slate-700 overflow-hidden">
+          <div id="dashPlanCheckDayBanner" class="px-4 py-2 bg-[#FAF8F5] dark:bg-slate-800 border-b border-[#EAE4DC] dark:border-slate-700 text-xs font-extrabold text-[#4A4642] dark:text-white text-center">週一 (今) · 07:00 – 22:30</div>
+          <div class="grid grid-cols-2 gap-0">
+            <div class="px-3.5 py-2 bg-[#F3EFEA] dark:bg-slate-800 text-xs font-bold text-[#4A4642] dark:text-slate-200 flex items-center justify-between">
+              <span>📋 Plan</span>
+              <span class="text-[10px] text-[#8C857E]">原定計畫</span>
+            </div>
+            <div class="px-3.5 py-2 bg-[#EDF2EE]/80 dark:bg-slate-800/90 text-xs font-bold text-[#2F5241] dark:text-emerald-200 border-l border-[#D8D0C5] dark:border-slate-700 flex items-center justify-between">
+              <span>✅ Check</span>
+              <span class="text-[10px] text-[#7D9482]">實際執行</span>
+            </div>
           </div>
         </div>
 
@@ -484,12 +517,18 @@
     <section id="tabTimetable" class="hidden space-y-4">
       <div class="bg-white rounded-2xl border border-slate-200/70 shadow-xs p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-base font-bold text-slate-900">雙層週課表（07:00 – 22:30）</h2>
-          <p class="text-xs text-slate-400">實心色塊為【永久保存時段】，虛線邊框為【本週暫存時段】；點擊任一卡片可檢視或修改備註</p>
+          <h2 class="text-base font-bold text-[#4A4642] dark:text-white">雙軌週課表（07:00 – 22:30｜Plan ｜ Check）</h2>
+          <p class="text-xs text-[#8C857E]">每日左欄 <b class="text-[#4A4642]">plan</b> 為原定排程（實心永久／虛線暫存），右欄 <b class="text-[#2F5241]">check</b> 支援一鍵 ✓ 照表完成或臨時更動</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2 no-print">
           <button id="toggleTimetableLayoutBtn" type="button" class="md:hidden px-3 py-2 rounded-xl border border-[#6B8CAE]/50 bg-[#EBF1F6] text-[#36516E] text-xs font-semibold transition-colors">
             📅 顯示完整週課表圖
+          </button>
+          <button id="ttExportWeekPdfBtn" type="button" class="px-3 py-2 rounded-xl border border-[#EAE4DC] bg-[#FAF8F5] hover:bg-[#F3EFEA] text-[#4A4642] text-xs font-bold transition-colors">
+            📄 匯出 PDF
+          </button>
+          <button id="ttExportWeekXlsxBtn" type="button" class="px-3 py-2 rounded-xl border border-[#7D9482]/40 bg-[#EDF2EE] hover:bg-[#dfe8e1] text-[#2F5241] text-xs font-bold transition-colors">
+            📊 匯出 Excel (.xlsx)
           </button>
           <button id="weeklyResetBtn" type="button" class="px-3 py-2 rounded-xl border border-[#7A9A8B]/60 bg-[#ECF3EF] hover:bg-[#dcebe2] text-[#3B594B] text-xs font-semibold transition-colors">
             🔄 開啟新的一週（清空本週暫存時段）
@@ -534,10 +573,10 @@
           </div>
 
           <!-- Desktop / Tablet Timetable Grid (>= 768px) -->
-          <div id="desktopTimetableGrid" class="hidden md:block bg-white rounded-2xl overflow-hidden">
+          <div id="desktopTimetableGrid" class="hidden md:block bg-white dark:bg-slate-900 rounded-2xl border border-[#EAE4DC] dark:border-slate-800 overflow-hidden shadow-xs">
             <div class="overflow-x-auto soft-scroll">
-              <div class="min-w-[680px]">
-                <div id="ttGridHeader" class="grid border-b border-slate-200/60 bg-[#FAF8F5]"></div>
+              <div class="min-w-[1260px]">
+                <div id="ttGridHeader" class="grid border-b border-[#D8D0C5] bg-[#FAF8F5] dark:bg-slate-800"></div>
                 <div id="ttGridBody" class="relative"></div>
               </div>
             </div>
@@ -643,6 +682,21 @@
             </div>
           </div>
         </aside>
+      </div>
+
+      <!-- Weekly Bottom Category Hours Summary (Plan vs. Check) -->
+      <div id="ttWeekPlanCheckStatsCard" class="p-4 sm:p-5 rounded-2xl bg-[#FAF8F5] dark:bg-slate-800/80 border border-[#EAE4DC] dark:border-slate-700 space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div>
+            <h4 class="text-xs sm:text-sm font-bold text-[#4A4642] dark:text-white">📊 本週類別時數統計（整週 Plan 原定 vs. Check 實際）</h4>
+            <p class="text-[11px] text-[#8C857E]">自動加總週一至週日左欄 plan 與右欄 check 時數，點擊右側數字可手動微調</p>
+          </div>
+          <form id="ttAddWeekCatForm" class="flex items-center gap-1.5 no-print">
+            <input id="ttAddWeekCatInput" type="text" placeholder="自訂統計類別..." class="w-28 sm:w-36 px-2.5 py-1 rounded-full bg-white border border-[#EAE4DC] text-[11px] font-semibold" />
+            <button type="submit" class="px-2.5 py-1 rounded-full bg-[#7D9482] text-white text-[11px] font-bold">＋ 新增類別</button>
+          </form>
+        </div>
+        <div id="ttWeekPlanCheckStatsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs"></div>
       </div>
     </section>
 
@@ -1740,6 +1794,52 @@
     </div>
   </div>
 
+    <!-- Weekly Check Edit / Change Modal -->
+  <div id="ttWeekCheckModal" class="fixed inset-0 z-[65] hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-[2px] no-print">
+    <div class="bg-[#FAF8F5] dark:bg-slate-900 rounded-2xl shadow-xl border border-[#EAE4DC] dark:border-slate-800 w-full max-w-md overflow-hidden">
+      <div class="px-5 py-3.5 bg-white dark:bg-slate-900 border-b border-[#EAE4DC] dark:border-slate-800 flex items-center justify-between gap-2">
+        <h3 id="ttWeekCheckModalTitle" class="text-sm font-bold text-[#4A4642] dark:text-white truncate">✅ 編輯 Check 實際執行 / 臨時更動</h3>
+        <button id="closeTtWeekCheckModalBtn" type="button" class="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-xl text-[#8C857E] hover:text-[#4A4642]" aria-label="關閉">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-4 sm:p-5 space-y-4">
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-bold text-[#6B655E]">📌 從課表科目／常用活動快速選取</div>
+          <div id="ttWeekCheckCapsules" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto soft-scroll"></div>
+        </div>
+        <form id="ttWeekCheckForm" class="space-y-3 pt-2 border-t border-[#EAE4DC] dark:border-slate-800">
+          <div class="text-[11px] font-bold text-[#6B655E]">✏️ 或手動輸入臨時突發行程</div>
+          <input id="ttWeekCheckTitleInput" type="text" required placeholder="例如：臨時補眠、社團開會、加練琴..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-[#EAE4DC] dark:border-slate-700 text-xs font-semibold text-[#4A4642] dark:text-white" />
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] font-bold text-[#8C857E] mb-1">歸屬統計類別</label>
+              <select id="ttWeekCheckCatSelect" class="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-[#EAE4DC] dark:border-slate-700 text-xs font-semibold"></select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-[#8C857E] mb-1">實際時數 (h)</label>
+              <input id="ttWeekCheckHoursInput" type="number" step="0.5" min="0.5" max="16" value="1" class="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-[#EAE4DC] dark:border-slate-700 text-xs font-bold text-right" />
+            </div>
+          </div>
+          <div id="ttWeekCheckTimeRow" class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] font-bold text-[#8C857E] mb-1">開始時間</label>
+              <input id="ttWeekCheckStartInput" type="time" value="09:00" class="w-full px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-[#EAE4DC] dark:border-slate-700 text-xs font-semibold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-[#8C857E] mb-1">結束時間</label>
+              <input id="ttWeekCheckEndInput" type="time" value="10:00" class="w-full px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-[#EAE4DC] dark:border-slate-700 text-xs font-semibold" />
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button id="ttWeekCheckClearBtn" type="button" class="px-3 py-2 rounded-xl border border-rose-200 bg-white hover:bg-rose-50 text-rose-600 text-xs font-bold">清除此 Check</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-[#7D9482] hover:bg-[#6A8170] text-white text-xs font-bold">寫入 Check</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <!-- Weekly Reset Confirmation Modal (In-page safe confirm) -->
   <div id="weeklyResetConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-[2px]">
     <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 w-full max-w-sm overflow-hidden">
@@ -1886,7 +1986,8 @@
       const DEFAULT_FLEX_CAPSULES = [
         { title: '🏃 運動', cat: '運動', hours: 1 },
         { title: '📖 自主讀書', cat: '自主讀書', hours: 1 },
-        { title: '🛌 休息補眠', cat: '休息', hours: 1 },
+        { title: '🎹 練琴', cat: '自主讀書', hours: 1 },
+        { title: '🛌 休息', cat: '休息', hours: 1 },
         { title: '🛒 採買雜務', cat: '生活雜務', hours: 1 }
       ];
       const DEFAULT_STAT_CATEGORIES = ['固定課程', '自主讀書', '運動', '日文檢定', '教育專業', '英文閱讀'];
@@ -1901,7 +2002,8 @@
                 checksByDate: parsed.checksByDate || {},
                 customFlexCapsules: Array.isArray(parsed.customFlexCapsules) && parsed.customFlexCapsules.length ? parsed.customFlexCapsules : [...DEFAULT_FLEX_CAPSULES],
                 customCategories: Array.isArray(parsed.customCategories) && parsed.customCategories.length ? parsed.customCategories : [...DEFAULT_STAT_CATEGORIES],
-                manualCategoryHours: parsed.manualCategoryHours || {}
+                manualCategoryHours: parsed.manualCategoryHours || {},
+                manualWeeklyCategoryHours: parsed.manualWeeklyCategoryHours || {}
               };
             }
           }
@@ -1910,7 +2012,8 @@
           checksByDate: {},
           customFlexCapsules: [...DEFAULT_FLEX_CAPSULES],
           customCategories: [...DEFAULT_STAT_CATEGORIES],
-          manualCategoryHours: {}
+          manualCategoryHours: {},
+          manualWeeklyCategoryHours: {}
         };
       }
 
@@ -2019,7 +2122,8 @@
             'Plan 時數(h)': slotDurationHours(s),
             'Check 實際執行': ch && ch.done ? (ch.actualTitle || `✓ ${s.title}`) : '尚未記錄',
             'Check 類別': ch && ch.done ? (ch.category || inferSlotCategoryName(s)) : '',
-            'Check 實際時數(h)': ch && ch.done ? (Number(ch.hours) || 0) : 0
+            'Check 實際時數(h)': ch && ch.done ? (Number(ch.hours) || 0) : 0,
+            '狀態': ch && ch.done ? '✓ 已完成' : '未完成'
           };
         });
         Object.entries(dayChecks).forEach(([cid, ch]) => {
@@ -2540,6 +2644,80 @@
         const expPdfBtn = document.getElementById('exportPlanCheckPdfBtn');
         if (expPdfBtn) expPdfBtn.addEventListener('click', () => window.print());
         const expXlsxBtn = document.getElementById('exportPlanCheckXlsxBtn');
+        const ttExpXlsxBtn = document.getElementById('ttExportWeekXlsxBtn');
+        if (ttExpXlsxBtn) ttExpXlsxBtn.addEventListener('click', exportWeeklyPlanCheckToXlsx);
+        const ttExpPdfBtn = document.getElementById('ttExportWeekPdfBtn');
+        if (ttExpPdfBtn) ttExpPdfBtn.addEventListener('click', exportWeeklyPlanCheckToPdf);
+        const ttAddCatForm = document.getElementById('ttAddWeekCatForm');
+        const ttAddCatInp = document.getElementById('ttAddWeekCatInput');
+        if (ttAddCatForm && ttAddCatInp) {
+          ttAddCatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = ttAddCatInp.value.trim();
+            if (!val) return;
+            const pc = loadPlanCheckData();
+            if (!pc.customCategories.includes(val)) {
+              pc.customCategories.push(val);
+              savePlanCheckData(pc);
+              if (typeof saveState === 'function') saveState();
+            }
+            ttAddCatInp.value = '';
+            renderWeeklyPlanCheckStats();
+            showToast(`已新增本週統計類別「${val}」`);
+          });
+        }
+        const closeTtChkBtn = document.getElementById('closeTtWeekCheckModalBtn');
+        if (closeTtChkBtn) closeTtChkBtn.addEventListener('click', closeWeekCheckModal);
+        const ttChkModal = document.getElementById('ttWeekCheckModal');
+        if (ttChkModal) ttChkModal.addEventListener('click', (e) => { if (e.target.id === 'ttWeekCheckModal') closeWeekCheckModal(); });
+        const ttChkForm = document.getElementById('ttWeekCheckForm');
+        if (ttChkForm) {
+          ttChkForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!activeWeekCheckCtx) return;
+            const tVal = (document.getElementById('ttWeekCheckTitleInput').value || '').trim();
+            if (!tVal) return;
+            const cVal = document.getElementById('ttWeekCheckCatSelect').value || '其他';
+            const hVal = Math.max(0.5, Number(document.getElementById('ttWeekCheckHoursInput').value) || 1);
+            const sVal = document.getElementById('ttWeekCheckStartInput').value || activeWeekCheckCtx.start || '09:00';
+            const eVal = document.getElementById('ttWeekCheckEndInput').value || activeWeekCheckCtx.end || '10:00';
+            const cur = loadPlanCheckData();
+            if (!cur.checksByDate[activeWeekCheckCtx.dateKey]) cur.checksByDate[activeWeekCheckCtx.dateKey] = {};
+            const targetId = activeWeekCheckCtx.slotId || ('adhoc_' + Date.now());
+            const isChanged = Boolean(activeWeekCheckCtx.planTitle && tVal !== activeWeekCheckCtx.planTitle);
+            cur.checksByDate[activeWeekCheckCtx.dateKey][targetId] = {
+              done: true,
+              actualTitle: tVal,
+              category: cVal,
+              hours: hVal,
+              isAdhoc: !activeWeekCheckCtx.planTitle,
+              isChanged: isChanged || !activeWeekCheckCtx.planTitle,
+              start: sVal,
+              end: eVal
+            };
+            savePlanCheckData(cur);
+            if (typeof saveState === 'function') saveState();
+            closeWeekCheckModal();
+            renderTimetable();
+            if (typeof renderDashTodayTimeline === 'function') renderDashTodayTimeline();
+            showToast(`已寫入 Check：${tVal} ✅`);
+          });
+        }
+        const ttChkClearBtn = document.getElementById('ttWeekCheckClearBtn');
+        if (ttChkClearBtn) {
+          ttChkClearBtn.addEventListener('click', () => {
+            if (!activeWeekCheckCtx || !activeWeekCheckCtx.slotId) { closeWeekCheckModal(); return; }
+            const cur = loadPlanCheckData();
+            if (cur.checksByDate[activeWeekCheckCtx.dateKey]) {
+              delete cur.checksByDate[activeWeekCheckCtx.dateKey][activeWeekCheckCtx.slotId];
+              savePlanCheckData(cur);
+              if (typeof saveState === 'function') saveState();
+            }
+            closeWeekCheckModal();
+            renderTimetable();
+            if (typeof renderDashTodayTimeline === 'function') renderDashTodayTimeline();
+          });
+        }
         if (expXlsxBtn) expXlsxBtn.addEventListener('click', exportPlanCheckToXlsx);
 
         renderStudySubjectsBar();
@@ -5115,6 +5293,7 @@
       function renderDashTodayTimeline() {
         const grid = document.getElementById('dashTodayTimelineGrid');
         const dateLbl = document.getElementById('dashTimelineDateLabel');
+        const dayBanner = document.getElementById('dashPlanCheckDayBanner');
         const lockBtn = document.getElementById('dashTimelineLockBtn');
         if (!grid) return;
         const now = new Date();
@@ -5123,6 +5302,7 @@
         const nowMins = now.getHours() * 60 + now.getMinutes();
         const daysZ = ['日', '一', '二', '三', '四', '五', '六'];
         if (dateLbl) dateLbl.textContent = `${now.getMonth() + 1}/${now.getDate()} 週${daysZ[todayIdx]}`;
+        if (dayBanner) dayBanner.textContent = `週${daysZ[todayIdx]} (今) · ${now.getMonth() + 1}/${now.getDate()} · 07:00 – 22:30`;
         if (lockBtn) {
           const locked = Boolean(state.fixedScheduleLocked);
           lockBtn.textContent = locked ? '🔒 固定課表鎖定中' : '🔓 固定課表已解鎖';
@@ -5138,47 +5318,71 @@
         const slotRowsHtml = daySlots.map(slot => {
           const sMin = timeToMin(slot.start);
           const eMin = timeToMin(slot.end);
+          const durMins = Math.max(30, eMin - sMin);
+          const blockMinH = Math.max(46, Math.round((durMins / 60) * 52));
           const isNow = nowMins >= sMin && nowMins < eMin;
           const slotCat = inferSlotCategoryName(slot);
           const slotHrs = slotDurationHours(slot);
           const ch = dayChecks[slot.id];
           const isChecked = Boolean(ch && ch.done);
-          const rowBg = isNow ? 'bg-[#EDF2EE]/55 border-[#7D9482]' : 'bg-[#FAF8F5]/70 border-[#EAE4DC]';
+
+          // Card styling per Plan block type:
+          // - Green card for sport/meal/rest
+          // - Crisp white card with dark border for permanent study/fixed course
+          // - Gray dashed card with 暫存 badge for temporary weekly slots
+          let planCardCls = 'bg-white border border-[#4A4642]/70 text-[#4A4642]';
+          let tempBadge = '';
+          if (slot.layer === 'temp') {
+            planCardCls = 'bg-[#FAF8F5] border border-dashed border-[#9CA3AF] text-[#4A4642]';
+            tempBadge = '<span class="px-1.5 py-0.5 rounded-full bg-[#EAE4DC] text-[9px] font-bold text-[#6B655E]">暫存</span>';
+          } else if (slot.cat === 'sport' || /早餐|午餐|晚餐|午休|休息/.test(slot.title)) {
+            planCardCls = 'bg-[#EDF2EE] border border-[#7D9482] text-[#2F5241]';
+          }
 
           const checkColHtml = isChecked
-            ? `<div class="flex items-center justify-between gap-2 w-full">
-                <span class="text-xs font-bold text-[#2F5241] truncate">✓ ${escapeHtml(ch.actualTitle || slot.title)} <span class="text-[10px] font-normal text-[#7D9482]">(${escapeHtml(ch.category || slotCat)} · ${ch.hours || slotHrs}h)</span></span>
+            ? `<div class="w-full h-full px-3 py-2 rounded-xl bg-[#EDF2EE]/85 border border-[#7D9482] flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-[#2F5241] truncate">✓ 已完成：${escapeHtml(ch.actualTitle || slot.title)}</div>
+                  <div class="text-[10px] text-[#7D9482]">${escapeHtml(ch.category || slotCat)} · ${ch.hours || slotHrs}h</div>
+                </div>
                 <button type="button" data-uncheck-slot="${escapeHtml(slot.id)}" class="no-print px-2 py-0.5 rounded-full bg-white text-[10px] font-bold text-[#8C857E] hover:text-rose-500 shrink-0">↩️</button>
               </div>`
-            : `<button type="button" data-open-check-picker="${escapeHtml(slot.id)}" class="no-print w-full text-left px-2.5 py-1 rounded-lg border border-dashed border-[#D8D0C5] hover:border-[#7D9482] hover:bg-white text-[11px] font-semibold text-[#8C857E] transition-colors">＋ 挑選彈性活動或輸入實際執行</button>`;
+            : `<div class="w-full h-full px-2.5 py-1.5 rounded-xl border border-dashed border-[#D8D0C5] hover:border-[#7D9482] bg-white/70 flex items-center justify-between gap-1.5">
+                <button type="button" data-quick-check-plan="${escapeHtml(slot.id)}" class="no-print px-2.5 py-1 rounded-full bg-[#EDF2EE] hover:bg-[#7D9482] hover:text-white text-[#2F5241] text-[11px] font-bold transition-colors shrink-0">✓ 照表完成</button>
+                <button type="button" data-open-check-picker="${escapeHtml(slot.id)}" class="no-print flex-1 text-right text-[11px] font-semibold text-[#8C857E] hover:text-[#4A4642] truncate">＋ 挑選活動 / 臨時行程</button>
+              </div>`;
 
-          return `<div class="grid grid-cols-1 md:grid-cols-2 rounded-xl border ${rowBg} overflow-hidden">
-            <div data-dash-slot-id="${escapeHtml(slot.id)}" class="dash-timeline-slot cursor-pointer px-3 py-2 flex items-center justify-between gap-2 hover:bg-white/60 transition-colors">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="text-xs font-extrabold tabular-nums text-[#4A7C9B] shrink-0">${escapeHtml(slot.start)}–${escapeHtml(slot.end)}</span>
-                <span class="text-xs font-bold text-[#4A4642] dark:text-slate-100 truncate">${escapeHtml(slot.title)}</span>
-                <span class="px-1.5 py-0.5 rounded-full bg-white text-[10px] text-[#8C857E] shrink-0">${escapeHtml(slotCat)}</span>
-              </div>
-              <div class="flex items-center gap-1 shrink-0 no-print">
-                <button type="button" data-quick-check-plan="${escapeHtml(slot.id)}" title="一鍵打勾完成" class="px-2 py-0.5 rounded-full ${isChecked ? 'bg-[#7D9482] text-white' : 'bg-white hover:bg-[#EDF2EE] text-[#2F5241] border border-[#EAE4DC]'} text-[11px] font-bold">✓</button>
-                <button type="button" data-slot-to-todo="${escapeHtml(slot.title)}" class="dash-slot-to-todo-btn px-2 py-0.5 rounded-full bg-white hover:bg-[#EDF2EE] border border-[#EAE4DC] text-[10px] font-bold text-[#2F5241]">➕ 轉待辦</button>
+          return `<div class="grid grid-cols-2 gap-0 border-b border-dashed border-[#EAE4DC] dark:border-slate-700 ${isNow ? 'ring-1 ring-[#7D9482]/60 bg-[#EDF2EE]/20' : ''}" style="min-height:${blockMinH}px;">
+            <div class="p-2 flex items-stretch">
+              <div data-dash-slot-id="${escapeHtml(slot.id)}" class="dash-timeline-slot cursor-pointer w-full px-3 py-2 rounded-xl ${planCardCls} flex items-center justify-between gap-2 transition-all hover:shadow-2xs">
+                <div class="min-w-0">
+                  <div class="text-[10px] font-extrabold tabular-nums text-[#4A7C9B]">${escapeHtml(slot.start)} – ${escapeHtml(slot.end)}</div>
+                  <div class="text-xs font-bold truncate">${escapeHtml(slot.title)}</div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  ${tempBadge}
+                  <button type="button" data-slot-to-todo="${escapeHtml(slot.title)}" class="dash-slot-to-todo-btn no-print px-2 py-0.5 rounded-full bg-white/90 hover:bg-[#EDF2EE] border border-[#EAE4DC] text-[10px] font-bold text-[#2F5241]">➕ 轉待辦</button>
+                </div>
               </div>
             </div>
-            <div class="px-3 py-2 border-t md:border-t-0 md:border-l border-dashed border-[#D8D0C5] dark:border-slate-700 flex items-center">${checkColHtml}</div>
+            <div class="p-2 border-l border-[#D8D0C5] dark:border-slate-700 flex items-stretch">${checkColHtml}</div>
           </div>`;
         }).join('');
 
         const adhocRowsHtml = Object.entries(dayChecks)
           .filter(([, ch]) => ch && ch.isAdhoc && ch.done)
-          .map(([cid, ch]) => `<div class="grid grid-cols-1 md:grid-cols-2 rounded-xl border border-[#EAE4DC] bg-[#F3ECE0]/40 overflow-hidden">
-            <div class="px-3 py-2 text-xs text-[#8C857E] italic">（臨時額外行程）</div>
-            <div class="px-3 py-2 border-t md:border-t-0 md:border-l border-dashed border-[#D8D0C5] flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-[#6B4C24] truncate">✓ ${escapeHtml(ch.actualTitle)} <span class="text-[10px] font-normal">(${escapeHtml(ch.category)} · ${ch.hours}h)</span></span>
-              <button type="button" data-uncheck-slot="${escapeHtml(cid)}" class="no-print px-2 py-0.5 rounded-full bg-white text-[10px] font-bold text-[#8C857E] hover:text-rose-500 shrink-0">✕</button>
+          .map(([cid, ch]) => `<div class="grid grid-cols-2 gap-0 border-b border-dashed border-[#EAE4DC] bg-[#F3ECE0]/30">
+            <div class="p-2 flex items-center px-3 text-xs text-[#8C857E] italic">（臨時額外行程）</div>
+            <div class="p-2 border-l border-[#D8D0C5] flex items-center justify-between gap-2">
+              <div class="w-full px-3 py-1.5 rounded-xl bg-[#F3ECE0]/80 border border-[#C89D6C]/60 flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-[#6B4C24] truncate">✓ ${escapeHtml(ch.actualTitle)} <span class="text-[10px] font-normal">(${escapeHtml(ch.category)} · ${ch.hours}h)</span></span>
+                <button type="button" data-uncheck-slot="${escapeHtml(cid)}" class="no-print px-2 py-0.5 rounded-full bg-white text-[10px] font-bold text-[#8C857E] hover:text-rose-500 shrink-0">✕</button>
+              </div>
             </div>
           </div>`).join('');
 
-        grid.innerHTML = (slotRowsHtml + adhocRowsHtml) || '<div class="p-4 rounded-xl bg-[#FAF8F5] text-xs text-[#8C857E] text-center">今日 07:00 – 22:30 尚無 Plan 排程，點擊「＋ 新增 Plan」或「＋ 新增 Check 臨時行程」</div>';
+        grid.className = 'rounded-b-2xl border border-[#EAE4DC] dark:border-slate-700 overflow-hidden bg-white dark:bg-slate-900 max-h-[460px] overflow-y-auto soft-scroll';
+        grid.innerHTML = (slotRowsHtml + adhocRowsHtml) || '<div class="p-5 text-xs text-[#8C857E] text-center">今日 07:00 – 22:30 尚無 Plan 排程，點擊「＋ 新增 Plan」或「＋ 新增 Check 臨時行程」</div>';
 
         grid.querySelectorAll('button[data-quick-check-plan]').forEach(btn => {
           btn.addEventListener('click', (e) => {
@@ -5188,18 +5392,13 @@
             if (!slot) return;
             const cur = loadPlanCheckData();
             if (!cur.checksByDate[todayKey]) cur.checksByDate[todayKey] = {};
-            const existing = cur.checksByDate[todayKey][sid];
-            if (existing && existing.done) {
-              delete cur.checksByDate[todayKey][sid];
-            } else {
-              cur.checksByDate[todayKey][sid] = {
-                done: true,
-                actualTitle: slot.title,
-                category: inferSlotCategoryName(slot),
-                hours: slotDurationHours(slot),
-                isAdhoc: false
-              };
-            }
+            cur.checksByDate[todayKey][sid] = {
+              done: true,
+              actualTitle: slot.title,
+              category: inferSlotCategoryName(slot),
+              hours: slotDurationHours(slot),
+              isAdhoc: false
+            };
             savePlanCheckData(cur);
             if (typeof saveState === 'function') saveState();
             renderDashTodayTimeline();
@@ -5736,18 +5935,288 @@
         activeReschedSlotId = null;
       }
 
+      function getDateKeyForWeekDay(dayIdx) {
+        const now = new Date();
+        const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const diffToMon = (d.getDay() + 6) % 7;
+        d.setDate(d.getDate() - diffToMon);
+        const offset = dayIdx === 0 ? 6 : (dayIdx - 1);
+        d.setDate(d.getDate() + offset);
+        return fmtDateKey(d);
+      }
+
+      function getDateLabelForWeekDay(dayIdx) {
+        const dk = getDateKeyForWeekDay(dayIdx);
+        const parts = dk.split('-');
+        return `${Number(parts[1])}/${Number(parts[2])}`;
+      }
+
+      let activeWeekCheckCtx = null; // { dayIdx, dateKey, slotId, start, end, isAdhoc, planTitle, planCat, planHours }
+
+      function openWeekCheckModal(ctx) {
+        activeWeekCheckCtx = ctx;
+        const modal = document.getElementById('ttWeekCheckModal');
+        const titleEl = document.getElementById('ttWeekCheckModalTitle');
+        const capBox = document.getElementById('ttWeekCheckCapsules');
+        const titleInp = document.getElementById('ttWeekCheckTitleInput');
+        const catSel = document.getElementById('ttWeekCheckCatSelect');
+        const hrsInp = document.getElementById('ttWeekCheckHoursInput');
+        const sInp = document.getElementById('ttWeekCheckStartInput');
+        const eInp = document.getElementById('ttWeekCheckEndInput');
+        const timeRow = document.getElementById('ttWeekCheckTimeRow');
+        const clearBtn = document.getElementById('ttWeekCheckClearBtn');
+        if (!modal) return;
+
+        const pc = loadPlanCheckData();
+        const dayChecks = (pc.checksByDate && pc.checksByDate[ctx.dateKey]) ? pc.checksByDate[ctx.dateKey] : {};
+        const existing = ctx.slotId ? dayChecks[ctx.slotId] : null;
+
+        if (titleEl) {
+          titleEl.textContent = ctx.planTitle
+            ? `✅ ${DAY_LABELS[ctx.dayIdx]} ${ctx.start}–${ctx.end}（原：${ctx.planTitle}）`
+            : `✅ ${DAY_LABELS[ctx.dayIdx]} ${ctx.start || '09:00'}–${ctx.end || '10:00'} 臨時 Check`;
+        }
+        if (catSel) {
+          catSel.innerHTML = pc.customCategories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('') + '<option value="其他">其他</option>';
+          catSel.value = (existing && existing.category) || ctx.planCat || '自主讀書';
+        }
+        if (titleInp) titleInp.value = (existing && existing.done) ? (existing.actualTitle || '') : '';
+        if (hrsInp) hrsInp.value = (existing && existing.hours) || ctx.planHours || 1;
+        if (sInp) sInp.value = (existing && existing.start) || ctx.start || '09:00';
+        if (eInp) eInp.value = (existing && existing.end) || ctx.end || '10:00';
+        if (timeRow) timeRow.classList.toggle('hidden', Boolean(ctx.planTitle));
+        if (clearBtn) clearBtn.classList.toggle('hidden', !(existing && existing.done));
+
+        if (capBox) {
+          const seenTitles = new Set();
+          const quickItems = [];
+          (pc.customFlexCapsules || []).forEach(c => {
+            if (!seenTitles.has(c.title)) {
+              seenTitles.add(c.title);
+              quickItems.push({ title: c.title, cat: c.cat, hours: c.hours || 1 });
+            }
+          });
+          getEffectiveWeekSlots().forEach(s => {
+            if (s.title && !seenTitles.has(s.title) && s.cat !== 'course' || (s.title && !seenTitles.has(s.title) && quickItems.length < 16)) {
+              if (!seenTitles.has(s.title)) {
+                seenTitles.add(s.title);
+                quickItems.push({ title: s.title, cat: inferSlotCategoryName(s), hours: slotDurationHours(s) });
+              }
+            }
+          });
+          capBox.innerHTML = quickItems.map((it, idx) =>
+            `<button type="button" data-wk-cap-idx="${idx}" class="px-2.5 py-1 rounded-full bg-white hover:bg-[#EDF2EE] border border-[#EAE4DC] text-xs font-semibold text-[#4A4642] transition-colors">${escapeHtml(it.title)}</button>`
+          ).join('');
+          capBox.querySelectorAll('button[data-wk-cap-idx]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const item = quickItems[Number(btn.getAttribute('data-wk-cap-idx'))];
+              if (!item || !activeWeekCheckCtx) return;
+              const cur = loadPlanCheckData();
+              if (!cur.checksByDate[activeWeekCheckCtx.dateKey]) cur.checksByDate[activeWeekCheckCtx.dateKey] = {};
+              const targetId = activeWeekCheckCtx.slotId || ('adhoc_' + Date.now());
+              const isChanged = Boolean(activeWeekCheckCtx.planTitle && item.title !== activeWeekCheckCtx.planTitle);
+              const hrsVal = activeWeekCheckCtx.planHours || Number((hrsInp && hrsInp.value) || item.hours) || 1;
+              cur.checksByDate[activeWeekCheckCtx.dateKey][targetId] = {
+                done: true,
+                actualTitle: item.title,
+                category: item.cat,
+                hours: hrsVal,
+                isAdhoc: !activeWeekCheckCtx.planTitle,
+                isChanged,
+                start: activeWeekCheckCtx.start || (sInp ? sInp.value : '09:00'),
+                end: activeWeekCheckCtx.end || (eInp ? eInp.value : '10:00')
+              };
+              savePlanCheckData(cur);
+              if (typeof saveState === 'function') saveState();
+              closeWeekCheckModal();
+              renderTimetable();
+              if (typeof renderDashTodayTimeline === 'function') renderDashTodayTimeline();
+              showToast(`已更新 Check：${item.title} ✅`);
+            });
+          });
+        }
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function closeWeekCheckModal() {
+        const modal = document.getElementById('ttWeekCheckModal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+        activeWeekCheckCtx = null;
+      }
+
+      function renderWeeklyPlanCheckStats() {
+        const grid = document.getElementById('ttWeekPlanCheckStatsGrid');
+        if (!grid) return;
+        const pc = loadPlanCheckData();
+        const cats = pc.customCategories || [];
+        const weekKey = getCurrentWeekKey();
+        const weekManual = (pc.manualWeeklyCategoryHours && pc.manualWeeklyCategoryHours[weekKey]) ? pc.manualWeeklyCategoryHours[weekKey] : {};
+
+        const planByCat = {};
+        const actualByCat = {};
+        cats.forEach(c => { planByCat[c] = 0; actualByCat[c] = 0; });
+
+        getEffectiveWeekSlots().forEach(s => {
+          const c = inferSlotCategoryName(s);
+          planByCat[c] = (planByCat[c] || 0) + slotDurationHours(s);
+        });
+
+        [1, 2, 3, 4, 5, 6, 0].forEach(d => {
+          const dk = getDateKeyForWeekDay(d);
+          const dayChecks = (pc.checksByDate && pc.checksByDate[dk]) ? pc.checksByDate[dk] : {};
+          Object.values(dayChecks).forEach(ch => {
+            if (!ch || !ch.done) return;
+            const c = ch.category || '其他';
+            actualByCat[c] = (actualByCat[c] || 0) + (Number(ch.hours) || 0);
+          });
+        });
+
+        grid.innerHTML = cats.map(cat => {
+          const pH = (planByCat[cat] || 0).toFixed(1);
+          const hasMan = typeof weekManual[cat] === 'number';
+          const aH = hasMan ? weekManual[cat] : (actualByCat[cat] || 0);
+          return `<div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-[#EAE4DC] dark:border-slate-700 flex items-center justify-between gap-2">
+            <span class="font-bold text-[#4A4642] dark:text-slate-200 truncate">${escapeHtml(cat)}</span>
+            <div class="flex items-center gap-1.5 shrink-0 text-[11px]">
+              <span class="text-[#8C857E]">原定 <b>${pH}h</b></span>
+              <span class="text-[#D8D0C5]">/</span>
+              <span class="text-[#2F5241] font-bold">實際</span>
+              <input type="number" step="0.5" min="0" max="168" data-wk-manual-cat="${escapeHtml(cat)}" value="${Number(aH).toFixed(1)}" class="w-14 px-1.5 py-0.5 rounded-lg bg-[#EDF2EE] text-[#2F5241] font-extrabold text-right text-[11px]" title="點擊可手動微調本週實際時數" />
+              <span class="text-[#2F5241] font-bold">h</span>
+              ${hasMan ? `<button type="button" data-wk-reset-cat="${escapeHtml(cat)}" class="no-print text-[10px] text-[#8C857E] hover:text-rose-500" title="恢復自動加總">↺</button>` : ''}
+            </div>
+          </div>`;
+        }).join('');
+
+        grid.querySelectorAll('input[data-wk-manual-cat]').forEach(inp => {
+          inp.addEventListener('change', () => {
+            const catName = inp.getAttribute('data-wk-manual-cat');
+            const val = Math.max(0, Number(inp.value) || 0);
+            const cur = loadPlanCheckData();
+            if (!cur.manualWeeklyCategoryHours) cur.manualWeeklyCategoryHours = {};
+            if (!cur.manualWeeklyCategoryHours[weekKey]) cur.manualWeeklyCategoryHours[weekKey] = {};
+            cur.manualWeeklyCategoryHours[weekKey][catName] = val;
+            savePlanCheckData(cur);
+            if (typeof saveState === 'function') saveState();
+            renderWeeklyPlanCheckStats();
+          });
+        });
+
+        grid.querySelectorAll('button[data-wk-reset-cat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const catName = btn.getAttribute('data-wk-reset-cat');
+            const cur = loadPlanCheckData();
+            if (cur.manualWeeklyCategoryHours && cur.manualWeeklyCategoryHours[weekKey]) {
+              delete cur.manualWeeklyCategoryHours[weekKey][catName];
+              savePlanCheckData(cur);
+              if (typeof saveState === 'function') saveState();
+              renderWeeklyPlanCheckStats();
+            }
+          });
+        });
+      }
+
+      function exportWeeklyPlanCheckToXlsx() {
+        if (typeof XLSX === 'undefined') {
+          showToast('Excel 匯出套件載入中，請稍候再試');
+          return;
+        }
+        const weekKey = getCurrentWeekKey();
+        const pc = loadPlanCheckData();
+        const days = [1, 2, 3, 4, 5, 6, 0];
+        const allSlots = getEffectiveWeekSlots();
+
+        const rows = [];
+        for (let m = 7 * 60; m < 22 * 60 + 30; m += 30) {
+          const hh = String(Math.floor(m / 60)).padStart(2, '0');
+          const mm = String(m % 60).padStart(2, '0');
+          const endM = m + 30;
+          const eh = String(Math.floor(endM / 60)).padStart(2, '0');
+          const em = String(endM % 60).padStart(2, '0');
+          const row = { '時段': `${hh}:${mm}-${eh}:${em}` };
+
+          days.forEach(d => {
+            const dk = getDateKeyForWeekDay(d);
+            const dayName = DAY_LABELS[d];
+            const dayChecks = (pc.checksByDate && pc.checksByDate[dk]) ? pc.checksByDate[dk] : {};
+            const slot = allSlots.find(s => Number(s.day) === d && timeToMin(s.start) <= m && timeToMin(s.end) > m);
+            const planStr = slot ? `${slot.title}${slot.layer === 'temp' ? ' [暫存]' : ''}` : '';
+            let checkStr = '';
+            if (slot && dayChecks[slot.id] && dayChecks[slot.id].done) {
+              const ch = dayChecks[slot.id];
+              checkStr = ch.isChanged ? `${ch.actualTitle}` : '✓';
+            } else {
+              const adhoc = Object.values(dayChecks).find(ch => ch && ch.isAdhoc && ch.done && ch.start && ch.end && timeToMin(ch.start) <= m && timeToMin(ch.end) > m);
+              if (adhoc) checkStr = `🔄 ${adhoc.actualTitle}`;
+            }
+            row[`${dayName} Plan`] = planStr;
+            row[`${dayName} Check`] = checkStr;
+          });
+          rows.push(row);
+        }
+
+        const weekManual = (pc.manualWeeklyCategoryHours && pc.manualWeeklyCategoryHours[weekKey]) ? pc.manualWeeklyCategoryHours[weekKey] : {};
+        const catRows = (pc.customCategories || []).map(cat => {
+          const pH = allSlots.filter(s => inferSlotCategoryName(s) === cat).reduce((sum, s) => sum + slotDurationHours(s), 0);
+          let autoA = 0;
+          days.forEach(d => {
+            const dk = getDateKeyForWeekDay(d);
+            const dc = (pc.checksByDate && pc.checksByDate[dk]) ? pc.checksByDate[dk] : {};
+            autoA += Object.values(dc).filter(ch => ch && ch.done && (ch.category || '其他') === cat).reduce((s, ch) => s + (Number(ch.hours) || 0), 0);
+          });
+          const aH = typeof weekManual[cat] === 'number' ? weekManual[cat] : autoA;
+          const pct = pH > 0 ? `${Math.round((aH / pH) * 100)}%` : '—';
+          return { '類別': cat, '原定時數(h)': pH, '實際時數(h)': aH, '達成率': pct };
+        });
+
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), '雙軌週課表_Plan_vs_Check');
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(catRows), '本週類別時數統計');
+        XLSX.writeFile(wb, `CampusFlow_雙軌週課表_${weekKey}.xlsx`);
+        showToast('已匯出雙軌週課表 Excel (.xlsx) 📊');
+      }
+
+      function exportWeeklyPlanCheckToPdf() {
+        document.body.classList.add('printing-weekly-timetable');
+        const cleanup = () => {
+          document.body.classList.remove('printing-weekly-timetable');
+          window.removeEventListener('afterprint', cleanup);
+        };
+        window.addEventListener('afterprint', cleanup);
+        setTimeout(() => {
+          window.print();
+          setTimeout(cleanup, 1200);
+        }, 80);
+      }
+
       function renderTimetable() {
         renderFixedLockBtn();
         const days = [1, 2, 3, 4, 5, 6, 0];
-        const colTemplate = `60px repeat(7, minmax(0, 1fr))`;
+        const colTemplate = `56px repeat(7, minmax(170px, 1fr))`;
         const header = document.getElementById('ttGridHeader');
+        if (!header) return;
         header.style.gridTemplateColumns = colTemplate;
-        header.innerHTML = '<div class="py-2.5 text-center text-xs font-bold text-slate-400 border-r border-slate-200/70">時間</div>';
+        header.innerHTML = '<div class="py-2.5 flex items-center justify-center text-xs font-bold text-[#8C857E] border-r border-[#D8D0C5]">時間</div>';
         days.forEach(d => {
           const isToday = d === new Date().getDay();
+          const dateLbl = getDateLabelForWeekDay(d);
           const cell = document.createElement('div');
-          cell.className = `py-2.5 text-center text-xs font-bold border-r last:border-r-0 border-slate-200/70 ${isToday ? 'text-[#4A6B8C] bg-[#EBF1F6]/60' : 'text-slate-700'}`;
-          cell.textContent = DAY_LABELS[d] + (isToday ? ' (今)' : '');
+          cell.className = `border-r last:border-r-0 border-[#D8D0C5] ${isToday ? 'bg-[#EDF2EE]/60' : 'bg-[#FAF8F5] dark:bg-slate-800'}`;
+          cell.innerHTML = `
+            <div class="py-1.5 text-center text-xs font-extrabold ${isToday ? 'text-[#2F5241]' : 'text-[#4A4642] dark:text-slate-200'}">
+              ${DAY_LABELS[d]}${isToday ? ' (今)' : ''} <span class="text-[10px] font-semibold opacity-75">${dateLbl}</span>
+            </div>
+            <div class="grid grid-cols-2 border-t border-[#D8D0C5] text-[10px] font-bold text-center">
+              <div class="py-1 bg-[#F3EFEA] dark:bg-slate-800 text-[#4A4642] dark:text-slate-300">plan</div>
+              <div class="py-1 bg-[#EDF2EE]/80 dark:bg-slate-800/90 text-[#2F5241] dark:text-emerald-300 border-l border-[#C8BFB4] dark:border-slate-700">check</div>
+            </div>
+          `;
           header.appendChild(cell);
         });
 
@@ -5755,7 +6224,7 @@
         body.innerHTML = '';
         const startMinBound = 7 * 60; // 07:00
         const endMinBound = 22 * 60 + 30; // 22:30
-        const halfRowH = 24; // 24px per 30 mins = 48px per hour
+        const halfRowH = 26; // 26px per 30 mins = 52px per hour
 
         const rowsWrap = document.createElement('div');
         for (let m = startMinBound; m < endMinBound; m += 30) {
@@ -5763,115 +6232,242 @@
           const hh = String(Math.floor(m / 60)).padStart(2, '0');
           const mm = String(m % 60).padStart(2, '0');
           const timeLabel = `${hh}:${mm}`;
+          const endM = Math.min(endMinBound, m + 60);
+          const eH = String(Math.floor(endM / 60)).padStart(2, '0');
+          const eMin = String(endM % 60).padStart(2, '0');
+          const endLabel = `${eH}:${eMin}`;
 
           const row = document.createElement('div');
-          row.className = `grid ${isHour ? 'border-b border-slate-100/80 border-dashed' : 'border-b border-slate-200/70'} last:border-b-0`;
+          row.className = `grid border-b border-dashed ${isHour ? 'border-[#EAE4DC]' : 'border-[#D8D0C5]'} last:border-b-0`;
           row.style.gridTemplateColumns = colTemplate;
           row.style.height = `${halfRowH}px`;
 
           const tCell = document.createElement('div');
-          tCell.className = `px-2 pt-0.5 text-right text-[10px] border-r border-slate-200/70 ${isHour ? 'font-bold text-slate-400' : 'text-slate-300'}`;
+          tCell.className = `px-1.5 pt-0.5 text-right text-[10px] border-r border-[#D8D0C5] ${isHour ? 'font-bold text-[#8C857E]' : 'text-[#C8BFB4]'}`;
           tCell.textContent = isHour ? timeLabel : ':30';
           row.appendChild(tCell);
 
           days.forEach(d => {
-            const slotBtn = document.createElement('button');
-            slotBtn.type = 'button';
-            slotBtn.className = 'border-r last:border-r-0 border-slate-100 hover:bg-[#EBF1F6]/40 transition-colors';
-            slotBtn.addEventListener('click', () => {
-              const endM = Math.min(endMinBound, m + 60);
-              const eH = String(Math.floor(endM / 60)).padStart(2, '0');
-              const eMin = String(endM % 60).padStart(2, '0');
-              openAddSlotModal([d], timeLabel, `${eH}:${eMin}`);
-            });
-            row.appendChild(slotBtn);
+            const dk = getDateKeyForWeekDay(d);
+            const daySplit = document.createElement('div');
+            daySplit.className = 'grid grid-cols-2 border-r last:border-r-0 border-[#D8D0C5]';
+
+            const planCell = document.createElement('button');
+            planCell.type = 'button';
+            planCell.title = `${DAY_LABELS[d]} ${timeLabel} 新增 Plan`;
+            planCell.className = 'hover:bg-[#EBF1F6]/45 transition-colors';
+            planCell.addEventListener('click', () => openAddSlotModal([d], timeLabel, endLabel));
+
+            const checkCell = document.createElement('button');
+            checkCell.type = 'button';
+            checkCell.title = `${DAY_LABELS[d]} ${timeLabel} 填寫 Check`;
+            checkCell.className = 'border-l border-[#C8BFB4] dark:border-slate-700 hover:bg-[#EDF2EE]/55 transition-colors';
+            checkCell.addEventListener('click', () => openWeekCheckModal({
+              dayIdx: d,
+              dateKey: dk,
+              slotId: null,
+              start: timeLabel,
+              end: endLabel,
+              isAdhoc: true,
+              planTitle: null,
+              planCat: '自主讀書',
+              planHours: 1
+            }));
+
+            daySplit.appendChild(planCell);
+            daySplit.appendChild(checkCell);
+            row.appendChild(daySplit);
           });
           rowsWrap.appendChild(row);
         }
         body.appendChild(rowsWrap);
 
+        const pc = loadPlanCheckData();
+        const effectiveSlots = getEffectiveWeekSlots();
         const overlay = document.createElement('div');
         overlay.className = 'absolute inset-0 pointer-events-none grid';
         overlay.style.gridTemplateColumns = colTemplate;
         overlay.appendChild(document.createElement('div'));
 
         days.forEach(d => {
+          const dk = getDateKeyForWeekDay(d);
+          const dayChecks = (pc.checksByDate && pc.checksByDate[dk]) ? pc.checksByDate[dk] : {};
           const col = document.createElement('div');
           col.className = 'relative h-full';
-          const daySlots = getEffectiveWeekSlots().filter(s => Number(s.day) === d);
+          const daySlots = effectiveSlots.filter(s => Number(s.day) === d);
+          const pxPerMin = halfRowH / 30;
 
           daySlots.forEach(s => {
             const sMin = Math.max(startMinBound, timeToMin(s.start));
             const eMin = Math.min(endMinBound, timeToMin(s.end));
             if (eMin <= sMin) return;
 
-            const pxPerMin = halfRowH / 30;
             const topPx = (sMin - startMinBound) * pxPerMin + 1;
-            const heightPx = Math.max(20, (eMin - sMin) * pxPerMin - 2);
+            const heightPx = Math.max(22, (eMin - sMin) * pxPerMin - 2);
             const meta = CAT_META[s.cat] || CAT_META.course;
             const isTemp = s.layer === 'temp';
+            const slotCatName = inferSlotCategoryName(s);
+            const slotHrs = slotDurationHours(s);
+
+            // Left 50% Plan Card
+            let planStyleCls = `${meta.bg} ${meta.border}`;
+            if (isTemp) planStyleCls = 'bg-[#FAF8F5] border-dashed border-2 border-[#9CA3AF]';
+            else if (s.cat === 'sport' || /早餐|午餐|晚餐|午休|休息/.test(s.title)) planStyleCls = 'bg-[#EDF2EE] border-[#7D9482]';
 
             const card = document.createElement('div');
             card.setAttribute('role', 'button');
             card.setAttribute('tabindex', '0');
-            card.className = `group/slot cursor-pointer pointer-events-auto absolute left-1 right-1 rounded-xl border ${meta.bg} ${meta.border} ${isTemp ? 'border-dashed border-2' : ''} px-2 py-1 text-left shadow-2xs hover:shadow-md transition-all overflow-hidden`;
+            card.className = `group/slot cursor-pointer pointer-events-auto absolute rounded-lg border ${planStyleCls} px-1.5 py-0.5 text-left shadow-2xs hover:shadow-sm transition-all overflow-hidden`;
             card.style.top = `${topPx}px`;
             card.style.height = `${heightPx}px`;
+            card.style.left = '2px';
+            card.style.width = 'calc(50% - 4px)';
 
             card.innerHTML = `
-              <div class="flex items-center justify-between gap-1">
-                <span class="inline-flex items-center gap-1 min-w-0 text-[11px] font-bold ${meta.text} ${s.done ? 'line-through opacity-60' : ''}">
-                  ${s.cat === 'course' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0 text-[#36516E]"><path d="M3 10L12 4l9 6"/><path d="M5 10v9"/><path d="M9 10v9"/><path d="M15 10v9"/><path d="M19 10v9"/><path d="M2 19h20"/></svg>' : ''}
-                  <span class="truncate">${escapeHtml(s.title)}</span>
-                </span>
+              <div class="flex items-center justify-between gap-0.5">
+                <span class="text-[10px] font-bold ${meta.text} truncate">${escapeHtml(s.title)}</span>
                 <div class="flex items-center gap-0.5 shrink-0">
-                  ${s._weeklyMoved ? '<span class="text-[9px] font-bold px-1 rounded bg-[#EEF5F9] text-[#2C526B]">本週調課</span>' : ''}
-                  ${isTemp ? '<span class="text-[9px] font-bold px-1 rounded bg-white/80 text-slate-600">暫存</span>' : ''}
-                  ${s.layer === 'permanent' ? '<button type="button" title="單週調課／改期" class="slot-quick-resched opacity-0 group-hover/slot:opacity-100 focus:opacity-100 w-4 h-4 rounded-full bg-white/85 hover:bg-[#EEF5F9] text-[#4A7C9B] text-[9px] flex items-center justify-center transition-opacity">🔄</button>' : ''}
-                  ${!(isFixedCourseLocked(s)) ? '<button type="button" title="刪除此時段" class="slot-quick-del opacity-0 group-hover/slot:opacity-100 focus:opacity-100 w-4 h-4 rounded-full bg-white/80 hover:bg-rose-100 text-slate-400 hover:text-rose-600 text-[10px] flex items-center justify-center transition-opacity">✕</button>' : ''}
+                  ${isTemp ? '<span class="text-[8px] font-bold px-1 rounded bg-[#EAE4DC] text-[#6B655E]">暫存</span>' : ''}
+                  ${s.layer === 'permanent' ? '<button type="button" title="單週調課" class="slot-quick-resched opacity-0 group-hover/slot:opacity-100 w-3.5 h-3.5 rounded-full bg-white/85 text-[8px] flex items-center justify-center">🔄</button>' : ''}
+                  ${!(isFixedCourseLocked(s)) ? '<button type="button" title="刪除" class="slot-quick-del opacity-0 group-hover/slot:opacity-100 w-3.5 h-3.5 rounded-full bg-white/85 text-rose-500 text-[8px] flex items-center justify-center">✕</button>' : ''}
                 </div>
               </div>
-              <div class="flex items-center justify-between gap-1">
-                <div class="text-[10px] ${meta.text} opacity-80 truncate">${s.start}–${s.end}${s.location ? ' ・ ' + escapeHtml(s.location) : ''}</div>
-                ${(() => {
-                  const pending = (Array.isArray(s.tasks) ? s.tasks : []).filter(t => !t.done);
-                  const hasMemo = Boolean((s.note || '').trim());
-                  if (pending.length > 0) {
-                    const shortTxt = pending[0].text.length > 6 ? pending[0].text.slice(0, 6) + '…' : pending[0].text;
-                    return `<span class="shrink-0 text-[9px] font-bold px-1 rounded bg-white/85 text-amber-800" title="${escapeHtml(pending.map(t => t.text).join('、'))}">📝 ${escapeHtml(shortTxt)}</span>`;
-                  }
-                  if (hasMemo) {
-                    return `<span class="shrink-0 text-[9px] font-bold px-1 rounded bg-white/85 text-slate-700" title="${escapeHtml(s.note)}">📝</span>`;
-                  }
-                  return '';
-                })()}
-              </div>
+              ${heightPx >= 36 ? `<div class="text-[9px] ${meta.text} opacity-75 truncate">${s.start}–${s.end}</div>` : ''}
             `;
             const reschedBtn = card.querySelector('.slot-quick-resched');
-            if (reschedBtn) {
-              reschedBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                openWeeklyRescheduleModal(s.id);
-              });
-            }
+            if (reschedBtn) reschedBtn.addEventListener('click', (e) => { e.stopPropagation(); openWeeklyRescheduleModal(s.id); });
             const delBtn = card.querySelector('.slot-quick-del');
-            if (delBtn) {
-              delBtn.addEventListener('click', (e) => {
+            if (delBtn) delBtn.addEventListener('click', (e) => { e.stopPropagation(); openDeleteSlotConfirm(s.id); });
+            card.addEventListener('click', (e) => { e.stopPropagation(); openSlotDetailModal(s.id); });
+            col.appendChild(card);
+
+            // Right 50% Check Card
+            const ch = dayChecks[s.id];
+            const isChecked = Boolean(ch && ch.done);
+            const isChanged = Boolean(ch && ch.done && ch.isChanged);
+
+            const chkCard = document.createElement('div');
+            chkCard.className = `group/chk pointer-events-auto absolute rounded-lg px-1.5 py-0.5 flex flex-col justify-center overflow-hidden transition-all ${
+              isChecked
+                ? (isChanged
+                    ? 'bg-[#F7EFE6] border border-[#C89D6C] text-[#6B4C24]'
+                    : 'bg-[#EDF2EE]/85 border border-[#7D9482] text-[#2F5241]')
+                : 'bg-transparent hover:bg-white/80 border border-dashed border-[#D8D0C5]/70 hover:border-[#7D9482]'
+            }`;
+            chkCard.style.top = `${topPx}px`;
+            chkCard.style.height = `${heightPx}px`;
+            chkCard.style.left = 'calc(50% + 2px)';
+            chkCard.style.width = 'calc(50% - 4px)';
+
+            if (isChecked && !isChanged) {
+              chkCard.innerHTML = `
+                <div class="relative w-full h-full flex items-center justify-center">
+                  <button type="button" data-tt-uncheck="${escapeHtml(s.id)}" class="w-6 h-6 rounded-full bg-[#7D9482] text-white text-xs font-extrabold flex items-center justify-center shadow-2xs hover:opacity-85 transition-opacity" title="已照計畫完成（點擊取消）">✓</button>
+                  <button type="button" data-tt-edit-check="${escapeHtml(s.id)}" class="no-print opacity-0 group-hover/chk:opacity-100 focus:opacity-100 absolute right-0.5 top-0.5 px-1 rounded bg-white/90 text-[9px] text-[#6B655E] hover:text-[#4A4642] transition-opacity" title="臨時更動">✎</button>
+                </div>
+              `;
+            } else if (isChecked && isChanged) {
+              chkCard.innerHTML = `
+                <div class="flex items-center justify-between gap-0.5 min-w-0">
+                  <span class="text-[10px] font-bold truncate">${escapeHtml(ch.actualTitle)}</span>
+                  <div class="flex items-center gap-0.5 shrink-0 no-print opacity-0 group-hover/chk:opacity-100 focus-within:opacity-100 transition-opacity">
+                    <button type="button" data-tt-edit-check="${escapeHtml(s.id)}" class="px-1 rounded bg-white/80 text-[9px] text-[#6B655E] hover:text-[#4A4642]" title="修改">✎</button>
+                    <button type="button" data-tt-uncheck="${escapeHtml(s.id)}" class="px-1 rounded bg-white/80 text-[9px] text-[#8C857E] hover:text-rose-500" title="取消">↩</button>
+                  </div>
+                </div>
+              `;
+            } else {
+              chkCard.innerHTML = `
+                <div class="flex items-center justify-center gap-1 h-full no-print opacity-35 group-hover/chk:opacity-100 transition-opacity">
+                  <button type="button" data-tt-quick-check="${escapeHtml(s.id)}" class="px-1.5 py-0.5 rounded-full bg-[#EDF2EE] hover:bg-[#7D9482] hover:text-white text-[#2F5241] text-[10px] font-extrabold transition-colors shrink-0" title="一鍵照計畫完成">✓</button>
+                  <button type="button" data-tt-edit-check="${escapeHtml(s.id)}" class="text-[9px] font-semibold text-[#8C857E] hover:text-[#4A4642] truncate" title="臨時更動／填寫">更動</button>
+                </div>
+              `;
+            }
+
+            const qChkBtn = chkCard.querySelector('button[data-tt-quick-check]');
+            if (qChkBtn) {
+              qChkBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                openDeleteSlotConfirm(s.id);
+                const cur = loadPlanCheckData();
+                if (!cur.checksByDate[dk]) cur.checksByDate[dk] = {};
+                cur.checksByDate[dk][s.id] = {
+                  done: true,
+                  actualTitle: s.title,
+                  category: slotCatName,
+                  hours: slotHrs,
+                  isAdhoc: false,
+                  isChanged: false
+                };
+                savePlanCheckData(cur);
+                if (typeof saveState === 'function') saveState();
+                renderTimetable();
+                if (typeof renderDashTodayTimeline === 'function') renderDashTodayTimeline();
               });
             }
-            card.addEventListener('click', (e) => {
+            const unChkBtn = chkCard.querySelector('button[data-tt-uncheck]');
+            if (unChkBtn) {
+              unChkBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const cur = loadPlanCheckData();
+                if (cur.checksByDate[dk]) delete cur.checksByDate[dk][s.id];
+                savePlanCheckData(cur);
+                if (typeof saveState === 'function') saveState();
+                renderTimetable();
+                if (typeof renderDashTodayTimeline === 'function') renderDashTodayTimeline();
+              });
+            }
+            const edChkBtn = chkCard.querySelector('button[data-tt-edit-check]');
+            if (edChkBtn) {
+              edChkBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openWeekCheckModal({
+                  dayIdx: d,
+                  dateKey: dk,
+                  slotId: s.id,
+                  start: s.start,
+                  end: s.end,
+                  isAdhoc: false,
+                  planTitle: s.title,
+                  planCat: slotCatName,
+                  planHours: slotHrs
+                });
+              });
+            }
+            col.appendChild(chkCard);
+          });
+
+          // Render timed ad-hoc Check entries in Right 50%
+          Object.entries(dayChecks).forEach(([cid, ch]) => {
+            if (!ch || !ch.isAdhoc || !ch.done || !ch.start || !ch.end) return;
+            const sMin = Math.max(startMinBound, timeToMin(ch.start));
+            const eMin = Math.min(endMinBound, timeToMin(ch.end));
+            if (eMin <= sMin) return;
+            const topPx = (sMin - startMinBound) * pxPerMin + 1;
+            const heightPx = Math.max(22, (eMin - sMin) * pxPerMin - 2);
+            const adCard = document.createElement('div');
+            adCard.className = 'pointer-events-auto absolute rounded-lg px-1.5 py-0.5 bg-[#F7EFE6] border border-[#C89D6C] text-[#6B4C24] flex flex-col justify-between overflow-hidden';
+            adCard.style.top = `${topPx}px`;
+            adCard.style.height = `${heightPx}px`;
+            adCard.style.left = 'calc(50% + 2px)';
+            adCard.style.width = 'calc(50% - 4px)';
+            adCard.innerHTML = `
+              <div class="flex items-center justify-between gap-0.5 min-w-0">
+                <span class="text-[10px] font-bold truncate">🔄 ${escapeHtml(ch.actualTitle)}</span>
+                <button type="button" class="ad-uncheck no-print px-1 rounded bg-white/80 text-[9px] text-[#8C857E] hover:text-rose-500 shrink-0">✕</button>
+              </div>
+              ${heightPx >= 36 ? `<div class="text-[9px] opacity-75 truncate">${escapeHtml(ch.category || '其他')} · ${ch.hours || 1}h</div>` : ''}
+            `;
+            adCard.querySelector('.ad-uncheck').addEventListener('click', (e) => {
               e.stopPropagation();
-              openSlotDetailModal(s.id);
+              const cur = loadPlanCheckData();
+              if (cur.checksByDate[dk]) delete cur.checksByDate[dk][cid];
+              savePlanCheckData(cur);
+              if (typeof saveState === 'function') saveState();
+              renderTimetable();
+              if (typeof renderDashTodayTimeline === 'function') renderDashTodayTimeline();
             });
-            card.addEventListener('keydown', (e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                openSlotDetailModal(s.id);
-              }
-            });
-            col.appendChild(card);
+            col.appendChild(adCard);
           });
 
           if (d === new Date().getDay()) {
@@ -5893,6 +6489,7 @@
         updateTimetableNowLine(); renderTodayTimelineCard();
         renderMobileTimetable();
         renderTimetableRightSidebar();
+        renderWeeklyPlanCheckStats();
         if (state.activeTab === 'nutrition') renderDailyHydrationAndMeals();
       }
 
@@ -7620,8 +8217,8 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = active
-            ? 'w-10 h-10 rounded-full bg-[#6B8CAE] text-white text-xs font-bold shadow-xs flex items-center justify-center transition-all'
-            : 'w-10 h-10 rounded-full bg-[#F8F9FA] text-slate-600 hover:bg-slate-100 text-xs font-semibold flex items-center justify-center transition-all';
+            ? 'w-10 h-10 rounded-full bg-[#7D9482] text-white text-xs font-bold shadow-xs flex items-center justify-center transition-all'
+            : 'w-10 h-10 rounded-full bg-[#FAF8F5] text-slate-600 hover:bg-slate-100 text-xs font-semibold flex items-center justify-center transition-all';
           btn.textContent = shortChar[d];
           btn.addEventListener('click', () => {
             mobileSelectedDay = d;
@@ -7630,55 +8227,104 @@
           bar.appendChild(btn);
         });
 
-        list.innerHTML = '';
-        const daySlots = state.slots
-          .filter(sl => Number(sl.day) === Number(mobileSelectedDay))
+        const d = Number(mobileSelectedDay);
+        const dk = getDateKeyForWeekDay(d);
+        const pc = loadPlanCheckData();
+        const dayChecks = (pc.checksByDate && pc.checksByDate[dk]) ? pc.checksByDate[dk] : {};
+        const daySlots = getEffectiveWeekSlots()
+          .filter(sl => Number(sl.day) === d)
           .sort((a, b) => timeToMin(a.start) - timeToMin(b.start));
 
+        list.innerHTML = '';
+        const wrap = document.createElement('div');
+        wrap.className = 'bg-white dark:bg-slate-900 rounded-2xl border border-[#EAE4DC] dark:border-slate-800 overflow-hidden';
+        wrap.innerHTML = `
+          <div class="px-3.5 py-2 bg-[#FAF8F5] border-b border-[#EAE4DC] flex items-center justify-between">
+            <span class="text-xs font-bold text-[#4A4642]">${DAY_LABELS[d]} · ${getDateLabelForWeekDay(d)}</span>
+            <button type="button" id="mobAddAdhocCheckBtn" class="px-2.5 py-1 rounded-full bg-[#F7EFE6] text-[#6B4C24] text-[10px] font-bold">＋ 新增臨時 Check</button>
+          </div>
+          <div class="grid grid-cols-2 border-b border-[#D8D0C5] text-[10px] font-bold text-center">
+            <div class="py-1.5 bg-[#F3EFEA] text-[#4A4642]">📋 plan</div>
+            <div class="py-1.5 bg-[#EDF2EE]/80 text-[#2F5241] border-l border-[#C8BFB4]">✅ check</div>
+          </div>
+        `;
+        wrap.querySelector('#mobAddAdhocCheckBtn').addEventListener('click', () => {
+          openWeekCheckModal({ dayIdx: d, dateKey: dk, slotId: null, start: '19:00', end: '20:00', isAdhoc: true, planTitle: null, planCat: '自主讀書', planHours: 1 });
+        });
+
         if (daySlots.length === 0) {
-          list.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200/70 p-8 text-center text-xs text-slate-400">${DAY_LABELS[mobileSelectedDay]}目前沒有排定時段，點擊上方「新增時段」即可加入</div>`;
-          return;
+          const emptyDiv = document.createElement('div');
+          emptyDiv.className = 'p-6 text-center text-xs text-slate-400';
+          emptyDiv.textContent = `${DAY_LABELS[d]}目前沒有排定 Plan 時段，點擊「新增時段」或「＋ 新增臨時 Check」即可記錄`;
+          wrap.appendChild(emptyDiv);
+        } else {
+          daySlots.forEach(sl => {
+            const meta = CAT_META[sl.cat] || CAT_META.course;
+            const isTemp = sl.layer === 'temp';
+            const slotCatName = inferSlotCategoryName(sl);
+            const slotHrs = slotDurationHours(sl);
+            const ch = dayChecks[sl.id];
+            const isChecked = Boolean(ch && ch.done);
+            const isChanged = Boolean(ch && ch.done && ch.isChanged);
+
+            const row = document.createElement('div');
+            row.className = 'grid grid-cols-2 border-b border-dashed border-[#EAE4DC] last:border-b-0';
+            row.innerHTML = `
+              <div class="p-2 flex items-stretch">
+                <button type="button" class="mob-plan-btn w-full text-left p-2 rounded-xl border ${isTemp ? 'bg-[#FAF8F5] border-dashed border-2 border-[#9CA3AF]' : (sl.cat === 'sport' || /早餐|午餐|晚餐|午休|休息/.test(sl.title) ? 'bg-[#EDF2EE] border-[#7D9482]' : `${meta.bg} ${meta.border}`)}">
+                  <div class="text-[10px] font-bold text-[#4A7C9B]">${sl.start}–${sl.end}</div>
+                  <div class="text-xs font-bold ${meta.text} truncate">${escapeHtml(sl.title)}</div>
+                </button>
+              </div>
+              <div class="p-2 border-l border-[#C8BFB4] flex items-stretch">
+                ${isChecked && !isChanged
+                  ? `<div class="w-full p-2 rounded-xl border bg-[#EDF2EE]/85 border-[#7D9482] text-[#2F5241] flex items-center justify-between gap-1">
+                      <button type="button" class="mob-un-chk mx-auto w-7 h-7 rounded-full bg-[#7D9482] text-white text-sm font-extrabold flex items-center justify-center" title="已照計畫完成（點擊取消）">✓</button>
+                      <button type="button" class="mob-edit-chk px-1.5 py-0.5 rounded bg-white/80 text-[10px] font-bold text-[#6B655E]">更動</button>
+                    </div>`
+                  : (isChecked && isChanged
+                    ? `<div class="w-full p-2 rounded-xl border bg-[#F7EFE6] border-[#C89D6C] text-[#6B4C24] flex items-center justify-between gap-1">
+                        <span class="text-xs font-bold truncate">${escapeHtml(ch.actualTitle)}</span>
+                        <div class="flex gap-1 shrink-0">
+                          <button type="button" class="mob-edit-chk px-1.5 py-0.5 rounded bg-white/80 text-[10px] font-bold">✎</button>
+                          <button type="button" class="mob-un-chk px-1.5 py-0.5 rounded bg-white/80 text-[10px]">↩</button>
+                        </div>
+                      </div>`
+                    : `<div class="w-full p-2 rounded-xl border border-dashed border-[#D8D0C5] flex items-center justify-between gap-1">
+                        <button type="button" class="mob-quick-chk px-2.5 py-1 rounded-full bg-[#EDF2EE] text-[#2F5241] text-xs font-extrabold">✓</button>
+                        <button type="button" class="mob-edit-chk text-[11px] font-semibold text-[#8C857E]">更動</button>
+                      </div>`)
+                }
+              </div>
+            `;
+            row.querySelector('.mob-plan-btn').addEventListener('click', () => openSlotDetailModal(sl.id));
+            const qBtn = row.querySelector('.mob-quick-chk');
+            if (qBtn) qBtn.addEventListener('click', () => {
+              const cur = loadPlanCheckData();
+              if (!cur.checksByDate[dk]) cur.checksByDate[dk] = {};
+              cur.checksByDate[dk][sl.id] = { done: true, actualTitle: sl.title, category: slotCatName, hours: slotHrs, isAdhoc: false, isChanged: false };
+              savePlanCheckData(cur);
+              if (typeof saveState === 'function') saveState();
+              renderTimetable();
+            });
+            const uBtn = row.querySelector('.mob-un-chk');
+            if (uBtn) uBtn.addEventListener('click', () => {
+              const cur = loadPlanCheckData();
+              if (cur.checksByDate[dk]) delete cur.checksByDate[dk][sl.id];
+              savePlanCheckData(cur);
+              if (typeof saveState === 'function') saveState();
+              renderTimetable();
+            });
+            row.querySelectorAll('.mob-edit-chk').forEach(b => b.addEventListener('click', () => {
+              openWeekCheckModal({ dayIdx: d, dateKey: dk, slotId: sl.id, start: sl.start, end: sl.end, isAdhoc: false, planTitle: sl.title, planCat: slotCatName, planHours: slotHrs });
+            }));
+            wrap.appendChild(row);
+          });
         }
 
-        daySlots.forEach(sl => {
-          const meta = CAT_META[sl.cat] || CAT_META.course;
-          const isTemp = sl.layer === 'temp';
-          const card = document.createElement('button');
-          card.type = 'button';
-          card.className = `w-full min-h-[56px] text-left p-3.5 rounded-2xl border ${meta.bg} ${meta.border} ${isTemp ? 'border-dashed border-2' : ''} flex items-center justify-between gap-3 shadow-2xs`;
-          card.innerHTML = `
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 min-w-0 text-sm font-bold ${meta.text}">
-                  ${sl.cat === 'course' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0 text-[#36516E]"><path d="M3 10L12 4l9 6"/><path d="M5 10v9"/><path d="M9 10v9"/><path d="M15 10v9"/><path d="M19 10v9"/><path d="M2 19h20"/></svg>' : ''}
-                  <span class="truncate">${escapeHtml(sl.title)}</span>
-                </span>
-                ${isTemp ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-white/80 text-slate-600">暫存</span>' : ''}
-              </div>
-              <div class="flex items-center justify-between gap-2 mt-0.5">
-                <div class="text-xs ${meta.text} opacity-80 truncate">${sl.start}–${sl.end}${sl.location ? ' ・ ' + escapeHtml(sl.location) : ''}</div>
-                ${(() => {
-                  const pending = (Array.isArray(sl.tasks) ? sl.tasks : []).filter(t => !t.done);
-                  const hasMemo = Boolean((sl.note || '').trim());
-                  if (pending.length > 0) {
-                    const shortTxt = pending[0].text.length > 8 ? pending[0].text.slice(0, 8) + '…' : pending[0].text;
-                    return `<span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/85 text-amber-800">📝 ${escapeHtml(shortTxt)}</span>`;
-                  }
-                  if (hasMemo) {
-                    return `<span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/85 text-slate-700">📝</span>`;
-                  }
-                  return '';
-                })()}
-              </div>
-            </div>
-            <i data-lucide="chevron-right" class="w-4 h-4 ${meta.text} opacity-70 shrink-0"></i>
-          `;
-          card.addEventListener('click', () => openSlotDetailModal(sl.id));
-          list.appendChild(card);
-        });
+        list.appendChild(wrap);
         if (window.lucide) window.lucide.createIcons();
       }
-
 
       function requestTabletNotificationPermission() {
         if (!('Notification' in window)) {
