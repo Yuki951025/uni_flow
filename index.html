@@ -357,7 +357,7 @@
               <div id="top3ProgressBar" class="h-full bg-[#7A9A8B] rounded-full transition-all duration-300" style="width: 0%"></div>
             </div>
             <div id="top3TaskList" class="space-y-2"></div>
-            <form id="top3AddForm" class="pt-2 border-t border-slate-100 flex gap-2">
+            <form onsubmit="return false;" id="top3AddForm" class="pt-2 border-t border-slate-100 flex gap-2">
               <input id="top3AddInput" type="text" required placeholder="新增今日任務（例如：完成教育心理學讀書摘要）" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs" />
               <button type="submit" class="px-3.5 py-2 rounded-xl bg-[#6B8CAE] hover:bg-[#5A7B9D] text-white text-xs font-semibold">新增</button>
             </form>
@@ -411,7 +411,7 @@
         </div>
 
         <!-- Inline Quick Slot-to-Todo Bar -->
-        <form id="dashSlotToTodoBar" class="hidden no-print p-2.5 rounded-xl bg-[#EDF2EE]/70 border border-[#7D9482]/40 flex items-center gap-2 flex-wrap">
+        <form onsubmit="return false;" id="dashSlotToTodoBar" class="hidden no-print p-2.5 rounded-xl bg-[#EDF2EE]/70 border border-[#7D9482]/40 flex items-center gap-2 flex-wrap">
           <input id="dashSlotToTodoInput" type="text" placeholder="輸入待辦內容（按 Enter 加入）..." class="flex-1 min-w-[180px] px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-[#4A4642] focus:outline-none focus:border-[#7D9482]" />
           <button type="submit" class="px-3 py-1.5 rounded-lg bg-[#7D9482] hover:bg-[#6A8170] text-white text-xs font-bold shrink-0">加入待辦</button>
           <button id="dashSlotToTodoCancelBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white text-[#8C857E] text-xs font-semibold shrink-0">取消</button>
@@ -424,7 +424,7 @@
             <button id="checkSlotPickerCloseBtn" type="button" class="text-xs text-[#8C857E] hover:text-slate-700 font-bold">✕ 關閉</button>
           </div>
           <div id="checkFlexCapsulesRow" class="flex items-center gap-1.5 flex-wrap"></div>
-          <form id="checkAdhocForm" class="flex items-center gap-2 flex-wrap">
+          <form onsubmit="return false;" id="checkAdhocForm" class="flex items-center gap-2 flex-wrap">
             <input id="checkAdhocTitleInput" type="text" required placeholder="或直接輸入臨時實際行程名稱..." class="flex-1 min-w-[160px] px-3 py-1.5 rounded-xl bg-white border border-[#EAE4DC] text-xs font-semibold" />
             <select id="checkAdhocCatSelect" class="px-2.5 py-1.5 rounded-xl bg-white border border-[#EAE4DC] text-xs font-semibold"></select>
             <input id="checkAdhocHoursInput" type="number" step="0.5" min="0.5" max="12" value="1" class="w-16 px-2 py-1.5 rounded-xl bg-white border border-[#EAE4DC] text-xs font-bold text-right" />
@@ -454,7 +454,7 @@
         <div id="planCheckStatsCard" class="p-4 rounded-2xl bg-[#FAF8F5] dark:bg-slate-800/70 border border-[#EAE4DC] dark:border-slate-700 space-y-3">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <h4 class="text-xs sm:text-sm font-bold text-[#4A4642] dark:text-white">📊 類別時數統計（原定 vs. 實際）</h4>
-            <form id="addPlanCheckCatForm" class="flex items-center gap-1.5 no-print">
+            <form onsubmit="return false;" id="addPlanCheckCatForm" class="flex items-center gap-1.5 no-print">
               <input id="addPlanCheckCatInput" type="text" placeholder="自訂統計類別..." class="w-28 sm:w-36 px-2.5 py-1 rounded-full bg-white border border-[#EAE4DC] text-[11px] font-semibold" />
               <button type="submit" class="px-2.5 py-1 rounded-full bg-[#7D9482] text-white text-[11px] font-bold">＋ 新增類別</button>
             </form>
@@ -691,7 +691,7 @@
             <h4 class="text-xs sm:text-sm font-bold text-[#4A4642] dark:text-white">📊 本週類別時數統計（整週 Plan 原定 vs. Check 實際）</h4>
             <p class="text-[11px] text-[#8C857E]">自動加總週一至週日左欄 plan 與右欄 check 時數，點擊右側數字可手動微調</p>
           </div>
-          <form id="ttAddWeekCatForm" class="flex items-center gap-1.5 no-print">
+          <form onsubmit="return false;" id="ttAddWeekCatForm" class="flex items-center gap-1.5 no-print">
             <input id="ttAddWeekCatInput" type="text" placeholder="自訂統計類別..." class="w-28 sm:w-36 px-2.5 py-1 rounded-full bg-white border border-[#EAE4DC] text-[11px] font-semibold" />
             <button type="submit" class="px-2.5 py-1 rounded-full bg-[#7D9482] text-white text-[11px] font-bold">＋ 新增類別</button>
           </form>
@@ -734,7 +734,7 @@
             <div id="calDayList" class="space-y-2 max-h-64 overflow-y-auto pr-1 soft-scroll"></div>
           </div>
 
-          <form id="calAddForm" class="pt-3 border-t border-slate-100 space-y-2.5">
+          <form onsubmit="return false;" id="calAddForm" class="pt-3 border-t border-slate-100 space-y-2.5">
             <div class="text-xs font-bold text-slate-700">新增該日死線／重要日程</div>
             <input id="calEventTitle" type="text" required placeholder="例如：JLPT N4 日檢、教育概論期中考" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs" />
             <div class="flex gap-2">
@@ -779,7 +779,7 @@
         </div>
 
         <!-- Manual Add Todo Form -->
-        <form id="todoAddForm" class="p-4 rounded-2xl bg-white dark:bg-slate-800/80 border border-[#E6DFD5] dark:border-slate-700 space-y-3">
+        <form onsubmit="return false;" id="todoAddForm" class="p-4 rounded-2xl bg-white dark:bg-slate-800/80 border border-[#E6DFD5] dark:border-slate-700 space-y-3">
           <div class="flex items-center gap-1.5 flex-wrap">
             <span class="text-[11px] font-bold text-[#8C857E]">分類：</span>
             <button type="button" data-todo-cat="📚 課業" class="todo-cat-pill px-3 py-1 rounded-full bg-[#EDF2EE] text-[#2F5241] text-xs font-bold transition-colors">📚 課業</button>
@@ -1136,7 +1136,7 @@
             <!-- Study Subject Capsule Selector -->
             <div class="space-y-2">
               <div id="studySubjectBar" class="flex items-center gap-1.5 flex-wrap"></div>
-              <form id="addStudySubjectForm" class="hidden flex items-center gap-2">
+              <form onsubmit="return false;" id="addStudySubjectForm" class="hidden flex items-center gap-2">
                 <input id="addStudySubjectInput" type="text" placeholder="輸入自訂科目名稱（如：教心筆記、日文聽力）" class="flex-1 px-3 py-1.5 rounded-xl bg-[#FAF8F5] border border-[#E6DFD5] text-xs font-semibold focus:outline-none focus:border-[#7D9482]" />
                 <button type="submit" class="px-3 py-1.5 rounded-xl bg-[#7D9482] text-white text-xs font-bold">新增</button>
                 <button id="cancelAddStudySubjectBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-semibold">取消</button>
@@ -1418,7 +1418,7 @@
         <!-- Right: Daily Entry Form & Transaction List -->
         <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/70 shadow-xs p-5 space-y-4">
           <h2 class="text-base font-bold text-slate-900">每日記帳明細</h2>
-          <form id="ledgerAddForm" class="p-3.5 rounded-xl bg-[#F8F9FA] border border-slate-200/70 space-y-2.5">
+          <form onsubmit="return false;" id="ledgerAddForm" class="p-3.5 rounded-xl bg-[#F8F9FA] border border-slate-200/70 space-y-2.5">
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <input id="ledgerDateInput" type="date" required class="px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-xs" />
               <select id="ledgerTypeInput" class="px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-xs">
@@ -1506,7 +1506,7 @@
       </div>
 
       <!-- Input -->
-      <form id="aiChatForm" class="p-2.5 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-1.5">
+      <form onsubmit="return false;" id="aiChatForm" class="p-2.5 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-1.5">
         <input id="aiChatInput" type="text" required placeholder="輸入指令（如：一三五晚上7點 運動、今日簡報）" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6F7F9] dark:bg-slate-800 text-xs focus:outline-none" />
         <button type="submit" class="p-2 rounded-xl bg-[#4A7C9B] text-white hover:bg-[#3B6682] shrink-0" aria-label="送出">
           <i data-lucide="send" class="w-4 h-4"></i>
@@ -1587,7 +1587,7 @@
         <h3 class="text-base font-bold text-slate-900 dark:text-white">新增週課表時段</h3>
         <button id="closeAddSlotBtn" type="button" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
-      <form id="addSlotForm" class="p-5 space-y-3.5">
+      <form onsubmit="return false;" id="addSlotForm" class="p-5 space-y-3.5">
         <div>
           <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">時段名稱 *</label>
           <input id="slotTitleInput" type="text" required placeholder="例如：教育統計、健身房慢跑" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-sm" />
@@ -1799,18 +1799,16 @@
     <div class="bg-[#FAF8F5] dark:bg-slate-900 rounded-2xl shadow-xl border border-[#EAE4DC] dark:border-slate-800 w-full max-w-md overflow-hidden">
       <div class="px-5 py-3.5 bg-white dark:bg-slate-900 border-b border-[#EAE4DC] dark:border-slate-800 flex items-center justify-between gap-2">
         <h3 id="ttWeekCheckModalTitle" class="text-sm font-bold text-[#4A4642] dark:text-white truncate">✅ 編輯 Check 實際執行 / 臨時更動</h3>
-        <button id="closeTtWeekCheckModalBtn" type="button" class="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-xl text-[#8C857E] hover:text-[#4A4642]" aria-label="關閉">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+        <button id="closeTtWeekCheckModalBtn" type="button" class="relative z-20 cursor-pointer min-h-[38px] min-w-[38px] flex items-center justify-center rounded-xl bg-[#FAF8F5] hover:bg-[#EAE4DC] text-[#4A4642] text-sm font-extrabold transition-colors shrink-0" aria-label="關閉">✕</button>
       </div>
       <div class="p-4 sm:p-5 space-y-4">
         <div class="space-y-1.5">
           <div class="text-[11px] font-bold text-[#6B655E]">📌 從課表科目／常用活動快速選取</div>
           <div id="ttWeekCheckCapsules" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto soft-scroll"></div>
         </div>
-        <form id="ttWeekCheckForm" class="space-y-3 pt-2 border-t border-[#EAE4DC] dark:border-slate-800">
+        <div id="ttWeekCheckForm" class="space-y-3 pt-2 border-t border-[#EAE4DC] dark:border-slate-800">
           <div class="text-[11px] font-bold text-[#6B655E]">✏️ 或手動輸入臨時突發行程</div>
-          <input id="ttWeekCheckTitleInput" type="text" required placeholder="例如：臨時補眠、社團開會、加練琴..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-[#EAE4DC] dark:border-slate-700 text-xs font-semibold text-[#4A4642] dark:text-white" />
+          <input id="ttWeekCheckTitleInput" type="text" placeholder="例如：臨時補眠、社團開會、加練琴..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-[#EAE4DC] dark:border-slate-700 text-xs font-semibold text-[#4A4642] dark:text-white" />
           <div class="grid grid-cols-2 gap-2">
             <div>
               <label class="block text-[10px] font-bold text-[#8C857E] mb-1">歸屬統計類別</label>
@@ -1818,24 +1816,31 @@
             </div>
             <div>
               <label class="block text-[10px] font-bold text-[#8C857E] mb-1">實際時數 (h)</label>
-              <input id="ttWeekCheckHoursInput" type="number" step="0.5" min="0.5" max="16" value="1" class="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-[#EAE4DC] dark:border-slate-700 text-xs font-bold text-right" />
+              <input id="ttWeekCheckHoursInput" type="number" step="0.01" min="0.1" max="24" value="1" class="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-[#EAE4DC] dark:border-slate-700 text-xs font-bold text-right" />
             </div>
           </div>
-          <div id="ttWeekCheckTimeRow" class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block text-[10px] font-bold text-[#8C857E] mb-1">開始時間</label>
-              <input id="ttWeekCheckStartInput" type="time" value="09:00" class="w-full px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-[#EAE4DC] dark:border-slate-700 text-xs font-semibold" />
+          <div id="ttWeekCheckTimeRow" class="space-y-1.5">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-[11px] font-bold text-[#6B655E]">
+              <input id="ttWeekCheckUseCustomTimeChk" type="checkbox" class="w-3.5 h-3.5 accent-[#7D9482] rounded shrink-0" />
+              <span>⏰ 實際起訖時段（修改後自動勾選並重算時數）</span>
+            </label>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] font-bold text-[#8C857E] mb-1">開始時間</label>
+                <input id="ttWeekCheckStartInput" type="time" value="09:00" class="w-full px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-[#EAE4DC] dark:border-slate-700 text-xs font-semibold" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-[#8C857E] mb-1">結束時間</label>
+                <input id="ttWeekCheckEndInput" type="time" value="10:00" class="w-full px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-[#EAE4DC] dark:border-slate-700 text-xs font-semibold" />
+              </div>
             </div>
-            <div>
-              <label class="block text-[10px] font-bold text-[#8C857E] mb-1">結束時間</label>
-              <input id="ttWeekCheckEndInput" type="time" value="10:00" class="w-full px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-[#EAE4DC] dark:border-slate-700 text-xs font-semibold" />
-            </div>
+            <div id="ttWeekCheckTimeErr" class="hidden text-[10px] font-bold text-rose-500">⚠️ 結束時間需晚於開始時間</div>
           </div>
           <div class="flex items-center justify-between gap-2 pt-1">
-            <button id="ttWeekCheckClearBtn" type="button" class="px-3 py-2 rounded-xl border border-rose-200 bg-white hover:bg-rose-50 text-rose-600 text-xs font-bold">清除此 Check</button>
-            <button type="submit" class="px-4 py-2 rounded-xl bg-[#7D9482] hover:bg-[#6A8170] text-white text-xs font-bold">寫入 Check</button>
+            <button id="ttWeekCheckClearBtn" type="button" class="cursor-pointer px-3 py-2 rounded-xl border border-rose-200 bg-white hover:bg-rose-50 text-rose-600 text-xs font-bold">🗑️ 清除此格紀錄</button>
+            <button id="ttWeekCheckSubmitBtn" type="button" class="cursor-pointer px-4 py-2 rounded-xl bg-[#7D9482] hover:bg-[#6A8170] text-white text-xs font-bold">寫入 Check</button>
           </div>
-        </form>
+        </div>
       </div>
     </div>
   </div>
@@ -1866,7 +1871,7 @@
         <h3 class="text-base font-bold text-slate-900 dark:text-white">📋 批次匯入固定課表</h3>
         <button id="closeBatchImportBtn" type="button" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
-      <form id="batchImportForm" class="p-5 space-y-3">
+      <form onsubmit="return false;" id="batchImportForm" class="p-5 space-y-3">
         <p class="text-xs text-slate-500">每行一堂課，格式：<code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">週一 10:00-12:00 教育心理學 紅樓A201</code>（地點可選填）</p>
         <textarea id="batchImportTextarea" rows="5" required placeholder="週一 10:00-12:00 教育心理學 紅樓A201&#10;週三 14:00-16:00 輔導原理與實務 J204" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#F8F9FA] text-xs leading-relaxed"></textarea>
         <div class="flex justify-end gap-2">
@@ -1888,7 +1893,7 @@
         </div>
         <button id="closeCloudModalBtn" type="button" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
-      <form id="cloudSyncForm" class="p-5 space-y-3.5">
+      <form onsubmit="return false;" id="cloudSyncForm" class="p-5 space-y-3.5">
         <div>
           <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Google Apps Script 網頁應用程式網址</label>
           <input id="cloudUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8F9FA] dark:bg-slate-800 text-xs" />
@@ -2392,342 +2397,6 @@
         if (typeof state === 'object' && state) {
           state.todos = cleaned;
         }
-        // Restock pills & clear purchased
-        document.querySelectorAll('.todo-restock-pill').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const itemName = btn.getAttribute('data-restock-item');
-            if (itemName && addTodoItem(itemName, '🛒 採買補貨', '', false)) {
-              showToast(`已加入採買清單：${itemName} 🛒`);
-            }
-          });
-        });
-        const clrPurchBtn = document.getElementById('todosClearPurchasedBtn');
-        if (clrPurchBtn) {
-          clrPurchBtn.addEventListener('click', () => {
-            const list = loadTodos();
-            const next = list.filter(t => !(t.done && t.category === '🛒 採買補貨'));
-            saveTodos(next);
-            if (typeof saveState === 'function') saveState();
-            showToast('已清除已購項目 🧹');
-          });
-        }
-
-        // Exam Countdown Modal listeners
-        const examBtn = document.getElementById('dashExamCountdownBtn');
-        const examModal = document.getElementById('examCountdownModal');
-        const closeExamBtn = document.getElementById('closeExamCountdownModalBtn');
-        const examForm = document.getElementById('examCountdownAddForm');
-        const jlptQuickBtn = document.getElementById('examQuickJlptBtn');
-        if (examBtn && examModal) {
-          examBtn.addEventListener('click', () => {
-            renderExamCountdownCapsule();
-            examModal.classList.remove('hidden');
-            examModal.classList.add('flex');
-          });
-        }
-        if (closeExamBtn && examModal) {
-          closeExamBtn.addEventListener('click', () => {
-            examModal.classList.add('hidden');
-            examModal.classList.remove('flex');
-          });
-        }
-        if (examModal) {
-          examModal.addEventListener('click', (e) => {
-            if (e.target.id === 'examCountdownModal') {
-              examModal.classList.add('hidden');
-              examModal.classList.remove('flex');
-            }
-          });
-        }
-        if (jlptQuickBtn) {
-          jlptQuickBtn.addEventListener('click', () => {
-            const tInp = document.getElementById('examCountdownTitleInput');
-            if (tInp) tInp.value = 'JLPT N4 檢定';
-          });
-        }
-        if (examForm) {
-          examForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const tInp = document.getElementById('examCountdownTitleInput');
-            const dInp = document.getElementById('examCountdownDateInput');
-            const title = tInp ? tInp.value.trim() : '';
-            const date = dInp ? dInp.value : '';
-            if (!title || !date) return;
-            const list = loadExamCountdowns();
-            if (list.length >= 3) {
-              showToast('最多設定 3 個重要倒數，請先刪除舊項目');
-              return;
-            }
-            list.push({ id: 'ex_' + Date.now(), title, date });
-            saveExamCountdowns(list);
-            if (typeof saveState === 'function') saveState();
-            if (tInp) tInp.value = '';
-            if (dInp) dInp.value = '';
-            showToast(`已新增倒數：${title} 🎯`);
-          });
-        }
-
-        // Bedtime Shutdown Ritual listeners
-        document.querySelectorAll('.bedtime-ritual-chk').forEach(chk => {
-          chk.addEventListener('change', () => {
-            const idx = Number(chk.getAttribute('data-bedtime-idx'));
-            const todayKey = fmtDateKey(new Date());
-            const d = getNutritionDay(todayKey);
-            if (!Array.isArray(d.bedtimeRitual) || d.bedtimeRitual.length !== 3) d.bedtimeRitual = [false, false, false];
-            d.bedtimeRitual[idx] = chk.checked;
-            saveDailyNutrition();
-            renderBedtimeShutdownRitual();
-          });
-        });
-        const previewBedChk = document.getElementById('settingsPreviewBedtimeChk');
-        if (previewBedChk) {
-          previewBedChk.addEventListener('change', () => {
-            previewBedtimeRitual = previewBedChk.checked;
-            renderBedtimeShutdownRitual();
-            showToast(previewBedtimeRitual ? '已開啟「22:30 睡前關機儀式」預覽（可回儀表板底部查看）🌙' : '已恢復依系統時間 22:15–23:45 自動顯示');
-          });
-        }
-
-        // Weekly Digest Copy Button
-        const copyWdBtn = document.getElementById('copyWeeklyDigestBtn');
-        if (copyWdBtn) {
-          copyWdBtn.addEventListener('click', async () => {
-            const { textReport } = computeWeeklyDigestSummary();
-            try {
-              if (navigator.clipboard && navigator.clipboard.writeText) {
-                await navigator.clipboard.writeText(textReport);
-              } else {
-                const ta = document.createElement('textarea');
-                ta.value = textReport;
-                document.body.appendChild(ta);
-                ta.select();
-                document.execCommand('copy');
-                document.body.removeChild(ta);
-              }
-              copyWdBtn.textContent = '✓ 已複製到剪貼簿';
-              setTimeout(() => { copyWdBtn.textContent = '📋 複製週報文字'; }, 2400);
-              showToast('已複製本週復盤摘要到剪貼簿 📋');
-            } catch (e) {
-              showToast('複製失敗，請手動選取複製');
-            }
-          });
-        }
-
-        renderExamCountdownCapsule();
-        renderBedtimeShutdownRitual();
-        renderWeeklyDigestCard();
-        const addSubjForm = document.getElementById('addStudySubjectForm');
-        const addSubjInp = document.getElementById('addStudySubjectInput');
-        const cancelSubjBtn = document.getElementById('cancelAddStudySubjectBtn');
-        if (cancelSubjBtn && addSubjForm) {
-          cancelSubjBtn.addEventListener('click', () => addSubjForm.classList.add('hidden'));
-        }
-        if (addSubjForm && addSubjInp) {
-          addSubjForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const val = addSubjInp.value.trim();
-            if (!val) return;
-            const list = loadStudySubjects();
-            if (!list.includes(val)) list.push(val);
-            activeStudySubject = val;
-            saveStudySubjects(list);
-            if (typeof saveState === 'function') saveState();
-            addSubjInp.value = '';
-            addSubjForm.classList.add('hidden');
-            updatePomoUI();
-            showToast(`已新增並選取科目：${val} 📚`);
-          });
-        }
-
-        const settleEarlyBtn = document.getElementById('pomoSettleEarlyBtn');
-        if (settleEarlyBtn) {
-          settleEarlyBtn.addEventListener('click', () => {
-            const elapsedMins = Math.floor(Math.max(0, pomoDurationMins * 60 - pomoSeconds) / 60);
-            if (elapsedMins < 5) return;
-            pomoRunning = false;
-            clearInterval(pomoTimerId);
-            logStudyMinutes(elapsedMins, activeStudySubject);
-            pomoSeconds = pomoDurationMins * 60;
-            pomoFocusElapsedForWater = 0;
-            updatePomoUI();
-            showToast(`已結算 ${elapsedMins} 分鐘至「${activeStudySubject}」📚`);
-          });
-        }
-
-        const selTargetTodo = document.getElementById('pomoTargetTodoSelect');
-        if (selTargetTodo) {
-          selTargetTodo.addEventListener('change', () => {
-            const txt = selTargetTodo.selectedOptions[0] ? selTargetTodo.selectedOptions[0].textContent : '';
-            const subjects = loadStudySubjects();
-            const matched = subjects.find(s => txt.includes(s));
-            if (matched) {
-              activeStudySubject = matched;
-              const recBmBtn = document.getElementById('recordBowelNowBtn');
-        if (recBmBtn) {
-          recBmBtn.addEventListener('click', () => {
-            const now = new Date();
-            const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-            const d = getNutritionDay(activeMealDateKey);
-            d.bmDone = true;
-            d.bmTime = hhmm;
-            setLastBowelInfo(now.getTime(), 'smooth');
-            saveDailyNutrition();
-            renderDailyHydrationAndMeals();
-            saveState();
-            showToast(`已記錄本次排便時間：${hhmm} 🚽`);
-          });
-        }
-
-        const addAdhocChkBtn = document.getElementById('addAdhocCheckBtn');
-        const chkPickerBar = document.getElementById('checkSlotPickerBar');
-        const chkPickerClose = document.getElementById('checkSlotPickerCloseBtn');
-        const chkAdhocForm = document.getElementById('checkAdhocForm');
-        if (addAdhocChkBtn && chkPickerBar) {
-          addAdhocChkBtn.addEventListener('click', () => {
-            activeCheckTargetSlotId = null;
-            const titleEl = document.getElementById('checkSlotPickerTitle');
-            if (titleEl) titleEl.textContent = '✅ 新增臨時實際行程（Check）';
-            chkPickerBar.classList.remove('hidden');
-            renderFlexCheckCapsules();
-          });
-        }
-        if (chkPickerClose && chkPickerBar) {
-          chkPickerClose.addEventListener('click', () => {
-            chkPickerBar.classList.add('hidden');
-            activeCheckTargetSlotId = null;
-          });
-        }
-        if (chkAdhocForm) {
-          chkAdhocForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const tInp = document.getElementById('checkAdhocTitleInput');
-            const cSel = document.getElementById('checkAdhocCatSelect');
-            const hInp = document.getElementById('checkAdhocHoursInput');
-            const title = tInp ? tInp.value.trim() : '';
-            if (!title) return;
-            const todayKey = fmtDateKey(new Date());
-            const pc = loadPlanCheckData();
-            if (!pc.checksByDate[todayKey]) pc.checksByDate[todayKey] = {};
-            const targetKey = activeCheckTargetSlotId || ('adhoc_' + Date.now());
-            pc.checksByDate[todayKey][targetKey] = {
-              done: true,
-              actualTitle: title,
-              category: cSel ? cSel.value : '其他',
-              hours: hInp ? (Number(hInp.value) || 1) : 1,
-              isAdhoc: !activeCheckTargetSlotId
-            };
-            savePlanCheckData(pc);
-            if (typeof saveState === 'function') saveState();
-            if (tInp) tInp.value = '';
-            if (chkPickerBar) chkPickerBar.classList.add('hidden');
-            activeCheckTargetSlotId = null;
-            renderDashTodayTimeline();
-            showToast(`已寫入 Check：${title} ✅`);
-          });
-        }
-        const addCatForm = document.getElementById('addPlanCheckCatForm');
-        const addCatInp = document.getElementById('addPlanCheckCatInput');
-        if (addCatForm && addCatInp) {
-          addCatForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const cat = addCatInp.value.trim();
-            if (!cat) return;
-            const pc = loadPlanCheckData();
-            if (!pc.customCategories.includes(cat)) pc.customCategories.push(cat);
-            savePlanCheckData(pc);
-            if (typeof saveState === 'function') saveState();
-            addCatInp.value = '';
-            renderDashTodayTimeline();
-            showToast(`已新增統計類別：${cat} 📊`);
-          });
-        }
-        const expPdfBtn = document.getElementById('exportPlanCheckPdfBtn');
-        if (expPdfBtn) expPdfBtn.addEventListener('click', () => window.print());
-        const expXlsxBtn = document.getElementById('exportPlanCheckXlsxBtn');
-        const ttExpXlsxBtn = document.getElementById('ttExportWeekXlsxBtn');
-        if (ttExpXlsxBtn) ttExpXlsxBtn.addEventListener('click', exportWeeklyPlanCheckToXlsx);
-        const ttExpPdfBtn = document.getElementById('ttExportWeekPdfBtn');
-        if (ttExpPdfBtn) ttExpPdfBtn.addEventListener('click', exportWeeklyPlanCheckToPdf);
-        const ttAddCatForm = document.getElementById('ttAddWeekCatForm');
-        const ttAddCatInp = document.getElementById('ttAddWeekCatInput');
-        if (ttAddCatForm && ttAddCatInp) {
-          ttAddCatForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const val = ttAddCatInp.value.trim();
-            if (!val) return;
-            const pc = loadPlanCheckData();
-            if (!pc.customCategories.includes(val)) {
-              pc.customCategories.push(val);
-              savePlanCheckData(pc);
-              if (typeof saveState === 'function') saveState();
-            }
-            ttAddCatInp.value = '';
-            renderWeeklyPlanCheckStats();
-            showToast(`已新增本週統計類別「${val}」`);
-          });
-        }
-        const closeTtChkBtn = document.getElementById('closeTtWeekCheckModalBtn');
-        if (closeTtChkBtn) closeTtChkBtn.addEventListener('click', closeWeekCheckModal);
-        const ttChkModal = document.getElementById('ttWeekCheckModal');
-        if (ttChkModal) ttChkModal.addEventListener('click', (e) => { if (e.target.id === 'ttWeekCheckModal') closeWeekCheckModal(); });
-        const ttChkForm = document.getElementById('ttWeekCheckForm');
-        if (ttChkForm) {
-          ttChkForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            if (!activeWeekCheckCtx) return;
-            const tVal = (document.getElementById('ttWeekCheckTitleInput').value || '').trim();
-            if (!tVal) return;
-            const cVal = document.getElementById('ttWeekCheckCatSelect').value || '其他';
-            const hVal = Math.max(0.5, Number(document.getElementById('ttWeekCheckHoursInput').value) || 1);
-            const sVal = document.getElementById('ttWeekCheckStartInput').value || activeWeekCheckCtx.start || '09:00';
-            const eVal = document.getElementById('ttWeekCheckEndInput').value || activeWeekCheckCtx.end || '10:00';
-            const cur = loadPlanCheckData();
-            if (!cur.checksByDate[activeWeekCheckCtx.dateKey]) cur.checksByDate[activeWeekCheckCtx.dateKey] = {};
-            const targetId = activeWeekCheckCtx.slotId || ('adhoc_' + Date.now());
-            const isChanged = Boolean(activeWeekCheckCtx.planTitle && tVal !== activeWeekCheckCtx.planTitle);
-            cur.checksByDate[activeWeekCheckCtx.dateKey][targetId] = {
-              done: true,
-              actualTitle: tVal,
-              category: cVal,
-              hours: hVal,
-              isAdhoc: !activeWeekCheckCtx.planTitle,
-              isChanged: isChanged || !activeWeekCheckCtx.planTitle,
-              start: sVal,
-              end: eVal
-            };
-            savePlanCheckData(cur);
-            if (typeof saveState === 'function') saveState();
-            closeWeekCheckModal();
-            renderTimetable();
-            if (typeof renderDashTodayTimeline === 'function') renderDashTodayTimeline();
-            showToast(`已寫入 Check：${tVal} ✅`);
-          });
-        }
-        const ttChkClearBtn = document.getElementById('ttWeekCheckClearBtn');
-        if (ttChkClearBtn) {
-          ttChkClearBtn.addEventListener('click', () => {
-            if (!activeWeekCheckCtx || !activeWeekCheckCtx.slotId) { closeWeekCheckModal(); return; }
-            const cur = loadPlanCheckData();
-            if (cur.checksByDate[activeWeekCheckCtx.dateKey]) {
-              delete cur.checksByDate[activeWeekCheckCtx.dateKey][activeWeekCheckCtx.slotId];
-              savePlanCheckData(cur);
-              if (typeof saveState === 'function') saveState();
-            }
-            closeWeekCheckModal();
-            renderTimetable();
-            if (typeof renderDashTodayTimeline === 'function') renderDashTodayTimeline();
-          });
-        }
-        if (expXlsxBtn) expXlsxBtn.addEventListener('click', exportPlanCheckToXlsx);
-
-        renderStudySubjectsBar();
-            }
-            updatePomoUI();
-          });
-        }
-
-        renderStudySubjectsBar();
-        renderTodayStudyStats();
         renderAllTodoViews();
         return cleaned;
       }
@@ -5188,8 +4857,11 @@
       }
 
       function timeToMin(t) {
-        const [h, m] = (t || '00:00').split(':').map(Number);
-        return h * 60 + (m || 0);
+        if (!t || typeof t !== 'string' || !t.includes(':')) return 0;
+        const parts = t.split(':');
+        const h = Math.max(0, Math.min(24, Number(parts[0]) || 0));
+        const m = Math.max(0, Math.min(59, Number(parts[1]) || 0));
+        return h * 60 + m;
       }
 
       // Navigation Tabs
@@ -5969,7 +5641,12 @@
 
         const pc = loadPlanCheckData();
         const dayChecks = (pc.checksByDate && pc.checksByDate[ctx.dateKey]) ? pc.checksByDate[ctx.dateKey] : {};
-        const existing = ctx.slotId ? dayChecks[ctx.slotId] : null;
+        const lookupKey = ctx.slotId || ctx.anchorKey || ('cell_' + ctx.dayIdx + '_' + (ctx.anchorStart || ctx.start || '09:00').replace(':', ''));
+        const existing = dayChecks[lookupKey] || null;
+        if (!ctx.slotId && existing) {
+          ctx.slotId = lookupKey;
+          ctx.anchorKey = lookupKey;
+        }
 
         if (titleEl) {
           titleEl.textContent = ctx.planTitle
@@ -5981,10 +5658,23 @@
           catSel.value = (existing && existing.category) || ctx.planCat || '自主讀書';
         }
         if (titleInp) titleInp.value = (existing && existing.done) ? (existing.actualTitle || '') : '';
-        if (hrsInp) hrsInp.value = (existing && existing.hours) || ctx.planHours || 1;
-        if (sInp) sInp.value = (existing && existing.start) || ctx.start || '09:00';
-        if (eInp) eInp.value = (existing && existing.end) || ctx.end || '10:00';
-        if (timeRow) timeRow.classList.toggle('hidden', Boolean(ctx.planTitle));
+        if (sInp) sInp.value = (existing && (existing.customStart || existing.start)) || ctx.start || '09:00';
+        if (eInp) eInp.value = (existing && (existing.customEnd || existing.end)) || ctx.end || '10:00';
+        if (hrsInp) {
+          const calcInit = (sInp && eInp && sInp.value && eInp.value && timeToMin(eInp.value) > timeToMin(sInp.value))
+            ? Math.round(((timeToMin(eInp.value) - timeToMin(sInp.value)) / 60) * 100) / 100
+            : ((existing && existing.hours) || ctx.planHours || 1);
+          hrsInp.value = (existing && existing.hours) || calcInit;
+        }
+        if (timeRow) timeRow.classList.remove('hidden');
+        const useTimeChk = document.getElementById('ttWeekCheckUseCustomTimeChk');
+        const timeErrEl = document.getElementById('ttWeekCheckTimeErr');
+        if (useTimeChk) {
+          useTimeChk.checked = Boolean(
+            (existing && (existing.customStart || existing.customEnd)) || !ctx.planTitle
+          );
+        }
+        if (timeErrEl) timeErrEl.classList.add('hidden');
         if (clearBtn) clearBtn.classList.toggle('hidden', !(existing && existing.done));
 
         if (capBox) {
@@ -6013,18 +5703,27 @@
               if (!item || !activeWeekCheckCtx) return;
               const cur = loadPlanCheckData();
               if (!cur.checksByDate[activeWeekCheckCtx.dateKey]) cur.checksByDate[activeWeekCheckCtx.dateKey] = {};
-              const targetId = activeWeekCheckCtx.slotId || ('adhoc_' + Date.now());
-              const isChanged = Boolean(activeWeekCheckCtx.planTitle && item.title !== activeWeekCheckCtx.planTitle);
-              const hrsVal = activeWeekCheckCtx.planHours || Number((hrsInp && hrsInp.value) || item.hours) || 1;
+              const anchorTime = activeWeekCheckCtx.anchorStart || activeWeekCheckCtx.start || '09:00';
+              const targetId = activeWeekCheckCtx.slotId || activeWeekCheckCtx.anchorKey || ('cell_' + activeWeekCheckCtx.dayIdx + '_' + anchorTime.replace(':', ''));
+              const chosenStart = (sInp && sInp.value) || activeWeekCheckCtx.start || '09:00';
+              const chosenEnd = (eInp && eInp.value) || activeWeekCheckCtx.end || '10:00';
+              const isChanged = Boolean(!activeWeekCheckCtx.planTitle || item.title !== activeWeekCheckCtx.planTitle || chosenStart !== activeWeekCheckCtx.start || chosenEnd !== activeWeekCheckCtx.end);
+              const calcHrs = (timeToMin(chosenEnd) > timeToMin(chosenStart))
+                ? Math.round(((timeToMin(chosenEnd) - timeToMin(chosenStart)) / 60) * 100) / 100
+                : (Number(hrsInp && hrsInp.value) || activeWeekCheckCtx.planHours || item.hours || 1);
               cur.checksByDate[activeWeekCheckCtx.dateKey][targetId] = {
                 done: true,
                 actualTitle: item.title,
                 category: item.cat,
-                hours: hrsVal,
+                hours: calcHrs,
                 isAdhoc: !activeWeekCheckCtx.planTitle,
                 isChanged,
-                start: activeWeekCheckCtx.start || (sInp ? sInp.value : '09:00'),
-                end: activeWeekCheckCtx.end || (eInp ? eInp.value : '10:00')
+                anchorDay: activeWeekCheckCtx.dayIdx,
+                anchorStart: anchorTime,
+                customStart: chosenStart,
+                customEnd: chosenEnd,
+                start: chosenStart,
+                end: chosenEnd
               };
               savePlanCheckData(cur);
               if (typeof saveState === 'function') saveState();
@@ -6150,10 +5849,22 @@
             let checkStr = '';
             if (slot && dayChecks[slot.id] && dayChecks[slot.id].done) {
               const ch = dayChecks[slot.id];
-              checkStr = ch.isChanged ? `${ch.actualTitle}` : '✓';
+              const cs = ch.customStart || ch.start || slot.start;
+              const ce = ch.customEnd || ch.end || slot.end;
+              const chTime = (cs && ce && (cs !== slot.start || ce !== slot.end)) ? ` (${cs}–${ce})` : '';
+              checkStr = ch.isChanged ? `${ch.actualTitle}${chTime}` : '✓';
             } else {
-              const adhoc = Object.values(dayChecks).find(ch => ch && ch.isAdhoc && ch.done && ch.start && ch.end && timeToMin(ch.start) <= m && timeToMin(ch.end) > m);
-              if (adhoc) checkStr = `🔄 ${adhoc.actualTitle}`;
+              const adhoc = Object.values(dayChecks).find(ch => {
+                if (!ch || !ch.isAdhoc || !ch.done) return false;
+                const cs = ch.customStart || ch.start;
+                const ce = ch.customEnd || ch.end;
+                return cs && ce && timeToMin(cs) < (m + 30) && timeToMin(ce) > m;
+              });
+              if (adhoc) {
+                const cs = adhoc.customStart || adhoc.start;
+                const ce = adhoc.customEnd || adhoc.end;
+                checkStr = `${adhoc.actualTitle} (${cs}–${ce})`;
+              }
             }
             row[`${dayName} Plan`] = planStr;
             row[`${dayName} Check`] = checkStr;
@@ -6196,6 +5907,7 @@
       }
 
       function renderTimetable() {
+        try {
         renderFixedLockBtn();
         const days = [1, 2, 3, 4, 5, 6, 0];
         const colTemplate = `56px repeat(7, minmax(170px, 1fr))`;
@@ -6221,9 +5933,38 @@
         });
 
         const body = document.getElementById('ttGridBody');
+        if (!body) return;
         body.innerHTML = '';
-        const startMinBound = 7 * 60; // 07:00
-        const endMinBound = 22 * 60 + 30; // 22:30
+
+        const pcPre = loadPlanCheckData();
+        const slotsPre = getEffectiveWeekSlots();
+        let minStartBound = 7 * 60; // default 07:00
+        let maxEndBound = 22 * 60 + 30; // default 22:30
+        slotsPre.forEach(s => {
+          if (s.start && s.end) {
+            const sm = timeToMin(s.start);
+            const em = timeToMin(s.end);
+            if (sm >= 0 && sm < minStartBound) minStartBound = sm;
+            if (em <= 24 * 60 && em > maxEndBound) maxEndBound = em;
+          }
+        });
+        days.forEach(d => {
+          const dk = getDateKeyForWeekDay(d);
+          const dc = (pcPre.checksByDate && pcPre.checksByDate[dk]) ? pcPre.checksByDate[dk] : {};
+          Object.values(dc).forEach(ch => {
+            if (!ch || !ch.done) return;
+            const cs = ch.customStart || ch.start;
+            const ce = ch.customEnd || ch.end;
+            if (cs && ce) {
+              const sm = timeToMin(cs);
+              const em = timeToMin(ce);
+              if (sm >= 0 && sm < minStartBound) minStartBound = sm;
+              if (em <= 24 * 60 && em > maxEndBound) maxEndBound = em;
+            }
+          });
+        });
+        const startMinBound = Math.max(0, Math.floor(minStartBound / 30) * 30);
+        const endMinBound = Math.min(24 * 60, Math.ceil(maxEndBound / 30) * 30);
         const halfRowH = 26; // 26px per 30 mins = 52px per hour
 
         const rowsWrap = document.createElement('div');
@@ -6266,6 +6007,8 @@
               dayIdx: d,
               dateKey: dk,
               slotId: null,
+              anchorKey: 'cell_' + d + '_' + timeLabel.replace(':', ''),
+              anchorStart: timeLabel,
               start: timeLabel,
               end: endLabel,
               isAdhoc: true,
@@ -6354,8 +6097,14 @@
                     : 'bg-[#EDF2EE]/85 border border-[#7D9482] text-[#2F5241]')
                 : 'bg-transparent hover:bg-white/80 border border-dashed border-[#D8D0C5]/70 hover:border-[#7D9482]'
             }`;
-            chkCard.style.top = `${topPx}px`;
-            chkCard.style.height = `${heightPx}px`;
+            const cStart = (ch && (ch.customStart || ch.start)) || s.start;
+            const cEnd = (ch && (ch.customEnd || ch.end)) || s.end;
+            const cSMin = Math.max(startMinBound, timeToMin(cStart));
+            const cEMin = Math.min(endMinBound, timeToMin(cEnd));
+            const chkTopPx = (isChecked && isChanged && cEMin > cSMin) ? ((cSMin - startMinBound) * pxPerMin + 1) : topPx;
+            const chkHeightPx = (isChecked && isChanged && cEMin > cSMin) ? Math.max(24, (cEMin - cSMin) * pxPerMin - 2) : heightPx;
+            chkCard.style.top = `${chkTopPx}px`;
+            chkCard.style.height = `${chkHeightPx}px`;
             chkCard.style.left = 'calc(50% + 2px)';
             chkCard.style.width = 'calc(50% - 4px)';
 
@@ -6367,6 +6116,7 @@
                 </div>
               `;
             } else if (isChecked && isChanged) {
+              const chTimeStr = (cStart && cEnd) ? `${cStart}–${cEnd}` : '';
               chkCard.innerHTML = `
                 <div class="flex items-center justify-between gap-0.5 min-w-0">
                   <span class="text-[10px] font-bold truncate">${escapeHtml(ch.actualTitle)}</span>
@@ -6375,6 +6125,7 @@
                     <button type="button" data-tt-uncheck="${escapeHtml(s.id)}" class="px-1 rounded bg-white/80 text-[9px] text-[#8C857E] hover:text-rose-500" title="取消">↩</button>
                   </div>
                 </div>
+                ${(chTimeStr && chkHeightPx >= 34) ? `<div class="text-[9px] opacity-80 truncate">${escapeHtml(chTimeStr)}</div>` : ''}
               `;
             } else {
               chkCard.innerHTML = `
@@ -6439,25 +6190,43 @@
 
           // Render timed ad-hoc Check entries in Right 50%
           Object.entries(dayChecks).forEach(([cid, ch]) => {
-            if (!ch || !ch.isAdhoc || !ch.done || !ch.start || !ch.end) return;
-            const sMin = Math.max(startMinBound, timeToMin(ch.start));
-            const eMin = Math.min(endMinBound, timeToMin(ch.end));
+            const cStart = ch && (ch.customStart || ch.start);
+            const cEnd = ch && (ch.customEnd || ch.end);
+            if (!ch || !ch.isAdhoc || !ch.done || !cStart || !cEnd) return;
+            const sMin = Math.max(startMinBound, timeToMin(cStart));
+            const eMin = Math.min(endMinBound, timeToMin(cEnd));
             if (eMin <= sMin) return;
             const topPx = (sMin - startMinBound) * pxPerMin + 1;
-            const heightPx = Math.max(22, (eMin - sMin) * pxPerMin - 2);
+            const heightPx = Math.max(24, (eMin - sMin) * pxPerMin - 2);
             const adCard = document.createElement('div');
-            adCard.className = 'pointer-events-auto absolute rounded-lg px-1.5 py-0.5 bg-[#F7EFE6] border border-[#C89D6C] text-[#6B4C24] flex flex-col justify-between overflow-hidden';
+            adCard.className = 'cursor-pointer pointer-events-auto absolute rounded-lg px-1.5 py-0.5 bg-[#F7EFE6] border border-[#C89D6C] text-[#6B4C24] flex flex-col justify-between overflow-hidden hover:shadow-xs transition-all';
             adCard.style.top = `${topPx}px`;
             adCard.style.height = `${heightPx}px`;
             adCard.style.left = 'calc(50% + 2px)';
             adCard.style.width = 'calc(50% - 4px)';
             adCard.innerHTML = `
               <div class="flex items-center justify-between gap-0.5 min-w-0">
-                <span class="text-[10px] font-bold truncate">🔄 ${escapeHtml(ch.actualTitle)}</span>
-                <button type="button" class="ad-uncheck no-print px-1 rounded bg-white/80 text-[9px] text-[#8C857E] hover:text-rose-500 shrink-0">✕</button>
+                <span class="text-[10px] font-bold truncate">${escapeHtml(ch.actualTitle)}</span>
+                <button type="button" class="ad-uncheck no-print px-1 rounded bg-white/80 text-[9px] text-[#8C857E] hover:text-rose-500 shrink-0" title="清除">✕</button>
               </div>
-              ${heightPx >= 36 ? `<div class="text-[9px] opacity-75 truncate">${escapeHtml(ch.category || '其他')} · ${ch.hours || 1}h</div>` : ''}
+              ${heightPx >= 34 ? `<div class="text-[9px] opacity-80 truncate">${escapeHtml(cStart)}–${escapeHtml(cEnd)} · ${ch.hours || 1}h</div>` : ''}
             `;
+            adCard.addEventListener('click', (e) => {
+              e.stopPropagation();
+              openWeekCheckModal({
+                dayIdx: d,
+                dateKey: dk,
+                slotId: cid,
+                anchorKey: cid,
+                anchorStart: ch.anchorStart || cStart,
+                start: cStart,
+                end: cEnd,
+                isAdhoc: true,
+                planTitle: null,
+                planCat: ch.category || '其他',
+                planHours: ch.hours || 1
+              });
+            });
             adCard.querySelector('.ad-uncheck').addEventListener('click', (e) => {
               e.stopPropagation();
               const cur = loadPlanCheckData();
@@ -6491,6 +6260,9 @@
         renderTimetableRightSidebar();
         renderWeeklyPlanCheckStats();
         if (state.activeTab === 'nutrition') renderDailyHydrationAndMeals();
+        } catch (err) {
+          console.error('renderTimetable safe catch:', err);
+        }
       }
 
       let selectedSlotDays = [1];
@@ -8284,7 +8056,10 @@
                     </div>`
                   : (isChecked && isChanged
                     ? `<div class="w-full p-2 rounded-xl border bg-[#F7EFE6] border-[#C89D6C] text-[#6B4C24] flex items-center justify-between gap-1">
-                        <span class="text-xs font-bold truncate">${escapeHtml(ch.actualTitle)}</span>
+                        <div class="min-w-0">
+                          <div class="text-xs font-bold truncate">${escapeHtml(ch.actualTitle)}</div>
+                          ${(ch.start && ch.end) ? `<div class="text-[10px] opacity-80">${escapeHtml(ch.start)}–${escapeHtml(ch.end)}</div>` : ''}
+                        </div>
                         <div class="flex gap-1 shrink-0">
                           <button type="button" class="mob-edit-chk px-1.5 py-0.5 rounded bg-white/80 text-[10px] font-bold">✎</button>
                           <button type="button" class="mob-un-chk px-1.5 py-0.5 rounded bg-white/80 text-[10px]">↩</button>
@@ -8752,6 +8527,253 @@
       }
 
       function initListeners() {
+        // Weekly Plan | Check Modal & Export Listeners (bound once at startup)
+        const ttExpXlsxBtn = document.getElementById('ttExportWeekXlsxBtn');
+        if (ttExpXlsxBtn) ttExpXlsxBtn.addEventListener('click', exportWeeklyPlanCheckToXlsx);
+        const ttExpPdfBtn = document.getElementById('ttExportWeekPdfBtn');
+        if (ttExpPdfBtn) ttExpPdfBtn.addEventListener('click', exportWeeklyPlanCheckToPdf);
+        const ttAddCatForm = document.getElementById('ttAddWeekCatForm');
+        const ttAddCatInp = document.getElementById('ttAddWeekCatInput');
+        if (ttAddCatForm && ttAddCatInp) {
+          ttAddCatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = ttAddCatInp.value.trim();
+            if (!val) return;
+            const pc = loadPlanCheckData();
+            if (!pc.customCategories.includes(val)) {
+              pc.customCategories.push(val);
+              savePlanCheckData(pc);
+              if (typeof saveState === 'function') saveState();
+            }
+            ttAddCatInp.value = '';
+            renderWeeklyPlanCheckStats();
+            showToast(`已新增本週統計類別「${val}」`);
+          });
+        }
+        const closeTtChkBtn = document.getElementById('closeTtWeekCheckModalBtn');
+        if (closeTtChkBtn) closeTtChkBtn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); closeWeekCheckModal(); });
+        const ttChkModal = document.getElementById('ttWeekCheckModal');
+        if (ttChkModal) ttChkModal.addEventListener('click', (e) => { if (e.target.id === 'ttWeekCheckModal') closeWeekCheckModal(); });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            const m = document.getElementById('ttWeekCheckModal');
+            if (m && !m.classList.contains('hidden')) closeWeekCheckModal();
+          }
+        });
+        const syncWeekCheckTimeToHours = (autoCheck = true) => {
+          const useChk = document.getElementById('ttWeekCheckUseCustomTimeChk');
+          const errEl = document.getElementById('ttWeekCheckTimeErr');
+          const sEl = document.getElementById('ttWeekCheckStartInput');
+          const eEl = document.getElementById('ttWeekCheckEndInput');
+          const hEl = document.getElementById('ttWeekCheckHoursInput');
+          if (autoCheck && useChk) useChk.checked = true;
+          if (!sEl || !eEl || !hEl || !sEl.value || !eEl.value) return;
+          const diff = timeToMin(eEl.value) - timeToMin(sEl.value);
+          if (diff <= 0) {
+            if (errEl) errEl.classList.remove('hidden');
+            return;
+          }
+          if (errEl) errEl.classList.add('hidden');
+          hEl.value = Math.round((diff / 60) * 100) / 100;
+        };
+        const ttChkSInp = document.getElementById('ttWeekCheckStartInput');
+        const ttChkEInp = document.getElementById('ttWeekCheckEndInput');
+        ['focus', 'click', 'input', 'change', 'blur'].forEach(ev => {
+          if (ttChkSInp) ttChkSInp.addEventListener(ev, () => syncWeekCheckTimeToHours(true));
+          if (ttChkEInp) ttChkEInp.addEventListener(ev, () => syncWeekCheckTimeToHours(true));
+        });
+        const ttChkTitleInp = document.getElementById('ttWeekCheckTitleInput');
+        let ttChkComposing = false;
+        if (ttChkTitleInp) {
+          ttChkTitleInp.addEventListener('compositionstart', () => { ttChkComposing = true; });
+          ttChkTitleInp.addEventListener('compositionend', () => { ttChkComposing = false; });
+          ttChkTitleInp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !ttChkComposing) {
+              e.preventDefault();
+              const subBtn = document.getElementById('ttWeekCheckSubmitBtn');
+              if (subBtn) subBtn.click();
+            }
+          });
+        }
+        const submitWeekCheckHandler = (e) => {
+          if (e) { e.preventDefault(); e.stopPropagation(); }
+          try {
+            if (!activeWeekCheckCtx) return;
+            const titleEl = document.getElementById('ttWeekCheckTitleInput');
+            if (titleEl && ttChkComposing) titleEl.blur();
+            let tVal = ((titleEl && titleEl.value) || '').trim();
+            if (!tVal && activeWeekCheckCtx.planTitle) {
+              tVal = activeWeekCheckCtx.planTitle;
+            }
+            if (!tVal) {
+              showToast('請輸入臨時行程名稱');
+              if (titleEl) titleEl.focus();
+              return;
+            }
+            const cVal = (document.getElementById('ttWeekCheckCatSelect') && document.getElementById('ttWeekCheckCatSelect').value) || '其他';
+            const sVal = (document.getElementById('ttWeekCheckStartInput') && document.getElementById('ttWeekCheckStartInput').value) || activeWeekCheckCtx.start || '09:00';
+            const eVal = (document.getElementById('ttWeekCheckEndInput') && document.getElementById('ttWeekCheckEndInput').value) || activeWeekCheckCtx.end || '10:00';
+            const diffMin = timeToMin(eVal) - timeToMin(sVal);
+            const errEl = document.getElementById('ttWeekCheckTimeErr');
+            if (diffMin <= 0) {
+              if (errEl) errEl.classList.remove('hidden');
+              showToast('結束時間需晚於開始時間');
+              return;
+            }
+            if (errEl) errEl.classList.add('hidden');
+            const hVal = Math.round((diffMin / 60) * 100) / 100;
+            const cur = loadPlanCheckData();
+            if (!cur.checksByDate[activeWeekCheckCtx.dateKey]) cur.checksByDate[activeWeekCheckCtx.dateKey] = {};
+            const anchorTime = activeWeekCheckCtx.anchorStart || activeWeekCheckCtx.start || '09:00';
+            const targetId = activeWeekCheckCtx.slotId || activeWeekCheckCtx.anchorKey || ('cell_' + activeWeekCheckCtx.dayIdx + '_' + anchorTime.replace(':', ''));
+            const timeChanged = Boolean(activeWeekCheckCtx.planTitle && (sVal !== activeWeekCheckCtx.start || eVal !== activeWeekCheckCtx.end));
+            const titleChanged = Boolean(activeWeekCheckCtx.planTitle && tVal !== activeWeekCheckCtx.planTitle);
+            cur.checksByDate[activeWeekCheckCtx.dateKey][targetId] = {
+              done: true,
+              actualTitle: tVal,
+              category: cVal,
+              hours: hVal,
+              isAdhoc: !activeWeekCheckCtx.planTitle,
+              isChanged: titleChanged || timeChanged || !activeWeekCheckCtx.planTitle,
+              anchorDay: activeWeekCheckCtx.dayIdx,
+              anchorStart: anchorTime,
+              customStart: sVal,
+              customEnd: eVal,
+              start: sVal,
+              end: eVal
+            };
+            savePlanCheckData(cur);
+            if (typeof saveState === 'function') saveState();
+            closeWeekCheckModal();
+            renderTimetable();
+            if (typeof renderDashTodayTimeline === 'function') renderDashTodayTimeline();
+            showToast(`已寫入 Check：${tVal} (${sVal}–${eVal}) ✅`);
+          } catch (err) {
+            console.error('submitWeekCheckHandler error:', err);
+            closeWeekCheckModal();
+          }
+        };
+        const ttChkSubBtn = document.getElementById('ttWeekCheckSubmitBtn');
+        if (ttChkSubBtn) ttChkSubBtn.addEventListener('click', submitWeekCheckHandler);
+        const ttChkClearBtn = document.getElementById('ttWeekCheckClearBtn');
+        if (ttChkClearBtn) {
+          ttChkClearBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const delKey = activeWeekCheckCtx && (activeWeekCheckCtx.slotId || activeWeekCheckCtx.anchorKey);
+            if (!activeWeekCheckCtx || !delKey) { closeWeekCheckModal(); return; }
+            const cur = loadPlanCheckData();
+            if (cur.checksByDate[activeWeekCheckCtx.dateKey]) {
+              delete cur.checksByDate[activeWeekCheckCtx.dateKey][delKey];
+              savePlanCheckData(cur);
+              if (typeof saveState === 'function') saveState();
+            }
+            closeWeekCheckModal();
+            renderTimetable();
+            if (typeof renderDashTodayTimeline === 'function') renderDashTodayTimeline();
+          });
+        }
+
+        // Restock pills & clear purchased
+        document.querySelectorAll('.todo-restock-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const itemName = btn.getAttribute('data-restock-item');
+            if (itemName && addTodoItem(itemName, '🛒 採買補貨', '', false)) {
+              showToast(`已加入採買清單：${itemName} 🛒`);
+            }
+          });
+        });
+        const clrPurchBtn = document.getElementById('todosClearPurchasedBtn');
+        if (clrPurchBtn) {
+          clrPurchBtn.addEventListener('click', () => {
+            const list = loadTodos();
+            const next = list.filter(t => !(t.done && t.category === '🛒 採買補貨'));
+            saveTodos(next);
+            if (typeof saveState === 'function') saveState();
+            showToast('已清除已購項目 🧹');
+          });
+        }
+        const recBmBtn = document.getElementById('recordBowelNowBtn');
+        if (recBmBtn) {
+          recBmBtn.addEventListener('click', () => {
+            const now = new Date();
+            const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            const d = getNutritionDay(activeMealDateKey);
+            d.bmDone = true;
+            d.bmTime = hhmm;
+            setLastBowelInfo(now.getTime(), 'smooth');
+            saveDailyNutrition();
+            renderDailyHydrationAndMeals();
+            saveState();
+            showToast(`已記錄本次排便時間：${hhmm} 🚽`);
+          });
+        }
+        const addAdhocChkBtn = document.getElementById('addAdhocCheckBtn');
+        const chkPickerBar = document.getElementById('checkSlotPickerBar');
+        const chkPickerClose = document.getElementById('checkSlotPickerCloseBtn');
+        const chkAdhocForm = document.getElementById('checkAdhocForm');
+        if (addAdhocChkBtn && chkPickerBar) {
+          addAdhocChkBtn.addEventListener('click', () => {
+            activeCheckTargetSlotId = null;
+            const titleEl = document.getElementById('checkSlotPickerTitle');
+            if (titleEl) titleEl.textContent = '✅ 新增臨時實際行程（Check）';
+            chkPickerBar.classList.remove('hidden');
+            renderFlexCheckCapsules();
+          });
+        }
+        if (chkPickerClose && chkPickerBar) {
+          chkPickerClose.addEventListener('click', () => { chkPickerBar.classList.add('hidden'); activeCheckTargetSlotId = null; });
+        }
+        if (chkAdhocForm) {
+          chkAdhocForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const tInp = document.getElementById('checkAdhocTitleInput');
+            const cSel = document.getElementById('checkAdhocCatSelect');
+            const hInp = document.getElementById('checkAdhocHoursInput');
+            const title = (tInp && tInp.value || '').trim();
+            if (!title) return;
+            const cat = (cSel && cSel.value) || '其他';
+            const hrs = Number(hInp && hInp.value) || 1;
+            const todayKey = fmtDateKey(new Date());
+            const cur = loadPlanCheckData();
+            if (!cur.checksByDate[todayKey]) cur.checksByDate[todayKey] = {};
+            const targetKey = activeCheckTargetSlotId || ('adhoc_' + Date.now());
+            cur.checksByDate[todayKey][targetKey] = {
+              done: true,
+              actualTitle: title,
+              category: cat,
+              hours: hrs,
+              isAdhoc: !activeCheckTargetSlotId
+            };
+            savePlanCheckData(cur);
+            if (typeof saveState === 'function') saveState();
+            if (tInp) tInp.value = '';
+            if (chkPickerBar) chkPickerBar.classList.add('hidden');
+            activeCheckTargetSlotId = null;
+            renderDashTodayTimeline();
+            showToast(`已記入 Check：${title} ✅`);
+          });
+        }
+        const addCatForm = document.getElementById('addPlanCheckCatForm');
+        const addCatInp = document.getElementById('addPlanCheckCatInput');
+        if (addCatForm && addCatInp) {
+          addCatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const cat = addCatInp.value.trim();
+            if (!cat) return;
+            const pc = loadPlanCheckData();
+            if (!pc.customCategories.includes(cat)) pc.customCategories.push(cat);
+            savePlanCheckData(pc);
+            if (typeof saveState === 'function') saveState();
+            addCatInp.value = '';
+            renderDashTodayTimeline();
+            showToast(`已新增統計類別：${cat} 📊`);
+          });
+        }
+        const expPdfBtn = document.getElementById('exportPlanCheckPdfBtn');
+        if (expPdfBtn) expPdfBtn.addEventListener('click', () => window.print());
+        const expXlsxBtn = document.getElementById('exportPlanCheckXlsxBtn');
+        if (expXlsxBtn) expXlsxBtn.addEventListener('click', exportPlanCheckToXlsx);
         document.querySelectorAll('.nav-tab-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             switchMainTab(btn.getAttribute('data-nav'));
@@ -10953,7 +10975,7 @@
       </div>
       <div class="p-4 space-y-3 text-xs">
         <div id="examCountdownList" class="space-y-2"></div>
-        <form id="examCountdownAddForm" class="p-3 rounded-2xl bg-white dark:bg-slate-800 border border-[#E6DFD5] dark:border-slate-700 space-y-2">
+        <form onsubmit="return false;" id="examCountdownAddForm" class="p-3 rounded-2xl bg-white dark:bg-slate-800 border border-[#E6DFD5] dark:border-slate-700 space-y-2">
           <div class="flex items-center gap-2">
             <input id="examCountdownTitleInput" type="text" required placeholder="目標名稱（如：JLPT N4 檢定）" class="flex-1 px-3 py-1.5 rounded-xl bg-[#FAF8F5] dark:bg-slate-900 border border-[#E6DFD5] text-xs font-semibold" />
             <input id="examCountdownDateInput" type="date" required class="px-2.5 py-1.5 rounded-xl bg-[#FAF8F5] dark:bg-slate-900 border border-[#E6DFD5] text-xs font-semibold" />
