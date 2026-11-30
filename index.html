@@ -12,6 +12,8 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     /* [STYLE-1] 日系手帳莫蘭迪色票變數 */
     :root {
@@ -5872,7 +5874,7 @@
         for (let c = 2; c <= 15; c++) ws.getColumn(c).width = 16;
 
         // Row 1: Day headers (A1:A2 merged, B1:C1 .. N1:O1 merged)
-        ws.getCell(1, 1).value = '時間';
+        ws.getCell(1, 1).value = '時段';
         ws.mergeCells(1, 1, 2, 1);
         days.forEach((d, idx) => {
           const colP = 2 + idx * 2;
@@ -5938,9 +5940,9 @@
         };
 
         const getPlanStyle = (s) => {
-          if (s.layer === 'temp') return { bg: 'FFFAF8F5', fg: 'FF4A4642', dashed: true };
-          if (s.cat === 'sport' || /早餐|午餐|晚餐|午休|休息/.test(s.title)) return { bg: 'FFEDF2EE', fg: 'FF2F5241', dashed: false };
-          if (s.cat === 'course') return { bg: 'FFEBF1F6', fg: 'FF36516E', dashed: false };
+          if (s.layer === 'temp') return { bg: 'FFF3F4F6', fg: 'FF4A4642', dashed: true };
+          if (s.cat === 'sport' || /早餐|午餐|晚餐|午休|休息/.test(s.title)) return { bg: 'FFE6EFE8', fg: 'FF2F5241', dashed: false };
+          if (s.cat === 'course') return { bg: 'FFE8EEF5', fg: 'FF36516E', dashed: false };
           if (s.cat === 'study' || s.cat === 'metime' || s.cat === 'me') return { bg: 'FFF2EEF8', fg: 'FF4A3F5C', dashed: false };
           return { bg: 'FFF7EFE6', fg: 'FF6B4C24', dashed: false };
         };
@@ -6068,17 +6070,77 @@ ${cs}–${ce}`, 'FFF7EFE6', 'FF6B4C24', false, 9);
         showToast('已匯出雙軌色塊 Excel (.xlsx) 📊');
       }
 
-      function exportWeeklyPlanCheckToPdf() {
-        document.body.classList.add('printing-weekly-timetable');
-        const cleanup = () => {
-          document.body.classList.remove('printing-weekly-timetable');
-          window.removeEventListener('afterprint', cleanup);
-        };
-        window.addEventListener('afterprint', cleanup);
-        setTimeout(() => {
-          window.print();
-          setTimeout(cleanup, 1200);
-        }, 80);
+      async function exportWeeklyPlanCheckToPdf() {
+        if (typeof html2canvas === 'undefined' || !window.jspdf || !window.jspdf.jsPDF) {
+          showToast('PDF 匯出套件載入中，請稍候再試');
+          return;
+        }
+        const gridSrc = document.getElementById('desktopTimetableGrid');
+        const statsSrc = document.getElementById('ttWeekPlanCheckStatsCard');
+        if (!gridSrc) return;
+
+        showToast('正在產生高解析度彩色 PDF，請稍候...');
+        const weekKey = getCurrentWeekKey();
+        const stage = document.createElement('div');
+        stage.style.cssText = 'position:fixed;left:-99999px;top:0;width:1420px;background:#FAF8F5;padding:20px;z-index:-1;font-family:inherit;';
+
+        const titleBar = document.createElement('div');
+        titleBar.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding:10px 16px;background:#FFFFFF;border:1px solid #EAE4DC;border-radius:14px;';
+        titleBar.innerHTML = `<div style="font-size:16px;font-weight:800;color:#4A4642;">CampusFlow 雙軌週課表（Plan ｜ Check）</div><div style="font-size:12px;font-weight:700;color:#7D9482;">週次基準日：${weekKey}</div>`;
+        stage.appendChild(titleBar);
+
+        const gridClone = gridSrc.cloneNode(true);
+        gridClone.classList.remove('hidden');
+        gridClone.style.cssText = 'display:block;width:100%;background:#FFFFFF;border:1px solid #C8BFB4;border-radius:16px;overflow:visible;';
+        const scrollWrap = gridClone.querySelector('.overflow-x-auto');
+        if (scrollWrap) scrollWrap.style.overflow = 'visible';
+        gridClone.querySelectorAll('.no-print, .chk-empty, .slot-quick-resched, .slot-quick-del, #ttNowIndicatorLine').forEach(el => el.remove());
+        stage.appendChild(gridClone);
+
+        if (statsSrc) {
+          const statsClone = statsSrc.cloneNode(true);
+          statsClone.style.marginTop = '14px';
+          statsClone.querySelectorAll('.no-print').forEach(el => el.remove());
+          // Convert number inputs in statsClone to clean text badges for crisp canvas rendering
+          statsClone.querySelectorAll('input[type="number"]').forEach(inp => {
+            const span = document.createElement('span');
+            span.textContent = inp.value;
+            span.style.cssText = 'padding:2px 6px;border-radius:6px;background:#EDF2EE;color:#2F5241;font-weight:800;font-size:11px;';
+            inp.replaceWith(span);
+          });
+          stage.appendChild(statsClone);
+        }
+
+        document.body.appendChild(stage);
+        try {
+          const canvas = await html2canvas(stage, {
+            scale: 2,
+            backgroundColor: '#FAF8F5',
+            useCORS: true,
+            logging: false
+          });
+          const imgData = canvas.toDataURL('image/png');
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+          const pageW = pdf.internal.pageSize.getWidth();
+          const pageH = pdf.internal.pageSize.getHeight();
+          const margin = 8;
+          const maxW = pageW - margin * 2;
+          const maxH = pageH - margin * 2;
+          const ratio = Math.min(maxW / canvas.width, maxH / canvas.height);
+          const drawW = canvas.width * ratio;
+          const drawH = canvas.height * ratio;
+          const x = (pageW - drawW) / 2;
+          const y = (pageH - drawH) / 2;
+          pdf.addImage(imgData, 'PNG', x, y, drawW, drawH);
+          pdf.save(`uni_flow_週課表_${weekKey}.pdf`);
+          showToast('已下載彩色雙軌週課表 PDF 📄');
+        } catch (err) {
+          console.error('PDF export error:', err);
+          showToast('PDF 產生失敗，請稍後再試');
+        } finally {
+          stage.remove();
+        }
       }
 
       function renderTimetable() {
@@ -11199,4 +11261,4 @@ ${cs}–${ce}`, 'FFF7EFE6', 'FF6B4C24', false, 9);
   </div>
 </body>
 </html>
-```=〔
+```
