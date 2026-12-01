@@ -4762,9 +4762,11 @@
         if (convBtn) convBtn.classList.toggle('hidden', !bodyEv.showConvertBtn);
 
         // 1. Simple 3-Meal & Water Sync
-        const loggedMealsCount = [d.meals.breakfast, d.meals.lunch, d.meals.dinner].filter(x => (x || '').trim().length > 0).length;
+        const dateInpEl = document.getElementById('mealRecordDateInput');
+        if (dateInpEl && document.activeElement !== dateInpEl) dateInpEl.value = activeMealDateKey;
+        const loggedMealsCount = ['breakfast', 'lunch', 'dinner'].filter(k => Boolean((d.mealTs && d.mealTs[k]) || (d.meals && (d.meals[k] || '').trim()))).length;
         const mBadge = document.getElementById('mealsCountBadge');
-        if (mBadge) mBadge.textContent = `已記 ${loggedMealsCount}/3 餐`;
+        if (mBadge) mBadge.textContent = `${loggedMealsCount}/3 餐`;
         const pAMiniLbl = document.getElementById('panelAMiniWaterLabel');
         const pAMiniBar = document.getElementById('panelAMiniWaterBar');
         if (pAMiniLbl) pAMiniLbl.textContent = `飲水 ${waterMl} / ${goal} ml${dynWaterGoal.isSofteningBoost ? ' (軟化加碼)' : ''}`;
@@ -4807,11 +4809,13 @@
         const mtD = document.getElementById('mealTimeDinner');
         const setSelectTimeValue = (sel, hhmm) => {
           if (!sel || document.activeElement === sel) return;
-          if (hhmm && ![...sel.options].some(o => o.value === hhmm)) {
-            const opt = document.createElement('option');
-            opt.value = hhmm;
-            opt.textContent = hhmm;
-            sel.appendChild(opt);
+          if (sel.tagName === 'SELECT' && sel.options) {
+            if (hhmm && ![...sel.options].some(o => o.value === hhmm)) {
+              const opt = document.createElement('option');
+              opt.value = hhmm;
+              opt.textContent = hhmm;
+              sel.appendChild(opt);
+            }
           }
           sel.value = hhmm || '';
         };
@@ -9366,7 +9370,13 @@ ${cs}–${ce}`, 'FFF7EFE6', 'FF6B4C24', false, 9);
             drawers.forEach(d => { d.open = !allOpen; });
             syncToggleAllLabel();
           });
-          document.querySelectorAll('.nutri-drawer').forEach(d => d.addEventListener('toggle', syncToggleAllLabel));
+          document.querySelectorAll('.nutri-drawer').forEach(d => d.addEventListener('toggle', () => {
+            syncToggleAllLabel();
+            if (d.id === 'gutMapCollapseDetails' && d.open) {
+              if (typeof renderGutTransitTracker === 'function') renderGutTransitTracker();
+              if (typeof updateGutEstimatedBmPanel === 'function') updateGutEstimatedBmPanel();
+            }
+          }));
         }
 
         document.getElementById('simpleWaterAdd100Btn')?.addEventListener('click', () => { adjustWaterMl(100); renderSimpleWaterAndPeriod(); });
@@ -11565,9 +11575,11 @@ ${cs}–${ce}`, 'FFF7EFE6', 'FF6B4C24', false, 9);
             const textEl = document.getElementById(textIdMap[key]);
             if (textEl && textEl.value.trim()) d.meals[key] = textEl.value.trim();
             const rawTime = (e.target && e.target.value) ? e.target.value.trim() : '';
-            const nextTs = rawTime ? resolveLocalDateTimeTs(activeMealDateKey, rawTime) : null;
+            const nextTs = rawTime ? resolveIntakeTimestamp(activeMealDateKey, rawTime, null) : null;
             d.mealTs[key] = nextTs;
             const mLblMap = { breakfast: '🌅 早餐', lunch: '☀️ 午餐', dinner: '🌙 晚餐' };
+            if (nextTs && !d.meals[key]) d.meals[key] = mLblMap[key];
+            if (!nextTs) d.meals[key] = '';
             upsertDigestionQueueItem(activeMealDateKey, key, mLblMap[key] || key, nextTs);
             try { localStorage.setItem('uniflow_updated_at', String(Date.now())); } catch (err) {}
             saveDailyNutrition();
